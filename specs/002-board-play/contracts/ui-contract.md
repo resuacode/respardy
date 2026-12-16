@@ -32,7 +32,7 @@ Contrato que fijan los tests de componentes (consultas por rol o texto accesible
 
 ## Reglas de comportamiento
 
-1. La respuesta solo está en el DOM tras pulsar "Revelar respuesta"; el `secret` de un reto nunca.
+1. La respuesta solo está en el DOM tras pulsar "Revelar respuesta" (en esta pantalla o, desde la 004, en la ventana del presentador); el `secret` de un reto nunca.
 2. El modal no se cierra con Escape ni clic fuera; se cierra al cambiar `state.active` a `null`.
 3. Cada botón ejecuta exactamente una `Action` del dominio y no hay lógica de turnos o puntos en componentes.
 4. Si `applyAction` devuelve `ok: false`, se muestra `message` en un `alert` y el estado no cambia.

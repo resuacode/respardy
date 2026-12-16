@@ -2,8 +2,11 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { usePlayStore } from '../../store/playStore'
 import { canUndo } from '../../domain'
+import type { Transport } from '../../sync/transport'
+import { useLeader } from '../presenter/useLeader'
 import { Board } from './Board'
 import { Controls } from './Controls'
+import { PassivePlay } from './PassivePlay'
 import { QuestionModal } from './QuestionModal'
 import { ScoreAdjust } from './ScoreAdjust'
 import { Scoreboard } from './Scoreboard'
@@ -11,14 +14,29 @@ import { Standings } from './Standings'
 import './play.css'
 
 interface Props {
+  /** Abre el canal con la ventana del presentador (por defecto, el del navegador). */
+  connect?: () => Transport | null
   /** Partida a jugar; sin ella se reanuda la partida en curso guardada. */
   game?: unknown
 }
 
-export function PlayPage({ game: input }: Props) {
+/** Abre (o reutiliza) la ventana del presentador. */
+function openPresenterWindow() {
+  window.open(`${window.location.href.split('#')[0]}#/presentador`, 'respardy-presentador')
+}
+
+export function PlayPage({ game: input, connect }: Props) {
   const { game, state, error, notice, loadErrors, init, dispatch, newGame } = usePlayStore()
+  const revealed = usePlayStore((s) => s.revealed)
+  const reveal = usePlayStore((s) => s.reveal)
+  const setTimeLeft = usePlayStore((s) => s.setTimeLeft)
 
   useEffect(() => init(input), [init, input])
+  const { role, takeover } = useLeader(connect)
+
+  if (role === 'passive') {
+    return <PassivePlay title={game?.title ?? 'Respardy'} onTakeover={takeover} />
+  }
 
   if (loadErrors.length > 0) {
     return (
@@ -82,7 +100,14 @@ export function PlayPage({ game: input }: Props) {
         state={state}
         onSelect={(categoryId, value) => dispatch({ type: 'selectCell', categoryId, value })}
       />
-      <QuestionModal game={game} state={state} onAction={dispatch} />
+      <QuestionModal
+        game={game}
+        state={state}
+        onAction={dispatch}
+        revealed={revealed}
+        onReveal={reveal}
+        onTick={setTimeLeft}
+      />
       <footer className="controls">
         <Controls
           canUndo={canUndo(state)}
@@ -93,6 +118,9 @@ export function PlayPage({ game: input }: Props) {
           game={game}
           onAdjust={(teamId, delta) => dispatch({ type: 'adjustScore', teamId, delta })}
         />
+        <button type="button" className="play__presenter" onClick={openPresenterWindow}>
+          Abrir ventana del presentador
+        </button>
       </footer>
     </main>
   )

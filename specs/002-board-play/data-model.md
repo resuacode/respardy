@@ -28,7 +28,7 @@ Clave: `respardy:play:v2`. Reglas de carga: JSON válido, `version === 2`, `vali
 
 ## Estado local de UI (no persistido)
 
-- `revealed: boolean` por casilla activa (se reinicia al abrir otra).
+- `revealed: boolean` por casilla activa (se reinicia al abrir otra). Desde la 004 vive en el store de juego (`revealed`, junto a `timeLeft`, `timeTotal` y `rev`) para compartirlo con la ventana del presentador; no se persiste.
 - `stealPickerOpen: boolean`.
 - Tiempo restante del temporizador (se reinicia al recargar).
 

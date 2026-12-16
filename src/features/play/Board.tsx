@@ -4,9 +4,11 @@ interface Props {
   game: Game
   state: GameState
   onSelect: (categoryId: string, value: number) => void
+  /** Deshabilita todas las casillas (p. ej. con una pregunta ya abierta). */
+  locked?: boolean
 }
 
-export function Board({ game, state, onSelect }: Props) {
+export function Board({ game, state, onSelect, locked = false }: Props) {
   return (
     <table className="board">
       <thead>
@@ -28,7 +30,7 @@ export function Board({ game, state, onSelect }: Props) {
                   <button
                     type="button"
                     className="cell"
-                    disabled={used}
+                    disabled={used || locked}
                     aria-label={used ? `${c.name} ${value}, usada` : `${c.name} ${value}`}
                     onClick={() => onSelect(c.id, value)}
                   >
