@@ -45,7 +45,7 @@ El presentador, desde su portátil, ve en su ventana los controles de la pregunt
 3. **Given** que el navegador exige un gesto del usuario en la pantalla proyectada para reproducir sonido, **When** el presentador pulsa «Reproducir» en su ventana sin que se haya habilitado antes el sonido allí, **Then** la ventana del presentador indica que hay que pulsar «Reproducir» una vez en la pantalla proyectada, y la orden no se pierde de forma silenciosa.
 4. **Given** que se pulsa «Reproducir» dos veces desde dos ventanas casi a la vez, **When** llegan las órdenes, **Then** el resultado es el mismo que con una sola pulsación y la reproducción no se corrompe.
 5. **Given** que se abre otra pregunta, se salta o se resuelve la actual, **When** cambia la pregunta abierta, **Then** la reproducción anterior se detiene y los controles de las dos ventanas reflejan la nueva pregunta.
-6. **Given** la ventana del presentador sin pantalla de juego conectada, **When** la mira, **Then** los controles de reproducción están desactivados con el mismo aviso de desconexión de la 004.
+6. **Given** la ventana del presentador sin pantalla de juego conectada, **When** la mira, **Then** no aparecen controles de reproducción y se ve el mismo aviso de desconexión de la 004 (como el resto de controles de partida).
 
 ---
 

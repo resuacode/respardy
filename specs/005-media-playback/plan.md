@@ -65,7 +65,8 @@ src/
 ├── media/                        # NUEVO: lógica de reproducción sin React
 │   ├── clip.ts                   # fragmento y pistas, URL de archivo y de YouTube (puro)
 │   ├── controller.ts             # controlador del fragmento sobre un MediaEngine
-│   ├── engine.ts                 # interfaz MediaEngine + errores tipados
+│   ├── engine.ts                 # interfaz MediaEngine + mensajes de error
+│   ├── playback.ts               # PlaybackView (esquema Zod) y MediaCommand
 │   ├── htmlEngine.ts             # motor de <audio>/<video>
 │   └── youtubeEngine.ts          # motor del reproductor de YouTube (API de iframe)
 ├── sync/
@@ -78,7 +79,7 @@ src/
 │   │   ├── MediaStage.tsx        # reproductor en la pantalla de juego (líder)
 │   │   ├── MediaControls.tsx     # controles + estado (los usan juego y presentador)
 │   │   ├── useClipPlayer.ts      # une motor, controlador y store
-│   │   ├── engineContext.tsx     # fábrica de motores inyectable
+│   │   ├── engineContext.ts      # fábrica de motores inyectable
 │   │   └── media.css
 │   ├── play/QuestionBody.tsx     # ranura `media`; desaparecen los marcadores de audio/vídeo/imagen
 │   └── presenter/PresenterQuestion.tsx  # controles y estado de la reproducción

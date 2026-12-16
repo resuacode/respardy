@@ -10,7 +10,7 @@ Canal `respardy:sync:v1`. Todo mensaje es JSON con `t` (tipo); los que no valida
 | `hello`    | presentador → todos             | `{ id }`                      | el líder responde con `snapshot`                                                    |
 | `snapshot` | líder → todos                   | `Snapshot`                    | el presentador sustituye su vista; sirve de `heartbeat` (cada 2 s y en cada cambio) |
 | `bye`      | líder → todos                   | `{ id }`                      | el presentador pasa a «Desconectado»                                                |
-| `order`    | presentador → todos             | `{ orderId, baseRev, order }` | el líder la valida y aplica                                                         |
+| `order`    | presentador → todos             | `{ orderId, baseRev, order }` | el líder la valida y aplica (desde la 005 admite también `kind: 'media'`)           |
 | `reject`   | líder → todos                   | `{ orderId, message }`        | el presentador que la envió muestra `message`                                       |
 
 ## Reglas
@@ -22,3 +22,5 @@ Canal `respardy:sync:v1`. Todo mensaje es JSON con `t` (tipo); los que no valida
 5. La pantalla de juego no procesa `snapshot` ni `order` de otros; solo escucha `whois`, `leader`, `takeover`.
 6. `Snapshot.game`/`state` son `null` si no hay partida (el presentador muestra el aviso de FR-013).
 7. Timeouts: `whois` 300 ms; `heartbeat` 2 s; desconexión a 5 s.
+
+> **Actualizado por la 005** ([sync-protocol-delta.md](../../005-media-playback/contracts/sync-protocol-delta.md)): `Snapshot` incluye `playback` (estado de reproducción, no sube `rev`) y `order` admite `{ kind: 'media', command, fromStep? }`.

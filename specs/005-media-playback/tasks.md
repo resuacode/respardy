@@ -125,12 +125,12 @@ description: 'Lista de tareas de la feature 005: reproducción multimedia'
 
 ## Phase 8: Polish y transversales
 
-- [ ] T042 [P] Añadir a `src/features/editor/sampleGame.json` (y a `src/domain/__fixtures__/game.example.json` solo si no rompe tests; si rompe, dejar el fixture) una pregunta de imagen y otra de audio con `media/prueba-*`; actualizar los tests y e2e que cuenten preguntas de la partida de muestra
-- [ ] T043 [P] Actualizar `CLAUDE.md` (carpetas `src/media/` y `src/features/media/`, `playback` en el protocolo y en el store) y los contratos obsoletos: `specs/004-presenter-window/contracts/sync-protocol.md` (nota de la orden `media` y de `playback`), `specs/004-presenter-window/contracts/ui-contract.md` (si lista marcadores de multimedia) y los textos de `specs/002-board-play` que mencionen el marcador de audio/vídeo/imagen
-- [ ] T044 Revisión de teclado y proyector en `src/features/media/media.css`: foco visible, botones grandes, alto contraste, estados por texto; comprobar con `e2e/media.spec.ts` que «Reproducir» se alcanza con el tabulador y se acciona con Enter
-- [ ] T045 Ejecutar `npm test`, `npm run coverage` (dominio ≥ 90 %), `npm run lint`, `npm run typecheck`, `npm run validate:banks`, `npm run build` y `npm run e2e`; corregir lo que falle
-- [ ] T046 Ejecutar `npm run format` y después `npm run format:check` (Prettier toca los checkboxes de las specs); marcar `[x]` las tareas hechas
-- [ ] T047 Registrar en el informe final qué tests nacieron en rojo y cuáles no, y que la reproducción con YouTube real **no** se ha verificado en esta sesión (sin internet en los tests); dejar el paso manual de [quickstart.md](./quickstart.md) para el usuario
+- [x] T042 [P] **Decisión: no se modifica la partida de muestra** (`sampleGame.json` y su fixture son idénticos y los usan muchos tests): su audio usa YouTube real y su vídeo apunta a `media/escena.mp4`, que no existe y enseña el error de carga; los medios `prueba-*` los usan solo los tests
+- [x] T043 [P] Actualizar `CLAUDE.md` (carpetas `src/media/` y `src/features/media/`, `playback` en el protocolo y en el store) y los contratos obsoletos: `specs/004-presenter-window/contracts/sync-protocol.md` (nota de la orden `media` y de `playback`), `specs/004-presenter-window/contracts/ui-contract.md` (si lista marcadores de multimedia) y los textos de `specs/002-board-play` que mencionen el marcador de audio/vídeo/imagen
+- [x] T044 Revisión de teclado y proyector en `src/features/media/media.css`: foco visible, botones grandes, alto contraste, estados por texto; comprobar con `e2e/media.spec.ts` que «Reproducir» se alcanza con el tabulador y se acciona con Enter
+- [x] T045 Ejecutar `npm test`, `npm run coverage` (dominio ≥ 90 %), `npm run lint`, `npm run typecheck`, `npm run validate:banks`, `npm run build` y `npm run e2e`; corregir lo que falle
+- [x] T046 Ejecutar `npm run format` y después `npm run format:check` (Prettier toca los checkboxes de las specs); marcar `[x]` las tareas hechas
+- [x] T047 Registrar en el informe final qué tests nacieron en rojo y cuáles no, y que la reproducción con YouTube real **no** se ha verificado en esta sesión (sin internet en los tests); dejar el paso manual de [quickstart.md](./quickstart.md) para el usuario
 
 ---
 

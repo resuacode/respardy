@@ -18,8 +18,8 @@ Acciones nuevas: `reveal()`, `setTimeLeft(left, total)`, `applyOrder(order, base
 
 Ver [contracts/sync-protocol.md](./contracts/sync-protocol.md).
 
-- `Snapshot`: `{ rev, game: Game | null, state: GameState | null, revealed, timeLeft, timeTotal, leaderId }`.
-- `Order`: unión discriminada: `{ kind: 'action', action: Action } | { kind: 'reveal' } | { kind: 'newGame' }`.
+- `Snapshot`: `{ rev, game: Game | null, state: GameState | null, revealed, timeLeft, timeTotal, playback (005), leaderId }`.
+- `Order`: unión discriminada: `{ kind: 'action', action: Action } | { kind: 'reveal' } | { kind: 'newGame' } | { kind: 'media', command, fromStep? }` (esta última, desde la 005).
 - `OrderMessage`: `{ t: 'order', orderId, baseRev, order }`.
 - Respuesta: `{ t: 'reject', orderId, message }` (el éxito se comunica con la nueva instantánea).
 

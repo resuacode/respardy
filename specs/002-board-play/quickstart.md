@@ -20,6 +20,6 @@ npm run e2e         # juega una casilla y comprueba el marcador
 3. Elegir una casilla ⇒ modal con enunciado y temporizador; la respuesta no se ve.
 4. "Revelar respuesta" ⇒ aparece; "Acierto" ⇒ el equipo suma, casilla deshabilitada, turno al siguiente.
 5. "Deshacer" ⇒ todo vuelve atrás. Recargar (F5) ⇒ el estado se conserva.
-6. Abrir una casilla de vídeo/reto ⇒ enunciado y marcador de posición, sin secreto.
+6. Abrir una casilla de reto ⇒ enunciado y marcador de posición, sin secreto (el audio, el vídeo y la imagen se reproducen desde la 005).
 7. Agotar casillas ⇒ clasificación con empates; "Nueva partida" reinicia.
 8. Probar con solo teclado (Tab/Enter) y a pantalla completa (F11).

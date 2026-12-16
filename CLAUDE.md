@@ -19,8 +19,9 @@ Web estática (React + TS + Vite) para partidas de preguntas estilo concurso. Se
 - `src/domain/`: esquemas Zod y motor del juego (funciones puras).
 - `src/store/`: stores de Zustand y persistencia en `localStorage` (borradores `respardy:drafts:v1`; partida en curso `respardy:play:v2`).
 - `src/sync/`: protocolo entre ventanas (`BroadcastChannel` `respardy:sync:v1`, sin persistencia): la pantalla de juego es el líder y el presentador envía órdenes.
-- `src/features/{home,editor,play,presenter,banks}/`: pantallas (`editor`: lista y formulario de partidas; `play`: juego; `presenter`: ventana privada `#/presentador` con la respuesta y los controles).
+- `src/media/`: reproducción sin React (005): fragmento y pistas (`clip.ts`), controlador, motores de archivo y de YouTube (`youtubeEngine.ts`, API de iframe cargada bajo demanda, dominio `youtube-nocookie.com`).
+- `src/features/{home,editor,play,presenter,banks,media}/`: pantallas (`editor`: lista y formulario de partidas; `play`: juego; `presenter`: ventana privada `#/presentador` con la respuesta y los controles; `media`: reproductor y controles de audio/vídeo/imagen. El estado de reproducción `playback` vive en el store, fuera de `rev`, y se publica en la instantánea; las órdenes `{kind:'media'}` las aplica la pantalla de juego).
 - `src/components/`: componentes reutilizables.
 - `banks/*.json`: bancos de preguntas.
-- `public/media/`: multimedia propia.
+- `public/media/`: multimedia propia (`prueba-*` son medios de prueba para los tests).
 - `e2e/`: tests de Playwright.

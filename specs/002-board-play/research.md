@@ -26,7 +26,7 @@
 
 ## Multimedia y retos
 
-- **Decisión**: `QuestionBody` hace un `switch` exhaustivo sobre `question.type`; audio/vídeo/imagen/reto muestran el enunciado y un `<div role="note">` con "Contenido multimedia disponible próximamente" o "Reto disponible próximamente". El `secret` y `answer` no se leen salvo `answer` tras revelar. `answer` de un reto no se muestra con el secreto.
+- **Decisión**: `QuestionBody` hace un `switch` exhaustivo sobre `question.type`; audio/vídeo/imagen/reto muestran el enunciado y un `<div role="note">` con "Contenido multimedia disponible próximamente" o "Reto disponible próximamente" (**desde la 005**, audio/vídeo/imagen se reproducen mediante la ranura `media`; solo el reto conserva el marcador). El `secret` y `answer` no se leen salvo `answer` tras revelar. `answer` de un reto no se muestra con el secreto.
 - **Rationale**: la 005 y la 006 sustituyen el marcador sin tocar el resto.
 
 ## Carga de la partida
