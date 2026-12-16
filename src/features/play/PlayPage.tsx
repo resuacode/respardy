@@ -1,4 +1,5 @@
 import { useEffect } from 'react'
+import { Link } from 'react-router-dom'
 import { usePlayStore } from '../../store/playStore'
 import { canUndo } from '../../domain'
 import { Board } from './Board'
@@ -10,7 +11,7 @@ import { Standings } from './Standings'
 import './play.css'
 
 interface Props {
-  /** Partida a jugar; por defecto, la de ejemplo del repositorio. */
+  /** Partida a jugar; sin ella se reanuda la partida en curso guardada. */
   game?: unknown
 }
 
@@ -35,7 +36,16 @@ export function PlayPage({ game: input }: Props) {
       </main>
     )
   }
-  if (!game || !state) return null
+  if (!game || !state) {
+    return (
+      <main className="play">
+        <h1>Respardy</h1>
+        {notice && <p role="status">{notice}</p>}
+        <p>No hay ninguna partida en curso</p>
+        <Link to="/editor">Ir al editor</Link>
+      </main>
+    )
+  }
 
   const header = (
     <>

@@ -8,8 +8,7 @@ import {
   type GameState,
   type ValidationError,
 } from '../domain'
-import exampleGame from '../features/play/exampleGame.json'
-import { clearSaved, loadSaved, save } from './persistence'
+import { clearSaved, hasSaved, loadSaved, loadSavedGame, save } from './persistence'
 
 interface PlayStore {
   game: Game | null
@@ -17,8 +16,12 @@ interface PlayStore {
   loadErrors: ValidationError[]
   notice: string | null
   error: string | null
-  /** Valida la partida (por defecto la de ejemplo) y recupera o crea su estado. */
+  /** Valida la partida y recupera o crea su estado; sin argumento, reanuda la guardada. */
   init: (input?: unknown) => void
+  /** Empieza una partida nueva con esta partida, descartando lo guardado. */
+  start: (input: unknown) => boolean
+  /** Reanuda la partida en curso guardada (o deja `game = null`). */
+  resume: () => void
   /** Aplica una acción del dominio; devuelve false si se rechaza. */
   dispatch: (action: Action) => boolean
   dismissError: () => void
@@ -34,7 +37,8 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
   notice: null,
   error: null,
 
-  init: (input = exampleGame) => {
+  init: (input) => {
+    if (input === undefined) return get().resume()
     const result = validateGame(input)
     if (!result.ok) {
       set({ game: null, state: null, loadErrors: result.error, notice: null, error: null })
@@ -42,7 +46,7 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
     }
     const game = result.value
     const saved = loadSaved(game)
-    const hadSaved = localStorage.getItem('respardy:play:v1') !== null
+    const hadSaved = hasSaved()
     const state = saved ?? createInitialState(game)
     if (!saved) clearSaved()
     set({
@@ -50,6 +54,31 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
       state,
       loadErrors: [],
       notice: !saved && hadSaved ? DISCARDED : null,
+      error: null,
+    })
+  },
+
+  start: (input) => {
+    const result = validateGame(input)
+    if (!result.ok) {
+      set({ game: null, state: null, loadErrors: result.error, notice: null, error: null })
+      return false
+    }
+    const state = createInitialState(result.value)
+    save(result.value, state)
+    set({ game: result.value, state, loadErrors: [], notice: null, error: null })
+    return true
+  },
+
+  resume: () => {
+    const saved = loadSavedGame()
+    const discarded = !saved && hasSaved()
+    if (!saved) clearSaved()
+    set({
+      game: saved?.game ?? null,
+      state: saved?.state ?? null,
+      loadErrors: [],
+      notice: discarded ? DISCARDED : null,
       error: null,
     })
   },

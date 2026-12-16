@@ -16,13 +16,13 @@ Orden de la lista: `updatedAt` descendente. `game.id` identifica el borrador.
 
 ## DraftStore (Zustand, `src/store/draftStore.ts`)
 
-| Campo         | Tipo                         | Notas                                                           |
-| ------------- | ---------------------------- | --------------------------------------------------------------- |
-| `drafts`      | `DraftEntry[]`               | cargados en `load()`                                            |
-| `loadProblem` | `string \| null`             | aviso de datos ilegibles / versión desconocida / entradas fuera |
-| `saveFailed`  | `boolean`                    | último guardado falló                                           |
-| `importErrors`| `ValidationError[]`          | errores del último import (vacío si no hay)                     |
-| `notice`      | `string \| null`             | p. ej. "id repetido: importada como copia"                      |
+| Campo          | Tipo                | Notas                                                           |
+| -------------- | ------------------- | --------------------------------------------------------------- |
+| `drafts`       | `DraftEntry[]`      | cargados en `load()`                                            |
+| `loadProblem`  | `string \| null`    | aviso de datos ilegibles / versión desconocida / entradas fuera |
+| `saveFailed`   | `boolean`           | último guardado falló                                           |
+| `importErrors` | `ValidationError[]` | errores del último import (vacío si no hay)                     |
+| `notice`       | `string \| null`    | p. ej. "id repetido: importada como copia"                      |
 
 Acciones: `load()`, `create(): id`, `update(id, game)`, `duplicate(id): id`, `remove(id)`, `importText(text): id \| null`, `importSample(): id`, `dismiss()`.
 
@@ -60,9 +60,9 @@ Reglas de carga: JSON válido, `version === 2`, `validateGame(game)` ok, y las c
 
 ## Almacenamiento: claves
 
-| Clave                              | Contenido                       | Feature |
-| ---------------------------------- | ------------------------------- | ------- |
-| `respardy:drafts:v1`               | `{ version: 1, drafts }`        | 003     |
-| `respardy:drafts:v1:backup`        | texto ilegible original         | 003     |
-| `respardy:play:v2`                 | `SavedGameV2`                   | 003     |
-| `respardy:play:v1`                 | obsoleta; migrada y borrada     | 002     |
+| Clave                       | Contenido                   | Feature |
+| --------------------------- | --------------------------- | ------- |
+| `respardy:drafts:v1`        | `{ version: 1, drafts }`    | 003     |
+| `respardy:drafts:v1:backup` | texto ilegible original     | 003     |
+| `respardy:play:v2`          | `SavedGameV2`               | 003     |
+| `respardy:play:v1`          | obsoleta; migrada y borrada | 002     |

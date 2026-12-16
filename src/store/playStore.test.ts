@@ -16,10 +16,37 @@ describe('playStore', () => {
     expect(s.state?.scores).toEqual({ a: 0, b: 0 })
   })
 
-  it('init sin argumentos carga la partida de ejemplo', () => {
+  it('init sin argumentos reanuda la partida guardada o deja game = null', () => {
     usePlayStore.getState().init()
-    expect(usePlayStore.getState().game?.id).toBe('ejemplo-cumple')
+    expect(usePlayStore.getState().game).toBeNull()
     expect(usePlayStore.getState().loadErrors).toEqual([])
+    usePlayStore.getState().start(buildGame())
+    usePlayStore.getState().dispatch(select)
+    usePlayStore.setState({ game: null, state: null })
+    usePlayStore.getState().init()
+    expect(usePlayStore.getState().game?.id).toBe('test')
+    expect(usePlayStore.getState().state?.active).not.toBeNull()
+  })
+
+  it('start valida, descarta lo guardado y guarda el estado inicial', () => {
+    usePlayStore.getState().init(buildGame())
+    usePlayStore.getState().dispatch(select)
+    expect(usePlayStore.getState().start(buildGame({ id: 'otra', title: 'Otra' }))).toBe(true)
+    const s = usePlayStore.getState()
+    expect(s.game?.title).toBe('Otra')
+    expect(s.state?.active).toBeNull()
+    expect(loadSaved(buildGame({ id: 'otra' }))).not.toBeNull()
+    expect(loadSaved(buildGame())).toBeNull()
+  })
+
+  it('start con una partida inválida devuelve false y rellena loadErrors', () => {
+    expect(usePlayStore.getState().start({ schemaVersion: 1 })).toBe(false)
+    expect(usePlayStore.getState().loadErrors.length).toBeGreaterThan(0)
+  })
+
+  it('resume sin nada guardado deja game = null', () => {
+    usePlayStore.getState().resume()
+    expect(usePlayStore.getState().game).toBeNull()
   })
 
   it('init con una partida inválida rellena loadErrors', () => {
@@ -53,7 +80,7 @@ describe('playStore', () => {
     usePlayStore.getState().dispatch(select)
     usePlayStore.getState().init(buildGame())
     expect(usePlayStore.getState().state?.active).not.toBeNull()
-    localStorage.setItem('respardy:play:v1', '{roto')
+    localStorage.setItem('respardy:play:v2', '{roto')
     usePlayStore.getState().init(buildGame())
     expect(usePlayStore.getState().state?.active).toBeNull()
     expect(usePlayStore.getState().notice).toMatch(/guardada/i)

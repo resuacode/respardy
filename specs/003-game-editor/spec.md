@@ -119,7 +119,7 @@ El presentador define los equipos (nombre, color y miembros opcionales), los aju
 3. **Given** un equipo, **When** se añaden miembros, **Then** se pueden añadir, reordenar o quitar; si no hay miembros, el equipo sigue siendo válido.
 4. **Given** los ajustes, **When** se activa «Permitir robo» o «Penalizar fallos» o se cambia el tiempo por defecto, **Then** el cambio se guarda y la pantalla de juego lo respeta.
 5. **Given** que se añade un valor de fila, **When** se muestra cada categoría, **Then** aparece una casilla nueva vacía para ese valor; si se quita un valor de fila, se retira la pregunta de ese valor tras confirmarlo cuando ya tenía contenido.
-6. **Given** el modo de una categoría (equipo o individual), **When** se cambia, **Then** se guarda y la pantalla de juego lo respeta (el modo individual requiere equipos con miembros; si no los hay, el editor lo señala mediante la validación del motor, no con una regla propia).
+6. **Given** el modo de una categoría (equipo o individual), **When** se cambia, **Then** se guarda y la pantalla de juego lo respeta (en modo individual, indica el miembro que responde cuando el equipo tiene miembros; sin miembros, el motor lo admite y no se indica ninguno).
 
 ---
 

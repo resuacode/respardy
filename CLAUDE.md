@@ -17,8 +17,8 @@ Web estática (React + TS + Vite) para partidas de preguntas estilo concurso. Se
 ## Estructura
 
 - `src/domain/`: esquemas Zod y motor del juego (funciones puras).
-- `src/store/`: stores de Zustand.
-- `src/features/{home,editor,play,banks}/`: pantallas.
+- `src/store/`: stores de Zustand y persistencia en `localStorage` (borradores `respardy:drafts:v1`; partida en curso `respardy:play:v2`).
+- `src/features/{home,editor,play,banks}/`: pantallas (`editor`: lista y formulario de partidas; `play`: juego).
 - `src/components/`: componentes reutilizables.
 - `banks/*.json`: bancos de preguntas.
 - `public/media/`: multimedia propia.

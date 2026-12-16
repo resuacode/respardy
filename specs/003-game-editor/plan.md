@@ -30,14 +30,14 @@ Editor para que el presentador cree, edite, duplique, borre, exporte e importe p
 
 _GATE: Must pass before Phase 0 research. Re-check after Phase 1 design._
 
-| Principio              | Cumplimiento                                                                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| I. Spec primero        | ✅ Spec 003 con checklist validada; el plan deriva de ella.                                                                                                               |
-| II. Test primero (TDD) | ✅ `tasks.md` pone cada test (operaciones, almacenamiento, stores, componentes, e2e) antes de su implementación.                                                          |
-| III. Dominio puro      | ✅ `src/domain/` no cambia (R8). Las operaciones de edición son puras pero viven en `src/features/editor`; `localStorage` solo en `src/store/`.                           |
+| Principio              | Cumplimiento                                                                                                                                                                  |
+| ---------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| I. Spec primero        | ✅ Spec 003 con checklist validada; el plan deriva de ella.                                                                                                                   |
+| II. Test primero (TDD) | ✅ `tasks.md` pone cada test (operaciones, almacenamiento, stores, componentes, e2e) antes de su implementación.                                                              |
+| III. Dominio puro      | ✅ `src/domain/` no cambia (R8). Las operaciones de edición son puras pero viven en `src/features/editor`; `localStorage` solo en `src/store/`.                               |
 | IV. Datos declarativos | ✅ Import y «Jugar» pasan por `validateGame`; el tipo de pregunta sigue siendo la unión discriminada del esquema y el editor cubre sus seis tipos (exigido por el principio). |
-| V. Aula y fiesta       | ✅ Español, foco visible, teclado, errores con texto (no solo color), diálogos con foco atrapado. Los secretos de reto se editan en un campo, nunca se muestran en la lista. |
-| VI. Simplicidad        | ⚠️ Excepción → **enmienda PATCH 1.0.1** propuesta (R6). Sin dependencias, sin backend, sin cuentas.                                                                       |
+| V. Aula y fiesta       | ✅ Español, foco visible, teclado, errores con texto (no solo color), diálogos con foco atrapado. Los secretos de reto se editan en un campo, nunca se muestran en la lista.  |
+| VI. Simplicidad        | ⚠️ Excepción → **enmienda PATCH 1.0.1** propuesta (R6). Sin dependencias, sin backend, sin cuentas.                                                                           |
 
 **Resultado**: pasa, con la enmienda PATCH del principio VI aplicada en la tarea de cierre mediante `/speckit-constitution`. **Re-check post-diseño**: igual; el diseño añade persistencia solo de borradores y de la partida en curso.
 
@@ -94,7 +94,7 @@ e2e/editor.spec.ts               # NUEVO: crear mínima, jugar una casilla, marc
 
 ## Complexity Tracking
 
-| Violación                                                                  | Why Needed                                                                                                   | Simpler Alternative Rejected Because                                                                  |
-| -------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
-| Cambiar el formato de la partida en curso (v1 → v2 con instantánea)        | Sin la partida no se puede reanudar tras recargar una partida propia, y editar el borrador rompería el estado | Guardar solo un puntero al borrador: la edición o el borrado corrompe la partida en curso             |
-| `localStorage` para la partida en curso (excepción heredada de la 002)     | Recargar sin perder la partida                                                                               | Convertida en regla con la enmienda PATCH 1.0.1                                                        |
+| Violación                                                              | Why Needed                                                                                                    | Simpler Alternative Rejected Because                                                      |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
+| Cambiar el formato de la partida en curso (v1 → v2 con instantánea)    | Sin la partida no se puede reanudar tras recargar una partida propia, y editar el borrador rompería el estado | Guardar solo un puntero al borrador: la edición o el borrado corrompe la partida en curso |
+| `localStorage` para la partida en curso (excepción heredada de la 002) | Recargar sin perder la partida                                                                                | Convertida en regla con la enmienda PATCH 1.0.1                                           |

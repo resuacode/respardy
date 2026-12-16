@@ -1,9 +1,9 @@
 <!--
 Sync Impact Report
-- Version: (template) → 1.0.0
-- Principios añadidos: I–VI (todos nuevos)
-- Secciones añadidas: Restricciones técnicas, Flujo de desarrollo, Gobernanza
-- Plantillas revisadas: plan-template.md ✅ (Constitution Check aplica estos principios), spec-template.md ✅, tasks-template.md ✅ (tests antes que implementación)
+- Version: 1.0.0 → 1.0.1 (PATCH: aclaración)
+- Principios modificados: VI (Simplicidad) — la segunda frase pasa a incluir la partida en curso, que la 002 ya guardaba como excepción
+- Secciones añadidas/eliminadas: ninguna
+- Plantillas revisadas: plan-template.md ✅, spec-template.md ✅, tasks-template.md ✅ (sin cambios)
 - TODOs pendientes: ninguno
 -->
 
@@ -30,7 +30,7 @@ Partidas, categorías, preguntas y bancos son JSON que cumple un único esquema 
 La interfaz está en español y se lee en un proyector a distancia: tipografía grande, alto contraste, controles operables con teclado y foco visible, y nada esencial que dependa solo del color. El presentador controla la partida desde un único dispositivo. Las respuestas y secretos de las pruebas nunca se muestran por accidente: siempre hay una acción explícita de "revelar".
 
 ### VI. Simplicidad (YAGNI)
-Es una web estática sin backend, sin cuentas y sin persistencia de resultados. Solo se guardan en local los borradores de partidas (`localStorage`), con exportación e importación en JSON. Toda dependencia o abstracción nueva tiene que justificarse en el plan de la feature.
+Es una web estática sin backend, sin cuentas y sin persistencia de resultados. Solo se guardan en local (`localStorage`) los borradores de partidas y la partida en curso (con su propia copia de la partida), con exportación e importación en JSON. Toda dependencia o abstracción nueva tiene que justificarse en el plan de la feature.
 
 ## Restricciones técnicas
 
@@ -50,4 +50,4 @@ Es una web estática sin backend, sin cuentas y sin persistencia de resultados. 
 
 Esta constitución prevalece sobre cualquier otra práctica del proyecto. Cada plan incluye un "Constitution Check" que verifica los principios I–VI, y cualquier excepción se documenta y justifica en la sección "Complexity Tracking" del plan. Las enmiendas se hacen con `/speckit-constitution` y siguen semver: MAJOR si se elimina o redefine un principio, MINOR si se añade un principio o una sección y PATCH si son aclaraciones.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-16
+**Version**: 1.0.1 | **Ratified**: 2026-12-16 | **Last Amended**: 2026-12-16
