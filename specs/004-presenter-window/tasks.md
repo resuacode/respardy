@@ -19,7 +19,7 @@ description: 'Lista de tareas de la feature 004: ventana de presentador'
 
 ## Phase 1: Setup
 
-- [ ] T001 Crear `src/sync/testUtils.ts` con un canal en memoria (`createMemoryBus()` que devuelve transportes conectados entre sí) y un reloj falso reutilizable, para probar el protocolo sin `BroadcastChannel`
+- [x] T001 Crear `src/sync/testUtils.ts` con un canal en memoria (`createMemoryBus()` que devuelve transportes conectados entre sí) y un reloj falso reutilizable, para probar el protocolo sin `BroadcastChannel`
 
 ---
 
@@ -27,14 +27,14 @@ description: 'Lista de tareas de la feature 004: ventana de presentador'
 
 **⚠️ CRITICAL**: ninguna historia empieza hasta terminar esta fase.
 
-- [ ] T002 [P] Test rojo de los esquemas de mensajes en `src/sync/protocol.test.ts` (acepta cada `t` de [sync-protocol.md](./contracts/sync-protocol.md); descarta basura, tipos desconocidos y `order` mal formadas; `Order` válida solo para las acciones del dominio, `reveal` y `newGame`)
-- [ ] T003 Implementar `src/sync/protocol.ts` (esquemas Zod, tipos y constantes: nombre del canal, 300 ms, 2 s, 5 s)
-- [ ] T004 [P] Test rojo de `src/sync/transport.test.ts` (el bus en memoria entrega a los demás y no al emisor; `createTransport()` devuelve `null` sin `BroadcastChannel`; `close` deja de recibir)
-- [ ] T005 Implementar `src/sync/transport.ts` (interfaz `Transport`, adaptador `BroadcastChannel`, `createTransport()`)
-- [ ] T006 Test rojo en `src/store/playStore.test.ts` para `revealed`, `timeLeft`/`timeTotal` y `rev` ([data-model.md](./data-model.md) estado de juego ampliado): `reveal()` pone `revealed`, cualquier acción aplicada, `init`, `start`, `resume` y `newGame` lo reinician, `rev` sube con cada cambio y no con `setTimeLeft`; `applyOrder(order, baseRev)` aplica acciones, `reveal` y `newGame` (solo con partida terminada) y rechaza con mensaje si `baseRev` no coincide o el dominio rechaza
-- [ ] T007 Implementar en `src/store/playStore.ts` los campos `revealed`, `timeLeft`, `timeTotal`, `rev` y las acciones `reveal`, `setTimeLeft`, `applyOrder`
-- [ ] T008 Test rojo (actualizar los existentes) en `src/features/play/QuestionModal.test.tsx`, `QuestionModal.steal.test.tsx`, `Timer.test.tsx` y `PlayPage.play.test.tsx`: la solución aparece solo cuando `revealed` es verdadero (prop), «Revelar respuesta» llama a `onReveal`, `Timer` informa del tiempo restante con `onTick`, y la partida sigue funcionando igual en `PlayPage`
-- [ ] T009 Adaptar `src/features/play/QuestionModal.tsx`, `Timer.tsx` y `PlayPage.tsx` para que `revealed` y el tiempo vivan en el store (el modal recibe `revealed`/`onReveal`; `Timer` vuelca el tiempo con `onTick` → `setTimeLeft`)
+- [x] T002 [P] Test rojo de los esquemas de mensajes en `src/sync/protocol.test.ts` (acepta cada `t` de [sync-protocol.md](./contracts/sync-protocol.md); descarta basura, tipos desconocidos y `order` mal formadas; `Order` válida solo para las acciones del dominio, `reveal` y `newGame`)
+- [x] T003 Implementar `src/sync/protocol.ts` (esquemas Zod, tipos y constantes: nombre del canal, 300 ms, 2 s, 5 s)
+- [x] T004 [P] Test rojo de `src/sync/transport.test.ts` (el bus en memoria entrega a los demás y no al emisor; `createTransport()` devuelve `null` sin `BroadcastChannel`; `close` deja de recibir)
+- [x] T005 Implementar `src/sync/transport.ts` (interfaz `Transport`, adaptador `BroadcastChannel`, `createTransport()`)
+- [x] T006 Test rojo en `src/store/playStore.test.ts` para `revealed`, `timeLeft`/`timeTotal` y `rev` ([data-model.md](./data-model.md) estado de juego ampliado): `reveal()` pone `revealed`, cualquier acción aplicada, `init`, `start`, `resume` y `newGame` lo reinician, `rev` sube con cada cambio y no con `setTimeLeft`; `applyOrder(order, baseRev)` aplica acciones, `reveal` y `newGame` (solo con partida terminada) y rechaza con mensaje si `baseRev` no coincide o el dominio rechaza
+- [x] T007 Implementar en `src/store/playStore.ts` los campos `revealed`, `timeLeft`, `timeTotal`, `rev` y las acciones `reveal`, `setTimeLeft`, `applyOrder`
+- [x] T008 Test rojo (actualizar los existentes) en `src/features/play/QuestionModal.test.tsx`, `QuestionModal.steal.test.tsx`, `Timer.test.tsx` y `PlayPage.play.test.tsx`: la solución aparece solo cuando `revealed` es verdadero (prop), «Revelar respuesta» llama a `onReveal`, `Timer` informa del tiempo restante con `onTick`, y la partida sigue funcionando igual en `PlayPage`
+- [x] T009 Adaptar `src/features/play/QuestionModal.tsx`, `Timer.tsx` y `PlayPage.tsx` para que `revealed` y el tiempo vivan en el store (el modal recibe `revealed`/`onReveal`; `Timer` vuelca el tiempo con `onTick` → `setTimeLeft`)
 
 **Checkpoint**: la 002 sigue verde con «revelada» y tiempo en el store.
 
@@ -46,15 +46,15 @@ description: 'Lista de tareas de la feature 004: ventana de presentador'
 
 **Independent Test**: con la pantalla de juego y `#/presentador` conectadas, abrir una casilla, ver la respuesta solo en la del presentador, fallo → robo → acierto y revelar (spec US1).
 
-- [ ] T010 [P] [US1] Test rojo `src/sync/leader.test.ts` (FR-008, FR-012): emite `snapshot` al recibir `hello` y en cada cambio del store, con `heartbeat` cada 2 s; aplica `order` con `baseRev` correcto; con `baseRev` obsoleto responde `reject`; el rechazo del dominio llega como `reject`; sin partida emite instantánea con `game: null`; emite `bye` al cerrar
-- [ ] T011 [US1] Implementar `src/sync/leader.ts` (controlador sin React sobre `Transport` y el store)
-- [ ] T012 [P] [US1] Test rojo `src/sync/presenterLink.test.ts` (FR-013, FR-014, FR-017): `connecting` → `connected` al recibir la instantánea; `hello` al arrancar; `disconnected` a los 5 s sin mensajes o con `bye`; vuelve a `connected` con una nueva; `send(order)` incluye `baseRev` de la última instantánea; `reject` propio deja `error`; sin transporte → `unsupported`
-- [ ] T013 [US1] Implementar `src/sync/presenterLink.ts`
-- [ ] T014 [P] [US1] Test rojo `src/features/presenter/PresenterPage.test.tsx` (FR-002 a FR-005, FR-007, FR-013): nota «Vista del presentador: no proyectar»; con pregunta abierta, «Respuesta (privada)» con la solución y la opción correcta marcada con texto «✔ Correcta»; «Sin respuesta definida» si falta; «Respuesta mostrada/oculta al público»; «Acierto», «Fallo», «Revelar respuesta» y el grupo «Equipo que roba» envían las órdenes; marcador con el turno resaltado; sin partida, el aviso de [ui-contract.md](./contracts/ui-contract.md) y controles inactivos; desconectado desactiva controles; `reject` se muestra en `role="alert"`
-- [ ] T015 [US1] Implementar `src/features/presenter/PresenterPage.tsx`, `PresenterQuestion.tsx`, `usePresenterLink.ts` y `presenter.css` (reutiliza `Scoreboard` y `QuestionBody` de `features/play`; extraer una vista de solo lectura del temporizador si hace falta)
-- [ ] T016 [P] [US1] Test rojo `src/features/play/PlayPage.presenter.test.tsx` (FR-006, FR-007, SC-005): con el líder y un presentador conectados por el bus en memoria, el DOM de la pantalla de juego NO contiene la respuesta ni la opción correcta hasta revelar; revelar desde el presentador la muestra en la pantalla de juego; revelar desde la pantalla de juego actualiza al presentador
-- [ ] T017 [US1] Crear `src/features/presenter/useLeader.ts` y montarlo en `src/features/play/PlayPage.tsx` (crea el `leader` mientras haya partida; sin cambios visibles todavía) y añadir la ruta `/presentador` en `src/App.tsx`
-- [ ] T018 [US1] e2e `e2e/presenter.spec.ts` con dos páginas del mismo contexto: importar la muestra y «Jugar» en la página A, abrir `#/presentador` en B, elegir casilla, comprobar que la respuesta solo está en B, «Fallo» → robo → «Acierto» desde B, revelar desde B y ver la solución en A y el marcador igual en ambas
+- [x] T010 [P] [US1] Test rojo `src/sync/leader.test.ts` (FR-008, FR-012): emite `snapshot` al recibir `hello` y en cada cambio del store, con `heartbeat` cada 2 s; aplica `order` con `baseRev` correcto; con `baseRev` obsoleto responde `reject`; el rechazo del dominio llega como `reject`; sin partida emite instantánea con `game: null`; emite `bye` al cerrar
+- [x] T011 [US1] Implementar `src/sync/leader.ts` (controlador sin React sobre `Transport` y el store)
+- [x] T012 [P] [US1] Test rojo `src/sync/presenterLink.test.ts` (FR-013, FR-014, FR-017): `connecting` → `connected` al recibir la instantánea; `hello` al arrancar; `disconnected` a los 5 s sin mensajes o con `bye`; vuelve a `connected` con una nueva; `send(order)` incluye `baseRev` de la última instantánea; `reject` propio deja `error`; sin transporte → `unsupported`
+- [x] T013 [US1] Implementar `src/sync/presenterLink.ts`
+- [x] T014 [P] [US1] Test rojo `src/features/presenter/PresenterPage.test.tsx` (FR-002 a FR-005, FR-007, FR-013): nota «Vista del presentador: no proyectar»; con pregunta abierta, «Respuesta (privada)» con la solución y la opción correcta marcada con texto «✔ Correcta»; «Sin respuesta definida» si falta; «Respuesta mostrada/oculta al público»; «Acierto», «Fallo», «Revelar respuesta» y el grupo «Equipo que roba» envían las órdenes; marcador con el turno resaltado; sin partida, el aviso de [ui-contract.md](./contracts/ui-contract.md) y controles inactivos; desconectado desactiva controles; `reject` se muestra en `role="alert"`
+- [x] T015 [US1] Implementar `src/features/presenter/PresenterPage.tsx`, `PresenterQuestion.tsx`, `usePresenterLink.ts` y `presenter.css` (reutiliza `Scoreboard` y `QuestionBody` de `features/play`; extraer una vista de solo lectura del temporizador si hace falta)
+- [x] T016 [P] [US1] Test rojo `src/features/play/PlayPage.presenter.test.tsx` (FR-006, FR-007, SC-005): con el líder y un presentador conectados por el bus en memoria, el DOM de la pantalla de juego NO contiene la respuesta ni la opción correcta hasta revelar; revelar desde el presentador la muestra en la pantalla de juego; revelar desde la pantalla de juego actualiza al presentador
+- [x] T017 [US1] Crear `src/features/presenter/useLeader.ts` y montarlo en `src/features/play/PlayPage.tsx` (crea el `leader` mientras haya partida; sin cambios visibles todavía) y añadir la ruta `/presentador` en `src/App.tsx`
+- [x] T018 [US1] e2e `e2e/presenter.spec.ts` con dos páginas del mismo contexto: importar la muestra y «Jugar» en la página A, abrir `#/presentador` en B, elegir casilla, comprobar que la respuesta solo está en B, «Fallo» → robo → «Acierto» desde B, revelar desde B y ver la solución en A y el marcador igual en ambas
 
 **Checkpoint**: MVP funcional (SC-001, SC-005).
 

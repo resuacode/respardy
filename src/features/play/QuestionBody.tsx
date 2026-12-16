@@ -3,6 +3,8 @@ import type { Question } from '../../domain'
 interface Props {
   question: Question
   revealed: boolean
+  /** Marca la opción correcta en la lista (vista privada del presentador). */
+  showCorrect?: boolean
 }
 
 // Se sustituirán por la reproducción multimedia (005) y la dinámica de retos (006)
@@ -13,14 +15,19 @@ const PLACEHOLDERS: Partial<Record<Question['type'], string>> = {
   challenge: 'Reto disponible próximamente',
 }
 
-export function QuestionBody({ question, revealed }: Props) {
+export function QuestionBody({ question, revealed, showCorrect = false }: Props) {
   return (
     <div className="question">
       <p className="question__prompt">{question.prompt}</p>
       {question.type === 'choice' && (
         <ol className="question__options" aria-label="Opciones" type="A">
           {question.options.map((o, i) => (
-            <li key={i}>{o}</li>
+            <li key={i}>
+              {o}
+              {showCorrect && i === question.correctIndex && (
+                <strong className="question__correct"> ✔ Correcta</strong>
+              )}
+            </li>
           ))}
         </ol>
       )}

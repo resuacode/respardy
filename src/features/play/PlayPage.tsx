@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { usePlayStore } from '../../store/playStore'
 import { canUndo } from '../../domain'
+import type { Transport } from '../../sync/transport'
+import { useLeader } from '../presenter/useLeader'
 import { Board } from './Board'
 import { Controls } from './Controls'
 import { QuestionModal } from './QuestionModal'
@@ -11,17 +13,20 @@ import { Standings } from './Standings'
 import './play.css'
 
 interface Props {
+  /** Abre el canal con la ventana del presentador (por defecto, el del navegador). */
+  connect?: () => Transport | null
   /** Partida a jugar; sin ella se reanuda la partida en curso guardada. */
   game?: unknown
 }
 
-export function PlayPage({ game: input }: Props) {
+export function PlayPage({ game: input, connect }: Props) {
   const { game, state, error, notice, loadErrors, init, dispatch, newGame } = usePlayStore()
   const revealed = usePlayStore((s) => s.revealed)
   const reveal = usePlayStore((s) => s.reveal)
   const setTimeLeft = usePlayStore((s) => s.setTimeLeft)
 
   useEffect(() => init(input), [init, input])
+  useLeader(connect)
 
   if (loadErrors.length > 0) {
     return (
