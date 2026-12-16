@@ -7,6 +7,7 @@ import {
   type Game,
   type GameState,
 } from '../../domain'
+import { MediaStage } from '../media/MediaStage'
 import { QuestionBody } from './QuestionBody'
 import { Timer } from './Timer'
 
@@ -75,7 +76,15 @@ function ModalContent({ game, state, onAction, revealed, onReveal, onTick }: Pro
             )}
           </div>
         )}
-        <QuestionBody question={question} revealed={revealed} />
+        <QuestionBody
+          question={question}
+          revealed={revealed}
+          media={
+            question.type === 'audio' || question.type === 'video' || question.type === 'image' ? (
+              <MediaStage question={question} />
+            ) : undefined
+          }
+        />
         {active.awaitingSteal && (
           <div role="group" aria-label="Equipo que roba" className="modal__steal">
             {candidates.map((id) => (

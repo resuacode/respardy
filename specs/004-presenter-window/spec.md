@@ -68,7 +68,7 @@ El presentador puede cerrar o recargar cualquiera de las dos ventanas, o abrir u
 ### Edge Cases
 
 - Respuesta vacía o ausente en una pregunta (p. ej. de tipo reto o multimedia sin respuesta): el panel privado indica «Sin respuesta definida» y el secreto de un reto sigue sin mostrarse en la pantalla proyectada.
-- Preguntas de audio, vídeo, imagen y reto: se muestran con marcador de posición como en la 002, y se puntúan igual desde la ventana del presentador.
+- Preguntas de audio, vídeo, imagen y reto: en la 004 se mostraban con marcador de posición; desde la 005 el audio, el vídeo y la imagen se reproducen (el reto sigue con marcador hasta la 006) y todas se puntúan igual desde la ventana del presentador.
 - Partida terminada: ambas ventanas muestran la clasificación; la del presentador permite deshacer o empezar partida nueva.
 - Cambio de partida desde el editor mientras la ventana del presentador está abierta: la ventana del presentador pasa a mostrar la partida nueva o el aviso de «no hay partida» sin quedarse con datos obsoletos (ni respuestas) de la anterior.
 - Dos ventanas de presentador pulsan «Acierto» casi a la vez: solo se aplica una acción.

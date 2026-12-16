@@ -135,3 +135,26 @@ describe('presenterLink', () => {
     link.stop()
   })
 })
+
+describe('presenterLink · playback (005)', () => {
+  it('conserva playback de la instantánea en la vista', () => {
+    const bus = createMemoryBus()
+    const leader = bus.transport()
+    const link = createPresenterLink({ connect: () => bus.transport(), id: 'P' })
+    link.start()
+    const playback = { status: 'paused', step: 2, blocked: true, error: null }
+    leader.post({
+      t: 'snapshot',
+      leaderId: 'L',
+      rev: 1,
+      game: null,
+      state: null,
+      revealed: false,
+      timeLeft: null,
+      timeTotal: null,
+      playback,
+    })
+    expect(link.getView().snapshot?.playback).toEqual(playback)
+    link.stop()
+  })
+})

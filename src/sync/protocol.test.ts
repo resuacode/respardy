@@ -39,6 +39,47 @@ describe('parseMessage', () => {
   })
 })
 
+describe('mensajes de reproducción (005)', () => {
+  const snap = {
+    t: 'snapshot',
+    leaderId: 'l',
+    rev: 3,
+    revealed: false,
+    timeLeft: null,
+    timeTotal: null,
+    game: null,
+    state: null,
+  }
+  const playback = { status: 'playing', step: 1, blocked: false, error: null }
+
+  it('acepta una instantánea con playback y sin él (se lee como null)', () => {
+    expect(parseMessage({ ...snap, playback })).toMatchObject({ playback })
+    expect(parseMessage({ ...snap, playback: null })).toMatchObject({ playback: null })
+    expect(parseMessage(snap)).toMatchObject({ playback: null })
+  })
+
+  it('descarta un playback con un estado desconocido', () => {
+    expect(parseMessage({ ...snap, playback: { ...playback, status: 'otro' } })).toBeNull()
+  })
+
+  it('acepta la orden media con cada comando y nextStep con fromStep', () => {
+    for (const command of ['play', 'pause', 'replay', 'retry']) {
+      expect(parseOrder({ kind: 'media', command })).toEqual({ kind: 'media', command })
+    }
+    expect(parseOrder({ kind: 'media', command: 'nextStep', fromStep: 0 })).toEqual({
+      kind: 'media',
+      command: 'nextStep',
+      fromStep: 0,
+    })
+  })
+
+  it('descarta comandos desconocidos y fromStep no entero', () => {
+    expect(parseOrder({ kind: 'media', command: 'volumen' })).toBeNull()
+    expect(parseOrder({ kind: 'media', command: 'nextStep', fromStep: 1.5 })).toBeNull()
+    expect(parseOrder({ kind: 'media', command: 'nextStep', fromStep: 'a' })).toBeNull()
+  })
+})
+
 describe('parseOrder', () => {
   it('acepta cada acción del dominio, reveal y newGame', () => {
     const actions = [

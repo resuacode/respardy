@@ -236,3 +236,56 @@ describe('liderazgo entre pantallas de juego (US3)', () => {
     leader.stop()
   })
 })
+
+describe('leader · reproducción (005)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    resetPlay()
+    const game = buildGame()
+    game.categories[0]!.questions[0] = {
+      type: 'audio',
+      points: 100,
+      prompt: 'Audio',
+      media: { kind: 'file', src: 'media/a.wav', start: 1, end: 9 },
+      revealSteps: [3, 5],
+    }
+    usePlayStore.getState().start(game)
+    usePlayStore.getState().dispatch(select)
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('publica una instantánea cuando solo cambia playback, sin subir rev', () => {
+    const { leader, snapshots } = setup()
+    leader.activate()
+    const before = snapshots().length
+    const { rev } = usePlayStore.getState()
+    usePlayStore.getState().reportPlayback({ status: 'playing' })
+    expect(snapshots()).toHaveLength(before + 1)
+    expect(snapshots().at(-1)).toMatchObject({ rev, playback: { status: 'playing', step: 0 } })
+  })
+
+  it('aplica una orden media y rechaza una obsoleta', () => {
+    const { leader, other, received } = setup()
+    leader.activate()
+    const { rev } = usePlayStore.getState()
+    other.post({
+      t: 'order',
+      id: 'P',
+      orderId: 'o1',
+      baseRev: rev,
+      order: { kind: 'media', command: 'nextStep', fromStep: 0 },
+    })
+    expect(usePlayStore.getState().playback.step).toBe(1)
+    other.post({
+      t: 'order',
+      id: 'P',
+      orderId: 'o2',
+      baseRev: rev - 1,
+      order: { kind: 'media', command: 'play' },
+    })
+    expect(received.find((m) => m.t === 'reject')).toMatchObject({
+      orderId: 'o2',
+      message: STALE_MESSAGE,
+    })
+  })
+})
