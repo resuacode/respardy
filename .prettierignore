@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+.specify
+.claude
+playwright-report
+test-results

@@ -1,0 +1,33 @@
+:root {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: dark;
+  --bg: #0b1640;
+  --cell: #1a2a8a;
+  --accent: #f5c518;
+  --text: #ffffff;
+  background: var(--bg);
+  color: var(--text);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.home {
+  display: grid;
+  place-content: center;
+  min-height: 100vh;
+  text-align: center;
+}
+
+.home h1 {
+  font-size: clamp(3rem, 10vw, 7rem);
+  margin: 0;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
