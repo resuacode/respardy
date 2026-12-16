@@ -90,8 +90,8 @@ e2e/media.spec.ts
 
 ## Complexity Tracking
 
-| Elemento añadido                                | Por qué hace falta                                                                          | Alternativa más simple descartada                                                                                         |
-| ----------------------------------------------- | ------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| Interfaz `MediaEngine` (2 implementaciones)     | Archivo y YouTube se controlan con APIs distintas; el controlador y los tests no deben saberlo | `if (kind === 'youtube')` repartido por los componentes: no se puede probar sin internet y duplica la lógica del fragmento |
-| Carga dinámica del script de la API de YouTube  | Es la forma documentada de recibir eventos de estado y errores del reproductor              | Iframe sin API: no se puede parar en el fin, ni pausar, ni detectar fallos. Paquete npm: dependencia nueva sin necesidad  |
-| `playback` fuera de `rev`, con orden `media`    | Que el fin natural de un fragmento no invalide el «Acierto» que el presentador ya iba a pulsar | Subir `rev` en cada cambio: rechazos espurios («La partida ha cambiado») justo cuando termina el audio                    |
+| Elemento añadido                               | Por qué hace falta                                                                             | Alternativa más simple descartada                                                                                          |
+| ---------------------------------------------- | ---------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Interfaz `MediaEngine` (2 implementaciones)    | Archivo y YouTube se controlan con APIs distintas; el controlador y los tests no deben saberlo | `if (kind === 'youtube')` repartido por los componentes: no se puede probar sin internet y duplica la lógica del fragmento |
+| Carga dinámica del script de la API de YouTube | Es la forma documentada de recibir eventos de estado y errores del reproductor                 | Iframe sin API: no se puede parar en el fin, ni pausar, ni detectar fallos. Paquete npm: dependencia nueva sin necesidad   |
+| `playback` fuera de `rev`, con orden `media`   | Que el fin natural de un fragmento no invalide el «Acierto» que el presentador ya iba a pulsar | Subir `rev` en cada cambio: rechazos espurios («La partida ha cambiado») justo cuando termina el audio                     |

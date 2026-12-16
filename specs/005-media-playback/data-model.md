@@ -4,12 +4,12 @@ No hay entidades persistentes nuevas ni cambios en `src/domain/`.
 
 ## `PlaybackView` (efímero; en el store y en la instantánea)
 
-| Campo     | Tipo                                                  | Notas                                                      |
-| --------- | ----------------------------------------------------- | ---------------------------------------------------------- |
-| `status`  | `'idle' \| 'playing' \| 'paused' \| 'ended' \| 'error'` | `idle` = nada reproducido aún                              |
-| `step`    | entero ≥ 0                                            | pista actual (0 = primera); siempre 0 sin `revealSteps`    |
-| `blocked` | booleano                                              | el navegador impidió reproducir sin gesto                  |
-| `error`   | `string \| null`                                      | mensaje en español si `status === 'error'`                 |
+| Campo     | Tipo                                                    | Notas                                                   |
+| --------- | ------------------------------------------------------- | ------------------------------------------------------- |
+| `status`  | `'idle' \| 'playing' \| 'paused' \| 'ended' \| 'error'` | `idle` = nada reproducido aún                           |
+| `step`    | entero ≥ 0                                              | pista actual (0 = primera); siempre 0 sin `revealSteps` |
+| `blocked` | booleano                                                | el navegador impidió reproducir sin gesto               |
+| `error`   | `string \| null`                                        | mensaje en español si `status === 'error'`              |
 
 Transiciones (las decide el reproductor y las comunica con `reportPlayback`; el store solo las guarda):
 
