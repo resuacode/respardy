@@ -21,4 +21,12 @@ describe('Timer', () => {
     rerender(<Timer seconds={5} resetKey="b" />)
     expect(screen.getByRole('timer')).toHaveTextContent('5 s')
   })
+
+  it('004 FR-010: informa del tiempo restante y del total en cada tick', () => {
+    const onTick = vi.fn()
+    render(<Timer seconds={3} resetKey="a" onTick={onTick} />)
+    expect(onTick).toHaveBeenLastCalledWith(3, 3)
+    act(() => void vi.advanceTimersByTime(1000))
+    expect(onTick).toHaveBeenLastCalledWith(2, 3)
+  })
 })

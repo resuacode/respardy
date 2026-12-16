@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { buildCategory, buildGame, buildQuestion, play } from '../../domain/__fixtures__/builders'
 import type { Question } from '../../domain'
 import { QuestionBody } from './QuestionBody'
-import { QuestionModal } from './QuestionModal'
+import { ModalHarness } from './ModalHarness'
 
 const media = { kind: 'file', src: 'media/a.mp3' }
 const cases: [string, Question][] = [
@@ -39,7 +39,7 @@ describe('QuestionBody: tipos sin reproducción todavía', () => {
     })
     const state = play(game, [{ type: 'selectCell', categoryId: 'c1', value: 100 }])
     const actions: unknown[] = []
-    render(<QuestionModal game={game} state={state} onAction={(a) => !!actions.push(a)} />)
+    render(<ModalHarness game={game} state={state} onAction={(a) => !!actions.push(a)} />)
     await userEvent.click(screen.getByRole('button', { name: 'Acierto' }))
     expect(actions).toEqual([{ type: 'markCorrect' }])
   })

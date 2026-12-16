@@ -1,7 +1,7 @@
 import { render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { buildCategory, buildGame, buildTeam, play } from '../../domain/__fixtures__/builders'
-import { QuestionModal } from './QuestionModal'
+import { ModalHarness } from './ModalHarness'
 import { Scoreboard } from './Scoreboard'
 
 const game = buildGame({
@@ -15,7 +15,7 @@ describe('categorías individuales', () => {
     render(
       <>
         <Scoreboard game={game} state={state} />
-        <QuestionModal game={game} state={state} onAction={() => true} />
+        <ModalHarness game={game} state={state} onAction={() => true} />
       </>,
     )
     expect(screen.getAllByText('Responde: Ana')).toHaveLength(2)
@@ -28,13 +28,13 @@ describe('categorías individuales', () => {
       { type: 'passTurn' },
       { type: 'selectCell', categoryId: 'c1', value: 200 },
     ])
-    render(<QuestionModal game={game} state={state} onAction={() => true} />)
+    render(<ModalHarness game={game} state={state} onAction={() => true} />)
     expect(screen.getByText('Responde: Bea')).toBeInTheDocument()
   })
 
   it('US4-3: en una categoría de equipo solo se muestra el equipo', () => {
     const state = play(game, [{ type: 'selectCell', categoryId: 'c2', value: 100 }])
-    render(<QuestionModal game={game} state={state} onAction={() => true} />)
+    render(<ModalHarness game={game} state={state} onAction={() => true} />)
     expect(screen.getByText('Responde: Equipo A')).toBeInTheDocument()
   })
 
@@ -44,7 +44,7 @@ describe('categorías individuales', () => {
       { type: 'skip' },
       { type: 'selectCell', categoryId: 'c1', value: 100 },
     ])
-    render(<QuestionModal game={game} state={state} onAction={() => true} />)
+    render(<ModalHarness game={game} state={state} onAction={() => true} />)
     expect(screen.getByText('Responde: Equipo B')).toBeInTheDocument()
   })
 })

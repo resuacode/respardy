@@ -17,6 +17,9 @@ interface Props {
 
 export function PlayPage({ game: input }: Props) {
   const { game, state, error, notice, loadErrors, init, dispatch, newGame } = usePlayStore()
+  const revealed = usePlayStore((s) => s.revealed)
+  const reveal = usePlayStore((s) => s.reveal)
+  const setTimeLeft = usePlayStore((s) => s.setTimeLeft)
 
   useEffect(() => init(input), [init, input])
 
@@ -82,7 +85,14 @@ export function PlayPage({ game: input }: Props) {
         state={state}
         onSelect={(categoryId, value) => dispatch({ type: 'selectCell', categoryId, value })}
       />
-      <QuestionModal game={game} state={state} onAction={dispatch} />
+      <QuestionModal
+        game={game}
+        state={state}
+        onAction={dispatch}
+        revealed={revealed}
+        onReveal={reveal}
+        onTick={setTimeLeft}
+      />
       <footer className="controls">
         <Controls
           canUndo={canUndo(state)}

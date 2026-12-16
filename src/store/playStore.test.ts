@@ -94,3 +94,90 @@ describe('playStore', () => {
     expect(loadSaved(buildGame())).toBeNull()
   })
 })
+
+describe('playStore: revelada, tiempo y órdenes (004)', () => {
+  beforeEach(() => resetPlay())
+  const open = () => {
+    usePlayStore.getState().start(buildGame())
+    usePlayStore.getState().dispatch(select)
+  }
+
+  it('reveal() marca la respuesta como revelada solo con una pregunta abierta', () => {
+    usePlayStore.getState().start(buildGame())
+    usePlayStore.getState().reveal()
+    expect(usePlayStore.getState().revealed).toBe(false)
+    usePlayStore.getState().dispatch(select)
+    usePlayStore.getState().reveal()
+    expect(usePlayStore.getState().revealed).toBe(true)
+  })
+
+  it('cualquier acción aplicada, start, resume y newGame reinician revealed', () => {
+    open()
+    usePlayStore.getState().reveal()
+    usePlayStore.getState().dispatch({ type: 'markCorrect' })
+    expect(usePlayStore.getState().revealed).toBe(false)
+    usePlayStore.getState().dispatch(select)
+    usePlayStore.getState().reveal()
+    usePlayStore.getState().resume()
+    expect(usePlayStore.getState().revealed).toBe(false)
+  })
+
+  it('rev sube con cada cambio de partida, estado o revelada, pero no con el tiempo', () => {
+    usePlayStore.getState().start(buildGame())
+    const r0 = usePlayStore.getState().rev
+    usePlayStore.getState().dispatch(select)
+    const r1 = usePlayStore.getState().rev
+    expect(r1).toBeGreaterThan(r0)
+    usePlayStore.getState().reveal()
+    const r2 = usePlayStore.getState().rev
+    expect(r2).toBeGreaterThan(r1)
+    usePlayStore.getState().setTimeLeft(10, 30)
+    expect(usePlayStore.getState().rev).toBe(r2)
+    expect(usePlayStore.getState()).toMatchObject({ timeLeft: 10, timeTotal: 30 })
+    usePlayStore.getState().dispatch({ type: 'skip' })
+    expect(usePlayStore.getState()).toMatchObject({ timeLeft: null, timeTotal: null })
+  })
+
+  it('applyOrder aplica acciones, reveal y newGame con la revisión correcta', () => {
+    open()
+    const s = () => usePlayStore.getState()
+    expect(s().applyOrder({ kind: 'reveal' }, s().rev)).toEqual({ ok: true })
+    expect(s().revealed).toBe(true)
+    expect(s().applyOrder({ kind: 'action', action: { type: 'markCorrect' } }, s().rev)).toEqual({
+      ok: true,
+    })
+    expect(s().state?.scores.a).toBe(100)
+  })
+
+  it('applyOrder rechaza una revisión obsoleta sin aplicar nada', () => {
+    open()
+    const old = usePlayStore.getState().rev - 1
+    const res = usePlayStore
+      .getState()
+      .applyOrder({ kind: 'action', action: { type: 'markCorrect' } }, old)
+    expect(res).toEqual({ ok: false, message: expect.stringContaining('La partida ha cambiado') })
+    expect(usePlayStore.getState().state?.scores.a).toBe(0)
+  })
+
+  it('applyOrder devuelve el mensaje del dominio si rechaza la acción', () => {
+    usePlayStore.getState().start(buildGame())
+    const res = usePlayStore
+      .getState()
+      .applyOrder({ kind: 'action', action: { type: 'markCorrect' } }, usePlayStore.getState().rev)
+    expect(res.ok).toBe(false)
+    if (!res.ok) expect(res.message.length).toBeGreaterThan(0)
+  })
+
+  it('applyOrder newGame solo con la partida terminada', () => {
+    open()
+    const s = () => usePlayStore.getState()
+    expect(s().applyOrder({ kind: 'newGame' }, s().rev).ok).toBe(false)
+    usePlayStore.setState({ state: { ...s().state!, finished: true, active: null } })
+    expect(s().applyOrder({ kind: 'newGame' }, s().rev)).toEqual({ ok: true })
+    expect(s().state?.finished).toBe(false)
+  })
+
+  it('applyOrder sin partida cargada se rechaza', () => {
+    expect(usePlayStore.getState().applyOrder({ kind: 'reveal' }, 0).ok).toBe(false)
+  })
+})

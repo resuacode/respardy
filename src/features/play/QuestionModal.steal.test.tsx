@@ -3,14 +3,14 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { buildGame, buildTeam, play } from '../../domain/__fixtures__/builders'
 import type { Action, Action as A, Game } from '../../domain'
-import { QuestionModal } from './QuestionModal'
+import { ModalHarness } from './ModalHarness'
 
 const select: A = { type: 'selectCell', categoryId: 'c1', value: 100 }
 const settings = { penalizeWrong: false, allowSteal: true, timerDefault: 30 }
 
 function open(game: Game, actions: A[], onAction = vi.fn(() => true)) {
   render(
-    <QuestionModal
+    <ModalHarness
       game={game}
       state={play(game, actions)}
       onAction={onAction as (a: Action) => boolean}

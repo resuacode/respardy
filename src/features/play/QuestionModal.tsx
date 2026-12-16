@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import {
   getQuestion,
   getResponder,
@@ -14,9 +14,13 @@ interface Props {
   game: Game
   state: GameState
   onAction: (action: Action) => boolean
+  /** La solución se muestra al público (estado compartido con el presentador). */
+  revealed: boolean
+  onReveal: () => void
+  onTick?: (left: number, total: number) => void
 }
 
-export function QuestionModal({ game, state, onAction }: Props) {
+export function QuestionModal({ game, state, onAction, revealed, onReveal, onTick }: Props) {
   const active = state.active
   if (!active) return null
   return (
@@ -25,13 +29,15 @@ export function QuestionModal({ game, state, onAction }: Props) {
       game={game}
       state={state}
       onAction={onAction}
+      revealed={revealed}
+      onReveal={onReveal}
+      onTick={onTick}
     />
   )
 }
 
-function ModalContent({ game, state, onAction }: Props) {
+function ModalContent({ game, state, onAction, revealed, onReveal, onTick }: Props) {
   const active = state.active!
-  const [revealed, setRevealed] = useState(false)
   const ref = useRef<HTMLDivElement>(null)
   const category = game.categories.find((c) => c.id === active.categoryId)!
   const question = getQuestion(game, active.categoryId, active.value)!
@@ -55,6 +61,7 @@ function ModalContent({ game, state, onAction }: Props) {
         <Timer
           seconds={question.timeLimit ?? game.settings.timerDefault}
           resetKey={`${active.categoryId}:${active.value}`}
+          onTick={onTick}
         />
         {responder && responderTeam && (
           <div className="modal__responder">
@@ -83,7 +90,7 @@ function ModalContent({ game, state, onAction }: Props) {
           </div>
         )}
         <div className="modal__actions">
-          <button type="button" onClick={() => setRevealed(true)}>
+          <button type="button" onClick={onReveal}>
             Revelar respuesta
           </button>
           {!active.awaitingSteal && (

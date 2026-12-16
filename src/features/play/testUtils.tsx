@@ -14,6 +14,10 @@ export function resetPlay() {
     loadErrors: [],
     notice: null,
     error: null,
+    revealed: false,
+    timeLeft: null,
+    timeTotal: null,
+    rev: 0,
   })
 }
 

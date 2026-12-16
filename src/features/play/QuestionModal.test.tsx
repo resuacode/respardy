@@ -4,12 +4,13 @@ import { describe, expect, it, vi } from 'vitest'
 import { buildCategory, buildGame, buildQuestion, play } from '../../domain/__fixtures__/builders'
 import type { Action, Game } from '../../domain'
 import { QuestionModal } from './QuestionModal'
+import { ModalHarness } from './ModalHarness'
 
 const select = { type: 'selectCell', categoryId: 'c1', value: 100 } as const
 
 function open(game: Game, onAction = vi.fn(() => true)) {
   const state = play(game, [select])
-  render(<QuestionModal game={game} state={state} onAction={onAction as (a: Action) => boolean} />)
+  render(<ModalHarness game={game} state={state} onAction={onAction as (a: Action) => boolean} />)
   return onAction
 }
 
@@ -87,7 +88,29 @@ describe('QuestionModal', () => {
 
   it('no se muestra sin casilla activa', () => {
     const game = buildGame()
-    render(<QuestionModal game={game} state={play(game, [])} onAction={() => true} />)
+    render(
+      <QuestionModal
+        game={game}
+        state={play(game, [])}
+        revealed={false}
+        onReveal={() => {}}
+        onAction={() => true}
+      />,
+    )
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+  })
+
+  it('004 FR-006: la solución depende de la prop revealed y el botón llama a onReveal', async () => {
+    const game = buildGame()
+    const state = play(game, [select])
+    const onReveal = vi.fn()
+    const props = { game, state, onAction: () => true, onReveal }
+    const { rerender } = render(<QuestionModal {...props} revealed={false} />)
+    expect(screen.queryByText('Respuesta')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Revelar respuesta' }))
+    expect(onReveal).toHaveBeenCalledTimes(1)
+    expect(screen.queryByText('Respuesta')).not.toBeInTheDocument()
+    rerender(<QuestionModal {...props} revealed />)
+    expect(screen.getByText('Respuesta')).toBeInTheDocument()
   })
 })
