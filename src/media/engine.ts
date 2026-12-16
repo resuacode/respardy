@@ -25,8 +25,9 @@ export interface EngineRequest {
 
 export type EngineFactory = (request: EngineRequest) => MediaEngine
 
+const WITH_ARTICLE = { audio: 'el audio', video: 'el vídeo', image: 'la imagen' } as const
 export const ERROR_FILE = (kind: 'audio' | 'video' | 'image') =>
-  `No se ha podido cargar el ${kind === 'audio' ? 'audio' : kind === 'video' ? 'vídeo' : 'imagen'}. Comprueba que el archivo existe y que su formato es compatible.`
+  `No se ha podido cargar ${WITH_ARTICLE[kind]}. Comprueba que el archivo existe y que su formato es compatible.`
 export const ERROR_YOUTUBE_UNAVAILABLE =
   'El vídeo de YouTube no está disponible o no permite reproducirse aquí.'
 export const ERROR_YOUTUBE_OFFLINE =

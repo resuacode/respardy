@@ -44,6 +44,8 @@ interface PlayStore {
   /** Estado de reproducción de la pregunta abierta; no sube `rev` (005). */
   playback: PlaybackView
   playbackRequest: PlaybackRequest | null
+  /** Veces que se ha pedido «Reintentar»; el reproductor se recrea con cada una. */
+  mediaAttempt: number
   /** Pide una acción de reproducción; la ejecuta el reproductor de la pantalla de juego. */
   mediaCommand: (command: MediaCommand, fromStep?: number) => OrderResult
   /** El reproductor comunica el estado real. */
@@ -72,6 +74,7 @@ const fresh = (rev: number) => ({
   rev: rev + 1,
   playback: INITIAL_PLAYBACK,
   playbackRequest: null,
+  mediaAttempt: 0,
 })
 
 const DISCARDED = 'La partida guardada no era válida y se ha empezado una nueva.'
@@ -88,6 +91,7 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
   rev: 0,
   playback: INITIAL_PLAYBACK,
   playbackRequest: null,
+  mediaAttempt: 0,
 
   init: (input) => {
     if (input === undefined) return get().resume()
@@ -170,7 +174,11 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
     // La reproducción solo se reinicia si cambia la casilla abierta
     const keep =
       activeKey(state) === activeKey(result.value)
-        ? { playback: get().playback, playbackRequest: get().playbackRequest }
+        ? {
+            playback: get().playback,
+            playbackRequest: get().playbackRequest,
+            mediaAttempt: get().mediaAttempt,
+          }
         : {}
     set({ state: result.value, error: null, ...fresh(get().rev), ...keep })
     return true
@@ -206,6 +214,7 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
       set({
         playback: { ...playback, status: 'idle', error: null, blocked: false },
         playbackRequest: { id, kind: 'retry' },
+        mediaAttempt: get().mediaAttempt + 1,
       })
     else set({ playbackRequest: { id, kind: command } })
     return { ok: true }

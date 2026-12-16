@@ -27,6 +27,7 @@ export interface ClipController {
 export function createClipController({ engine, getClip, report }: Options): ClipController {
   let status: PlaybackView['status'] = 'idle'
   let timer: ReturnType<typeof setInterval> | null = null
+  let starting = false
 
   const stopLoop = () => {
     if (timer) clearInterval(timer)
@@ -48,8 +49,11 @@ export function createClipController({ engine, getClip, report }: Options): Clip
   }
 
   async function start(fromStart: boolean) {
+    // Una orden repetida mientras el motor aún responde no vuelve a arrancar
+    if (starting) return
+    starting = true
     if (fromStart) engine.seek(getClip().start)
-    const result = await engine.play()
+    const result = await engine.play().finally(() => void (starting = false))
     if (result === 'blocked') {
       stopLoop()
       status = 'paused'

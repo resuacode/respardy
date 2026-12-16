@@ -20,6 +20,7 @@ export function resetPlay() {
     rev: 0,
     playback: { status: 'idle', step: 0, blocked: false, error: null },
     playbackRequest: null,
+    mediaAttempt: 0,
   })
 }
 

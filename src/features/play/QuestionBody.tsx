@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react'
 import type { Question } from '../../domain'
 
 interface Props {
@@ -5,17 +6,16 @@ interface Props {
   revealed: boolean
   /** Marca la opción correcta en la lista (vista privada del presentador). */
   showCorrect?: boolean
+  /** Reproductor o controles de la pregunta multimedia (audio, vídeo, imagen). */
+  media?: ReactNode
 }
 
-// Se sustituirán por la reproducción multimedia (005) y la dinámica de retos (006)
+// Se sustituirá por la dinámica de retos (006)
 const PLACEHOLDERS: Partial<Record<Question['type'], string>> = {
-  audio: 'Contenido multimedia disponible próximamente',
-  video: 'Contenido multimedia disponible próximamente',
-  image: 'Contenido multimedia disponible próximamente',
   challenge: 'Reto disponible próximamente',
 }
 
-export function QuestionBody({ question, revealed, showCorrect = false }: Props) {
+export function QuestionBody({ question, revealed, showCorrect = false, media }: Props) {
   return (
     <div className="question">
       <p className="question__prompt">{question.prompt}</p>
@@ -31,6 +31,7 @@ export function QuestionBody({ question, revealed, showCorrect = false }: Props)
           ))}
         </ol>
       )}
+      {media}
       {PLACEHOLDERS[question.type] && (
         <div role="note" className="question__placeholder">
           {PLACEHOLDERS[question.type]}

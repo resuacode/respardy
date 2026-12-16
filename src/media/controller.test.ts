@@ -134,6 +134,12 @@ describe('createClipController', () => {
     expect(engine.calls.filter((c) => c.startsWith('seek'))).toEqual(['seek:2'])
   })
 
+  it('dos play seguidos antes de que el motor responda solo arrancan una vez', async () => {
+    const { engine, controller } = setup()
+    await Promise.all([controller.play(), controller.play()])
+    expect(engine.calls.filter((c) => c === 'play')).toHaveLength(1)
+  })
+
   it('destroy detiene el bucle y destruye el motor', async () => {
     const { engine, controller } = setup()
     await controller.play()

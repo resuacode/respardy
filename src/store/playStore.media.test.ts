@@ -85,11 +85,12 @@ describe('playStore · reproducción multimedia', () => {
     expect(store().playback).toMatchObject({ status: 'error', error: 'Fallo' })
   })
 
-  it('retry limpia el error', () => {
+  it('retry limpia el error y cuenta el reintento', () => {
     store().dispatch(select)
     store().reportPlayback({ status: 'error', error: 'Fallo' })
     store().mediaCommand('retry')
     expect(store().playback).toMatchObject({ status: 'idle', error: null })
+    expect(store().mediaAttempt).toBe(1)
   })
 
   it('reportPlayback sin pregunta abierta se ignora', () => {
