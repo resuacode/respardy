@@ -88,9 +88,9 @@ description: 'Lista de tareas de la feature 005: reproducción multimedia'
 
 **Independent Test**: preguntas multimedia con respuesta reconocible (también en `src`): el DOM de la pantalla de juego no la contiene hasta «Revelar respuesta».
 
-- [ ] T030 [US5] Test de regresión en `src/features/play/PlayPage.mediaPrivacy.test.tsx`: para audio, vídeo (archivo y YouTube) e imagen con `answer` y `src`/`prompt` neutro, ni `document.body.textContent` ni los nombres accesibles (`getAllByRole`, `aria-label`, `alt`, `title`) contienen la respuesta antes de revelar, con el presentador conectado y sin él; tras «Revelar respuesta» aparece y los controles siguen operativos; el iframe de YouTube usa `host` `youtube-nocookie`, `controls: 0`, `rel: 0` y un `title` neutro. **Puede nacer en verde** (la neutralidad se implementó en US1): se comprueba que falla rompiendo a propósito un nombre accesible (poner la respuesta en el `alt`) y se revierte
-- [ ] T031 [US5] Test e2e en `e2e/media.spec.ts` (US5): con el presentador conectado, la respuesta de una pregunta de audio no está en el DOM de la pantalla de juego hasta revelar
-- [ ] T032 [US5] Corregir en `src/features/media/MediaStage.tsx` y `MediaControls.tsx` cualquier filtración que detecten T030–T031 (si no hay ninguna, anotarlo en el commit)
+- [x] T030 [US5] Test de regresión en `src/features/play/PlayPage.mediaPrivacy.test.tsx`: para audio, vídeo (archivo y YouTube) e imagen con `answer` y `src`/`prompt` neutro, ni `document.body.textContent` ni los nombres accesibles (`getAllByRole`, `aria-label`, `alt`, `title`) contienen la respuesta antes de revelar, con el presentador conectado y sin él; tras «Revelar respuesta» aparece y los controles siguen operativos; el iframe de YouTube usa `host` `youtube-nocookie`, `controls: 0`, `rel: 0` y un `title` neutro. **Puede nacer en verde** (la neutralidad se implementó en US1): se comprueba que falla rompiendo a propósito un nombre accesible (poner la respuesta en el `alt`) y se revierte
+- [x] T031 [US5] Test e2e en `e2e/media.spec.ts` (US5): con el presentador conectado, la respuesta de una pregunta de audio no está en el DOM de la pantalla de juego hasta revelar
+- [x] T032 [US5] Corregir en `src/features/media/MediaStage.tsx` y `MediaControls.tsx` cualquier filtración que detecten T030–T031 (si no hay ninguna, anotarlo en el commit)
 
 **Checkpoint**: las tres historias P1 cumplen el contrato de privacidad.
 
@@ -102,11 +102,11 @@ description: 'Lista de tareas de la feature 005: reproducción multimedia'
 
 **Independent Test**: pregunta con tres pasos: reproducir (se detiene en el primero), «Siguiente pista» continúa hasta el segundo, y en la última pista el botón queda desactivado.
 
-- [ ] T033 [P] [US3] Test rojo en `src/features/media/MediaControls.test.tsx` (ampliar): «Pista k de N» y «Siguiente pista» solo con pistas; desactivado en la última; sin pistas no hay controles de pista
-- [ ] T034 [P] [US3] Test rojo en `src/features/media/MediaStage.test.tsx` (ampliar): con pasos 3, 5 y 7 y fragmento desde 1, el motor se detiene en 3, tras «Siguiente pista» continúa hasta 5 sin volver a 1, y «Repetir fragmento» reproduce de 1 al límite de la pista actual; el control nunca permite pasar del límite
-- [ ] T035 [P] [US3] Test rojo en `src/features/presenter/PresenterPage.media.test.tsx` (ampliar): «Siguiente pista» envía `fromStep` con la pista vista y dos pulsaciones desde dos presentadores avanzan solo una pista; en la última queda desactivado
-- [ ] T036 [US3] Implementar lo que falte en `src/features/media/MediaControls.tsx`, `useClipPlayer.ts` y `src/features/presenter/PresenterQuestion.tsx`
-- [ ] T037 [US3] Test e2e rojo en `e2e/media.spec.ts` (US3) con `revealSteps` y comprobar que pasa tras T036 (el estado «Pista 2 de 3» se ve en ambas ventanas y «Siguiente pista» se desactiva en la última)
+- [x] T033 [P] [US3] Test rojo en `src/features/media/MediaControls.test.tsx` (ampliar): «Pista k de N» y «Siguiente pista» solo con pistas; desactivado en la última; sin pistas no hay controles de pista
+- [x] T034 [P] [US3] Test rojo en `src/features/media/MediaStage.test.tsx` (ampliar): con pasos 3, 5 y 7 y fragmento desde 1, el motor se detiene en 3, tras «Siguiente pista» continúa hasta 5 sin volver a 1, y «Repetir fragmento» reproduce de 1 al límite de la pista actual; el control nunca permite pasar del límite
+- [x] T035 [P] [US3] Test rojo en `src/features/presenter/PresenterPage.media.test.tsx` (ampliar): «Siguiente pista» envía `fromStep` con la pista vista y dos pulsaciones desde dos presentadores avanzan solo una pista; en la última queda desactivado
+- [x] T036 [US3] Implementar lo que falte en `src/features/media/MediaControls.tsx`, `useClipPlayer.ts` y `src/features/presenter/PresenterQuestion.tsx`
+- [x] T037 [US3] Test e2e rojo en `e2e/media.spec.ts` (US3) con `revealSteps` y comprobar que pasa tras T036 (el estado «Pista 2 de 3» se ve en ambas ventanas y «Siguiente pista» se desactiva en la última)
 
 ---
 
@@ -116,10 +116,10 @@ description: 'Lista de tareas de la feature 005: reproducción multimedia'
 
 **Independent Test**: imagen de prueba visible; archivo inexistente → mensaje, «Reintentar» y «Acierto» funciona.
 
-- [ ] T038 [P] [US4] Test rojo en `src/features/media/MediaStage.test.tsx` (ampliar): imagen con `alt` «Imagen de la pregunta» y sin controles de reproducción; `error` de imagen o motor → `status: 'error'` con el mensaje de [research.md](./research.md) R7 (`role="alert"`) y «Reintentar»; «Reintentar» recrea el motor/imagen y limpia el error; el error de YouTube (códigos 2, 5, 100, 101, 150) y el tiempo de espera de 10 s sin script producen sus mensajes
-- [ ] T039 [P] [US4] Test rojo en `src/features/play/PlayPage.mediaError.test.tsx`: con un fallo de carga, «Acierto», «Fallo», «Saltar» y «Revelar respuesta» siguen funcionando y el marcador se actualiza; el presentador (canal en memoria) ve el error y «Reintentar»
-- [ ] T040 [US4] Implementar en `src/features/media/MediaStage.tsx` (imagen, `onError`, `Reintentar`), `useClipPlayer.ts` (errores a `reportPlayback`) y los mensajes en `src/media/engine.ts` / `youtubeEngine.ts`
-- [ ] T041 [US4] Test e2e rojo en `e2e/media.spec.ts` (US4): una imagen `media/prueba-imagen.svg` se ve en la pantalla de juego; una de audio con archivo inexistente muestra el error en ambas ventanas, y «Acierto» desde el presentador suma los puntos. Comprobar que pasa tras T040
+- [x] T038 [P] [US4] Test rojo en `src/features/media/MediaStage.test.tsx` (ampliar): imagen con `alt` «Imagen de la pregunta» y sin controles de reproducción; `error` de imagen o motor → `status: 'error'` con el mensaje de [research.md](./research.md) R7 (`role="alert"`) y «Reintentar»; «Reintentar» recrea el motor/imagen y limpia el error; el error de YouTube (códigos 2, 5, 100, 101, 150) y el tiempo de espera de 10 s sin script producen sus mensajes
+- [x] T039 [P] [US4] Test rojo en `src/features/play/PlayPage.mediaError.test.tsx`: con un fallo de carga, «Acierto», «Fallo», «Saltar» y «Revelar respuesta» siguen funcionando y el marcador se actualiza; el presentador (canal en memoria) ve el error y «Reintentar»
+- [x] T040 [US4] Implementar en `src/features/media/MediaStage.tsx` (imagen, `onError`, `Reintentar`), `useClipPlayer.ts` (errores a `reportPlayback`) y los mensajes en `src/media/engine.ts` / `youtubeEngine.ts`
+- [x] T041 [US4] Test e2e rojo en `e2e/media.spec.ts` (US4): una imagen `media/prueba-imagen.svg` se ve en la pantalla de juego; una de audio con archivo inexistente muestra el error en ambas ventanas, y «Acierto» desde el presentador suma los puntos. Comprobar que pasa tras T040
 
 ---
 

@@ -122,3 +122,74 @@ test('US2 y US3: el presentador controla la reproducción y las pistas desde su 
   await expect(state(juego.getByRole('dialog'), 'Detenido')).toBeVisible()
   await expect(state(region, 'Detenido')).toBeVisible()
 })
+
+test('US4: la imagen se ve y un archivo inexistente muestra el error sin romper la partida', async ({
+  context,
+}) => {
+  const juego = await context.newPage()
+  await openGame(juego)
+  const presentador = await context.newPage()
+  await presentador.goto('./#/presentador')
+  await expect(presentador.getByRole('status').first()).toHaveText('Conectado')
+
+  await juego.getByRole('button', { name: 'Medios 300' }).click()
+  const imagen = juego.getByRole('img', { name: 'Imagen de la pregunta' })
+  await expect(imagen).toBeVisible()
+  await expect
+    .poll(() => imagen.evaluate((el) => (el as unknown as { naturalWidth: number }).naturalWidth))
+    .toBeGreaterThan(0)
+  await presentador.getByRole('button', { name: 'Saltar' }).click()
+
+  await juego.getByRole('button', { name: 'Medios 400' }).click()
+  const region = presentador.getByRole('region', { name: 'Pregunta abierta' })
+  await expect(juego.getByRole('dialog').getByRole('alert')).toContainText(
+    'No se ha podido cargar el audio',
+  )
+  await expect(region.getByRole('alert')).toContainText('No se ha podido cargar el audio')
+  await expect(juego.getByRole('dialog').getByRole('button', { name: 'Reintentar' })).toBeVisible()
+
+  // Se puede puntuar igualmente desde el presentador
+  await presentador.getByRole('button', { name: 'Acierto' }).click()
+  for (const page of [juego, presentador]) {
+    await expect(
+      page.getByRole('listitem', { name: /Equipo (Rojo|Azul): 400 puntos/ }),
+    ).toBeVisible()
+  }
+})
+
+test('US5: la respuesta de una pregunta multimedia no está en la pantalla de juego hasta revelar', async ({
+  context,
+}) => {
+  const juego = await context.newPage()
+  await openGame(juego)
+  const presentador = await context.newPage()
+  await presentador.goto('./#/presentador')
+  await expect(presentador.getByRole('status').first()).toHaveText('Conectado')
+
+  await juego.getByRole('button', { name: 'Medios 100' }).click()
+  const region = presentador.getByRole('region', { name: 'Pregunta abierta' })
+  await expect(region.getByText(`${ANSWER} 100`)).toBeVisible()
+  await juego.getByRole('dialog').getByRole('button', { name: 'Reproducir' }).click()
+  await expect(juego.getByText(`${ANSWER} 100`)).toHaveCount(0)
+
+  await presentador.getByRole('button', { name: 'Revelar respuesta' }).click()
+  await expect(juego.getByText(`${ANSWER} 100`)).toBeVisible()
+  await expect(
+    juego.getByRole('dialog').getByRole('button', { name: 'Repetir fragmento' }),
+  ).toBeEnabled()
+})
+
+test('teclado: «Reproducir» se alcanza con el tabulador y se acciona con Enter', async ({
+  page,
+}) => {
+  await openGame(page)
+  await page.getByRole('button', { name: 'Medios 100' }).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toBeFocused()
+  const boton = dialog.getByRole('button', { name: 'Reproducir' })
+  for (let i = 0; i < 12 && (await boton.and(page.locator(':focus')).count()) === 0; i++)
+    await page.keyboard.press('Tab')
+  await expect(boton).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(dialog.getByRole('status').filter({ hasText: 'Reproduciendo' })).toBeVisible()
+})
