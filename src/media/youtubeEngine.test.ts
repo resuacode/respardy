@@ -22,10 +22,11 @@ class FakePlayer {
   time = 0
   calls: string[] = []
   iframe = document.createElement('iframe')
-  constructor(
-    public target: HTMLElement,
-    public opts: Opts,
-  ) {
+  target: HTMLElement
+  opts: Opts
+  constructor(target: HTMLElement, opts: Opts) {
+    this.target = target
+    this.opts = opts
     created.push(this)
     queueMicrotask(() => opts.events.onReady())
   }
