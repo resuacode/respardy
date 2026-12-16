@@ -1,0 +1,89 @@
+import { useEffect } from 'react'
+import { usePlayStore } from '../../store/playStore'
+import { canUndo } from '../../domain'
+import { Board } from './Board'
+import { Controls } from './Controls'
+import { QuestionModal } from './QuestionModal'
+import { ScoreAdjust } from './ScoreAdjust'
+import { Scoreboard } from './Scoreboard'
+import { Standings } from './Standings'
+import './play.css'
+
+interface Props {
+  /** Partida a jugar; por defecto, la de ejemplo del repositorio. */
+  game?: unknown
+}
+
+export function PlayPage({ game: input }: Props) {
+  const { game, state, error, notice, loadErrors, init, dispatch, newGame } = usePlayStore()
+
+  useEffect(() => init(input), [init, input])
+
+  if (loadErrors.length > 0) {
+    return (
+      <main className="play">
+        <div role="alert">
+          <h1>La partida no es válida</h1>
+          <ul>
+            {loadErrors.map((e, i) => (
+              <li key={i}>
+                {e.location}: {e.message}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </main>
+    )
+  }
+  if (!game || !state) return null
+
+  const header = (
+    <>
+      <h1>{game.title}</h1>
+      {notice && <p role="status">{notice}</p>}
+    </>
+  )
+
+  if (state.finished && !state.active) {
+    return (
+      <main className="play">
+        {header}
+        <Standings
+          game={game}
+          state={state}
+          onUndo={() => dispatch({ type: 'undo' })}
+          onNewGame={newGame}
+        />
+      </main>
+    )
+  }
+
+  return (
+    <main className="play">
+      {header}
+      {error && (
+        <p role="alert" className="play__error">
+          {error}
+        </p>
+      )}
+      <Scoreboard game={game} state={state} />
+      <Board
+        game={game}
+        state={state}
+        onSelect={(categoryId, value) => dispatch({ type: 'selectCell', categoryId, value })}
+      />
+      <QuestionModal game={game} state={state} onAction={dispatch} />
+      <footer className="controls">
+        <Controls
+          canUndo={canUndo(state)}
+          onUndo={() => dispatch({ type: 'undo' })}
+          onPassTurn={() => dispatch({ type: 'passTurn' })}
+        />
+        <ScoreAdjust
+          game={game}
+          onAdjust={(teamId, delta) => dispatch({ type: 'adjustScore', teamId, delta })}
+        />
+      </footer>
+    </main>
+  )
+}

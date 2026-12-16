@@ -1,0 +1,42 @@
+# Contrato de UI: Pantalla de juego
+
+Contrato que fijan los tests de componentes (consultas por rol o texto accesible). Textos en español.
+
+## Ruta
+
+`/jugar` (HashRouter ⇒ `#/jugar`). La portada enlaza con "Jugar".
+
+## Roles y nombres accesibles
+
+| Elemento                   | Rol                                         | Nombre accesible                                                                                               |
+| -------------------------- | ------------------------------------------- | -------------------------------------------------------------------------------------------------------------- |
+| Título de la partida       | `heading` nivel 1                           | título de la partida                                                                                           |
+| Cabecera de categoría      | `columnheader`                              | nombre de la categoría                                                                                         |
+| Casilla                    | `button`                                    | `"{categoría} {valor}"`; usada ⇒ `disabled` y nombre `"{categoría} {valor}, usada"`                            |
+| Marcador                   | `list` "Marcador" con `listitem` por equipo | `"{equipo}: {puntos} puntos"` (+ `", turno"` si le toca) y `aria-current="true"`                               |
+| Miembro en turno           | texto                                       | `"Responde: {miembro}"`                                                                                        |
+| Modal                      | `dialog`                                    | `"Pregunta de {categoría} por {valor}"`                                                                        |
+| Temporizador               | `timer`                                     | `"{n} s"`; a 0, texto `"¡Tiempo!"`                                                                             |
+| Revelar                    | `button`                                    | `Revelar respuesta`                                                                                            |
+| Acierto / Fallo / Saltar   | `button`                                    | `Acierto`, `Fallo`, `Saltar`                                                                                   |
+| Robo                       | `button`                                    | `Robo` (abre el grupo `group` "Equipo que roba" con un `button` por candidato)                                 |
+| Opciones                   | `list` "Opciones"                           | una por opción                                                                                                 |
+| Marcador de posición       | `note`                                      | `"Contenido multimedia disponible próximamente"` / `"Reto disponible próximamente"`                            |
+| Deshacer                   | `button`                                    | `Deshacer` (`disabled` si `!canUndo`)                                                                          |
+| Pasar turno                | `button`                                    | `Pasar turno` (siempre habilitado; si el dominio lo rechaza, p. ej. con casilla activa, se muestra su mensaje) |
+| Ajuste manual              | `group` "Ajustar puntos"                    | `combobox` "Equipo", `spinbutton` "Puntos", `button` "Aplicar"                                                 |
+| Errores del dominio        | `alert`                                     | `Rejection.message`                                                                                            |
+| Aviso de estado descartado | `status`                                    | texto del aviso                                                                                                |
+| Clasificación              | `heading` "Clasificación" y `table`         | columnas Posición, Equipo, Puntos                                                                              |
+| Nueva partida              | `button`                                    | `Nueva partida`                                                                                                |
+
+## Reglas de comportamiento
+
+1. La respuesta solo está en el DOM tras pulsar "Revelar respuesta"; el `secret` de un reto nunca.
+2. El modal no se cierra con Escape ni clic fuera; se cierra al cambiar `state.active` a `null`.
+3. Cada botón ejecuta exactamente una `Action` del dominio y no hay lógica de turnos o puntos en componentes.
+4. Si `applyAction` devuelve `ok: false`, se muestra `message` en un `alert` y el estado no cambia.
+
+## Persistencia
+
+`loadSaved(game)` → `GameState | null` · `save(game, state)` · `clearSaved()`; ver [data-model.md](../data-model.md).
