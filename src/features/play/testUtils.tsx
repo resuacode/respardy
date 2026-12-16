@@ -18,6 +18,8 @@ export function resetPlay() {
     timeLeft: null,
     timeTotal: null,
     rev: 0,
+    playback: { status: 'idle', step: 0, blocked: false, error: null },
+    playbackRequest: null,
   })
 }
 

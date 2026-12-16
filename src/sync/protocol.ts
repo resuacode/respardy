@@ -1,5 +1,11 @@
 import { z } from 'zod'
 import type { Action, Game, GameState } from '../domain'
+import {
+  MEDIA_COMMANDS,
+  playbackSchema,
+  type MediaCommand,
+  type PlaybackView,
+} from '../media/playback'
 
 /** Contrato en specs/004-presenter-window/contracts/sync-protocol.md */
 export const CHANNEL_NAME = 'respardy:sync:v1'
@@ -23,9 +29,18 @@ const orderSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('action'), action: actionSchema }),
   z.object({ kind: z.literal('reveal') }),
   z.object({ kind: z.literal('newGame') }),
+  z.object({
+    kind: z.literal('media'),
+    command: z.enum(MEDIA_COMMANDS),
+    fromStep: z.number().int().optional(),
+  }),
 ])
 
-export type Order = { kind: 'action'; action: Action } | { kind: 'reveal' } | { kind: 'newGame' }
+export type Order =
+  | { kind: 'action'; action: Action }
+  | { kind: 'reveal' }
+  | { kind: 'newGame' }
+  | { kind: 'media'; command: MediaCommand; fromStep?: number }
 
 const idMessage = (t: 'whois' | 'leader' | 'takeover' | 'hello' | 'bye') =>
   z.object({ t: z.literal(t), id: z.string() })
@@ -46,6 +61,7 @@ const messageSchema = z.discriminatedUnion('t', [
     revealed: z.boolean(),
     timeLeft: z.number().nullable(),
     timeTotal: z.number().nullable(),
+    playback: playbackSchema.nullable().default(null),
   }),
   z.object({
     t: z.literal('order'),
@@ -64,6 +80,8 @@ export interface Snapshot {
   revealed: boolean
   timeLeft: number | null
   timeTotal: number | null
+  /** Estado de reproducción de la pregunta multimedia abierta (005). */
+  playback: PlaybackView | null
 }
 
 export type Message =

@@ -31,7 +31,12 @@ export function createLeader({ transport, id = newId() }: Options): Leader {
   let unsubscribeStore: (() => void) | null = null
   let heartbeat: ReturnType<typeof setInterval> | null = null
   let whoisTimer: ReturnType<typeof setTimeout> | null = null
-  let lastPublished = { rev: -1, timeLeft: null as number | null, timeTotal: null as number | null }
+  let lastPublished = {
+    rev: -1,
+    timeLeft: null as number | null,
+    timeTotal: null as number | null,
+    playback: null as unknown,
+  }
 
   const post = (m: Message) => transport.post(m)
 
@@ -42,9 +47,19 @@ export function createLeader({ transport, id = newId() }: Options): Leader {
   }
 
   function publish() {
-    const { game, state, revealed, timeLeft, timeTotal, rev } = usePlayStore.getState()
-    lastPublished = { rev, timeLeft, timeTotal }
-    post({ t: 'snapshot', leaderId: id, rev, game, state, revealed, timeLeft, timeTotal })
+    const { game, state, revealed, timeLeft, timeTotal, rev, playback } = usePlayStore.getState()
+    lastPublished = { rev, timeLeft, timeTotal, playback }
+    post({
+      t: 'snapshot',
+      leaderId: id,
+      rev,
+      game,
+      state,
+      revealed,
+      timeLeft,
+      timeTotal,
+      playback: state?.active ? playback : null,
+    })
   }
 
   function stopPublishing() {
@@ -63,7 +78,8 @@ export function createLeader({ transport, id = newId() }: Options): Leader {
       if (
         s.rev !== lastPublished.rev ||
         s.timeLeft !== lastPublished.timeLeft ||
-        s.timeTotal !== lastPublished.timeTotal
+        s.timeTotal !== lastPublished.timeTotal ||
+        s.playback !== lastPublished.playback
       )
         publish()
     })

@@ -8,10 +8,25 @@ import {
   type GameState,
   type ValidationError,
 } from '../domain'
+import { getQuestion } from '../domain'
+import { INITIAL_PLAYBACK, type MediaCommand, type PlaybackView } from '../media/playback'
 import { STALE_MESSAGE, type Order } from '../sync/protocol'
 import { clearSaved, hasSaved, loadSaved, loadSavedGame, save } from './persistence'
 
 export type OrderResult = { ok: true } | { ok: false; message: string }
+
+/** Petición que la pantalla de juego entrega al reproductor (no se publica). */
+export interface PlaybackRequest {
+  id: number
+  kind: 'play' | 'pause' | 'replay' | 'retry' | 'next'
+}
+
+const NO_MEDIA = 'La pregunta abierta no tiene contenido multimedia.'
+const STEP_CHANGED = 'La pista ya ha cambiado; revisa el estado e inténtalo de nuevo.'
+const LAST_STEP = 'Ya estás en la última pista.'
+
+const activeKey = (s: GameState | null) =>
+  s?.active ? `${s.active.categoryId}:${s.active.value}` : null
 
 interface PlayStore {
   game: Game | null
@@ -26,6 +41,13 @@ interface PlayStore {
   timeTotal: number | null
   /** Contador que sube con cada cambio de partida, estado o `revealed`. */
   rev: number
+  /** Estado de reproducción de la pregunta abierta; no sube `rev` (005). */
+  playback: PlaybackView
+  playbackRequest: PlaybackRequest | null
+  /** Pide una acción de reproducción; la ejecuta el reproductor de la pantalla de juego. */
+  mediaCommand: (command: MediaCommand, fromStep?: number) => OrderResult
+  /** El reproductor comunica el estado real. */
+  reportPlayback: (patch: Partial<PlaybackView>) => void
   reveal: () => void
   setTimeLeft: (left: number, total: number) => void
   /** Aplica una orden del presentador si `baseRev` es la revisión actual. */
@@ -48,6 +70,8 @@ const fresh = (rev: number) => ({
   timeLeft: null,
   timeTotal: null,
   rev: rev + 1,
+  playback: INITIAL_PLAYBACK,
+  playbackRequest: null,
 })
 
 const DISCARDED = 'La partida guardada no era válida y se ha empezado una nueva.'
@@ -62,6 +86,8 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
   timeLeft: null,
   timeTotal: null,
   rev: 0,
+  playback: INITIAL_PLAYBACK,
+  playbackRequest: null,
 
   init: (input) => {
     if (input === undefined) return get().resume()
@@ -141,7 +167,12 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
       return false
     }
     save(game, result.value)
-    set({ state: result.value, error: null, ...fresh(get().rev) })
+    // La reproducción solo se reinicia si cambia la casilla abierta
+    const keep =
+      activeKey(state) === activeKey(result.value)
+        ? { playback: get().playback, playbackRequest: get().playbackRequest }
+        : {}
+    set({ state: result.value, error: null, ...fresh(get().rev), ...keep })
     return true
   },
 
@@ -153,6 +184,39 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
 
   setTimeLeft: (timeLeft, timeTotal) => set({ timeLeft, timeTotal }),
 
+  mediaCommand: (command, fromStep) => {
+    const { game, state, playback, playbackRequest } = get()
+    const active = state?.active
+    const question = game && active ? getQuestion(game, active.categoryId, active.value) : null
+    if (!question || !['audio', 'video', 'image'].includes(question.type))
+      return { ok: false, message: NO_MEDIA }
+    const id = (playbackRequest?.id ?? 0) + 1
+    if (command === 'nextStep') {
+      const count = question.type === 'audio' ? (question.revealSteps?.length ?? 0) : 0
+      if (fromStep !== undefined && fromStep !== playback.step)
+        return { ok: false, message: STEP_CHANGED }
+      if (playback.step + 1 >= count) return { ok: false, message: LAST_STEP }
+      set({
+        playback: { ...playback, step: playback.step + 1 },
+        playbackRequest: { id, kind: 'next' },
+      })
+      return { ok: true }
+    }
+    if (command === 'retry')
+      set({
+        playback: { ...playback, status: 'idle', error: null, blocked: false },
+        playbackRequest: { id, kind: 'retry' },
+      })
+    else set({ playbackRequest: { id, kind: command } })
+    return { ok: true }
+  },
+
+  reportPlayback: (patch) => {
+    const { state, playback } = get()
+    if (!state?.active) return
+    set({ playback: { ...playback, ...patch } })
+  },
+
   applyOrder: (order, baseRev) => {
     const store = get()
     if (!store.game || !store.state)
@@ -162,6 +226,7 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
       store.reveal()
       return { ok: true }
     }
+    if (order.kind === 'media') return store.mediaCommand(order.command, order.fromStep)
     if (order.kind === 'newGame') {
       if (!store.state.finished) return { ok: false, message: 'La partida aún no ha terminado.' }
       store.newGame()

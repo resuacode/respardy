@@ -23,6 +23,7 @@ export function renderPresenter(
     revealed: false,
     timeLeft: null,
     timeTotal: null,
+    playback: null,
     ...opts.snapshot,
   })
   const publish = (over: Partial<Snapshot> = {}) => {
