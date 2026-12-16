@@ -72,11 +72,11 @@ description: 'Lista de tareas de la feature 005: reproducción multimedia'
 
 **Independent Test**: con las dos ventanas, «Reproducir» en el presentador suena en la proyectada y ambos muestran el estado.
 
-- [ ] T025 [US2] Test e2e rojo en `e2e/media.spec.ts` (US2): primero habilitar el sonido pulsando «Reproducir» en la pantalla de juego, pausar, y desde el presentador «Reproducir», «Pausar» y «Repetir fragmento» se reflejan en ambas ventanas (estado igual); cambiar de pregunta deja el estado «Detenido». Falla antes de implementar
-- [ ] T026 [P] [US2] Test rojo en `src/features/presenter/PresenterPage.media.test.tsx` (canal en memoria, líder real y motor falso): la ventana del presentador muestra controles y estado de la pregunta multimedia, cada botón envía la orden `media` correcta y se refleja en el estado; con `blocked` muestra el aviso de [ui.md](./contracts/ui.md); desconectado desactiva los controles; en una pregunta no multimedia no hay controles; no se reproduce nada en la ventana del presentador
-- [ ] T027 [P] [US2] Test rojo en `src/features/media/MediaStage.test.tsx` (ampliar): si el motor devuelve `blocked`, el estado pasa a `paused` con `PlaybackView.blocked` y el aviso; un clic real en «Reproducir» lo desbloquea y limpia el aviso; una orden obsoleta o repetida (dos `play` seguidos) no rompe el estado
-- [ ] T028 [US2] Implementar en `src/features/presenter/PresenterQuestion.tsx` y `PresenterPage.tsx` los controles (`MediaControls` con `send({kind:'media', …})`) y el estado; `useClipPlayer.ts` gestiona `blocked`
-- [ ] T029 [US2] Ejecutar `npm test` y `npm run e2e -- media`: T025–T027 en verde
+- [x] T025 [US2] Test e2e rojo en `e2e/media.spec.ts` (US2): primero habilitar el sonido pulsando «Reproducir» en la pantalla de juego, pausar, y desde el presentador «Reproducir», «Pausar» y «Repetir fragmento» se reflejan en ambas ventanas (estado igual); cambiar de pregunta deja el estado «Detenido». Falla antes de implementar
+- [x] T026 [P] [US2] Test rojo en `src/features/presenter/PresenterPage.media.test.tsx` (canal en memoria, líder real y motor falso): la ventana del presentador muestra controles y estado de la pregunta multimedia, cada botón envía la orden `media` correcta y se refleja en el estado; con `blocked` muestra el aviso de [ui.md](./contracts/ui.md); desconectado desactiva los controles; en una pregunta no multimedia no hay controles; no se reproduce nada en la ventana del presentador
+- [x] T027 [P] [US2] Test rojo en `src/features/media/MediaStage.test.tsx` (ampliar): si el motor devuelve `blocked`, el estado pasa a `paused` con `PlaybackView.blocked` y el aviso; un clic real en «Reproducir» lo desbloquea y limpia el aviso; una orden obsoleta o repetida (dos `play` seguidos) no rompe el estado
+- [x] T028 [US2] Implementar en `src/features/presenter/PresenterQuestion.tsx` y `PresenterPage.tsx` los controles (`MediaControls` con `send({kind:'media', …})`) y el estado; `useClipPlayer.ts` gestiona `blocked`
+- [x] T029 [US2] Ejecutar `npm test` y `npm run e2e -- media`: T025–T027 en verde
 
 **Checkpoint**: US1 + US2 funcionan juntas.
 

@@ -77,3 +77,48 @@ test('US1: reproducir un fragmento de audio propio, pararse en el fin y repetirl
   await dialog.getByRole('button', { name: 'Repetir fragmento' }).click()
   await expect(dialog.getByRole('status').filter({ hasText: 'Reproduciendo' })).toBeVisible()
 })
+
+test('US2 y US3: el presentador controla la reproducción y las pistas desde su ventana', async ({
+  context,
+}) => {
+  const juego = await context.newPage()
+  await openGame(juego)
+  const presentador = await context.newPage()
+  await presentador.goto('./#/presentador')
+  await expect(presentador.getByRole('status').first()).toHaveText('Conectado')
+
+  await juego.getByRole('button', { name: 'Medios 200' }).click()
+  const dialog = juego.getByRole('dialog')
+  const region = presentador.getByRole('region', { name: 'Pregunta abierta' })
+  const state = (page: Page | typeof dialog, text: string) =>
+    page.getByRole('status').filter({ hasText: text })
+  await expect(region.getByText('Pista 1 de 3')).toBeVisible()
+  await expect(state(region, 'Detenido')).toBeVisible()
+
+  // Un gesto en la pantalla de juego habilita el sonido; la pista 1 dura 1 s
+  await dialog.getByRole('button', { name: 'Reproducir' }).click()
+  await expect(state(dialog, 'Fragmento terminado')).toBeVisible()
+  await expect(state(region, 'Fragmento terminado')).toBeVisible()
+
+  // Siguiente pista desde el presentador: se ve en ambas y continúa hasta el segundo 4
+  await region.getByRole('button', { name: 'Siguiente pista' }).click()
+  await expect(dialog.getByText('Pista 2 de 3')).toBeVisible()
+  await expect(region.getByText('Pista 2 de 3')).toBeVisible()
+  await expect(state(dialog, 'Fragmento terminado')).toBeVisible()
+
+  // Repetir (3 s), pausar y reanudar desde el presentador
+  await region.getByRole('button', { name: 'Repetir fragmento' }).click()
+  await expect(state(dialog, 'Reproduciendo')).toBeVisible()
+  await region.getByRole('button', { name: 'Pausar' }).click()
+  await expect(state(dialog, 'En pausa')).toBeVisible()
+  await expect(state(region, 'En pausa')).toBeVisible()
+  await region.getByRole('button', { name: 'Reproducir' }).click()
+  await expect(state(dialog, 'Reproduciendo')).toBeVisible()
+
+  // Al saltar la pregunta, la siguiente empieza detenida
+  await presentador.getByRole('button', { name: 'Saltar' }).click()
+  await expect(dialog).toHaveCount(0)
+  await juego.getByRole('button', { name: 'Medios 100' }).click()
+  await expect(state(juego.getByRole('dialog'), 'Detenido')).toBeVisible()
+  await expect(state(region, 'Detenido')).toBeVisible()
+})

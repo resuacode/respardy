@@ -57,6 +57,8 @@ export function PresenterPage({ connect }: Props) {
                 state={state}
                 revealed={snapshot.revealed}
                 timeLeft={snapshot.timeLeft}
+                playback={snapshot.playback}
+                onMediaCommand={(command, fromStep) => act({ kind: 'media', command, fromStep })}
               />
               {state.active.awaitingSteal && (
                 <div role="group" aria-label="Equipo que roba" className="modal__steal">
