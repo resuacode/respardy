@@ -183,11 +183,11 @@ Single project: dominio en `src/domain/`, tests junto al código (`*.test.ts`) y
 
 ## Phase 9: Polish & Cross-Cutting Concerns
 
-- [X] T045 Test `SC-003` de simulación completa: 6 categorías × 5 filas, 4 equipos, con robos, penalización y deshacer. El resultado y la clasificación coinciden con los valores calculados a mano en el propio test. Archivo: src/domain/engine/fullGame.test.ts
-- [X] T046 [P] Crear la API pública según [contracts/domain-api.md](./contracts/domain-api.md) (re-exportar solo lo del contrato) en src/domain/index.ts, con un test que verifique que existen las exportaciones del contrato en src/domain/index.test.ts
-- [X] T047 [P] Test de rendimiento SC-006: aplicar una acción con un historial de 200 entradas tarda menos de 50 ms, en src/domain/engine/performance.test.ts
-- [X] T048 Refactor final: eliminar duplicación entre handlers, revisar los mensajes en español y comprobar que no hay imports de React o DOM en src/domain/ (`grep`)
-- [X] T049 Ejecutar la validación de [quickstart.md](./quickstart.md): `npm test`, `npm run coverage` (≥ 90 % en src/domain), `npm run typecheck`, `npm run lint` y `npm run format:check`, y marcar las tareas completadas en specs/001-game-engine/tasks.md
+- [x] T045 Test `SC-003` de simulación completa: 6 categorías × 5 filas, 4 equipos, con robos, penalización y deshacer. El resultado y la clasificación coinciden con los valores calculados a mano en el propio test. Archivo: src/domain/engine/fullGame.test.ts
+- [x] T046 [P] Crear la API pública según [contracts/domain-api.md](./contracts/domain-api.md) (re-exportar solo lo del contrato) en src/domain/index.ts, con un test que verifique que existen las exportaciones del contrato en src/domain/index.test.ts
+- [x] T047 [P] Test de rendimiento SC-006: aplicar una acción con un historial de 200 entradas tarda menos de 50 ms, en src/domain/engine/performance.test.ts
+- [x] T048 Refactor final: eliminar duplicación entre handlers, revisar los mensajes en español y comprobar que no hay imports de React o DOM en src/domain/ (`grep`)
+- [x] T049 Ejecutar la validación de [quickstart.md](./quickstart.md): `npm test`, `npm run coverage` (≥ 90 % en src/domain), `npm run typecheck`, `npm run lint` y `npm run format:check`, y marcar las tareas completadas en specs/001-game-engine/tasks.md
 
 ---
 
