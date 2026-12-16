@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildGame } from '../domain/__fixtures__/builders'
 import { resetPlay } from '../features/play/testUtils'
 import { usePlayStore } from '../store/playStore'
-import { HEARTBEAT_MS, STALE_MESSAGE, parseMessage, type Message } from './protocol'
+import { HEARTBEAT_MS, STALE_MESSAGE, WHOIS_MS, parseMessage, type Message } from './protocol'
 import { createLeader } from './leader'
 import { createMemoryBus } from './testUtils'
 
@@ -141,5 +141,98 @@ describe('leader (pantalla de juego)', () => {
     const n = received.length
     other.post({ t: 'hello', id: 'P' })
     expect(received.length).toBe(n)
+  })
+})
+
+describe('liderazgo entre pantallas de juego (US3)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    resetPlay()
+    usePlayStore.getState().start(buildGame())
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('sin otra pantalla, pregunta con whois y pasa a líder tras 300 ms', () => {
+    const bus = createMemoryBus()
+    const other = bus.transport()
+    const received: Message[] = []
+    other.subscribe((d) => {
+      const m = parseMessage(d)
+      if (m) received.push(m)
+    })
+    const leader = createLeader({ transport: bus.transport(), id: 'A' })
+    leader.start()
+    expect(leader.getRole()).toBe('checking')
+    expect(received).toContainEqual({ t: 'whois', id: 'A' })
+    vi.advanceTimersByTime(WHOIS_MS)
+    expect(leader.getRole()).toBe('leader')
+    leader.stop()
+  })
+
+  it('si ya hay un líder, la nueva pantalla queda pasiva y no publica ni acepta órdenes', () => {
+    const bus = createMemoryBus()
+    const first = createLeader({ transport: bus.transport(), id: 'A' })
+    first.start()
+    vi.advanceTimersByTime(WHOIS_MS)
+    const second = createLeader({ transport: bus.transport(), id: 'B' })
+    second.start()
+    expect(second.getRole()).toBe('passive')
+    expect(first.getRole()).toBe('leader')
+    vi.advanceTimersByTime(WHOIS_MS * 2)
+    expect(second.getRole()).toBe('passive')
+    first.stop()
+    second.stop()
+  })
+
+  it('takeover convierte a la anterior en pasiva (con bye) y a la nueva en líder con la partida guardada', () => {
+    const bus = createMemoryBus()
+    const watcher = bus.transport()
+    const received: Message[] = []
+    watcher.subscribe((d) => {
+      const m = parseMessage(d)
+      if (m) received.push(m)
+    })
+    const first = createLeader({ transport: bus.transport(), id: 'A' })
+    first.start()
+    vi.advanceTimersByTime(WHOIS_MS)
+    const second = createLeader({ transport: bus.transport(), id: 'B' })
+    second.start()
+    // La partida avanza en la primera y se guarda; la segunda la recarga al tomar el control
+    usePlayStore.getState().dispatch(select)
+    usePlayStore.setState({ game: null, state: null })
+    second.takeover()
+    expect(second.getRole()).toBe('leader')
+    expect(first.getRole()).toBe('passive')
+    expect(received).toContainEqual({ t: 'bye', id: 'A' })
+    expect(usePlayStore.getState().state?.active).not.toBeNull()
+    first.stop()
+    second.stop()
+  })
+
+  it('avisa de los cambios de rol', () => {
+    const bus = createMemoryBus()
+    const leader = createLeader({ transport: bus.transport(), id: 'A' })
+    const roles: string[] = []
+    leader.onRole((r) => roles.push(r))
+    leader.start()
+    vi.advanceTimersByTime(WHOIS_MS)
+    expect(roles).toEqual(['checking', 'leader'])
+    leader.stop()
+  })
+
+  it('FR-016: con dos presentadores y la misma revisión solo se aplica la primera orden', () => {
+    const bus = createMemoryBus()
+    const leader = createLeader({ transport: bus.transport(), id: 'A' })
+    leader.start()
+    vi.advanceTimersByTime(WHOIS_MS)
+    usePlayStore.getState().dispatch(select)
+    const p1 = bus.transport()
+    const p2 = bus.transport()
+    const rev = usePlayStore.getState().rev
+    const order = { kind: 'action', action: { type: 'markCorrect' } } as const
+    p1.post({ t: 'order', id: 'P1', orderId: 'o1', baseRev: rev, order })
+    p2.post({ t: 'order', id: 'P2', orderId: 'o2', baseRev: rev, order })
+    expect(usePlayStore.getState().state?.scores).toEqual({ a: 100, b: 0 })
+    leader.stop()
   })
 })

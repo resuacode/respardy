@@ -82,21 +82,21 @@ description: 'Lista de tareas de la feature 004: ventana de presentador'
 
 **Independent Test**: recargar cada ventana, cerrar y reabrir el presentador, abrir una segunda `#/jugar` (spec US3).
 
-- [ ] T026 [P] [US3] Test rojo en `src/sync/leader.test.ts` (FR-015, SC-006): una pantalla nueva envía `whois`, queda `passive` si responde un líder y `leader` tras 300 ms si no; `takeover` convierte a la anterior en pasiva (emite `bye`, ignora órdenes) y a la nueva en líder; dos presentadores con la misma `baseRev`: solo se aplica la primera orden y la otra recibe `reject`
-- [ ] T027 [US3] Implementar el liderazgo (`whois`/`leader`/`takeover`, `role`) en `src/sync/leader.ts`
-- [ ] T028 [P] [US3] Test rojo `src/features/play/PassivePlay.test.tsx` y ampliación de `PlayPage.presenter.test.tsx` (FR-015, FR-018): en modo pasivo se ve el título, el aviso «La partida ya está abierta en otra ventana» y «Tomar el control», sin tablero ni controles; «Tomar el control» recarga la partida guardada (`resume()`) y pasa a líder; al cambiar de partida, la instantánea nueva sustituye a la anterior en el presentador sin dejar rastro de respuestas previas
-- [ ] T029 [US3] Implementar `src/features/play/PassivePlay.tsx` y conectarlo en `PlayPage.tsx` según `role`
-- [ ] T030 [P] [US3] Test rojo en `src/features/presenter/PresenterPage.test.tsx` y `src/sync/presenterLink.test.ts`: recarga/reapertura del presentador recupera la instantánea sin intervención (`hello`); tras recargar el líder el presentador se reconecta con el siguiente `heartbeat` en menos de 3 s (reloj falso); sin `BroadcastChannel`, la ventana del presentador muestra «Este navegador no permite sincronizar ventanas» y `PlayPage` sigue funcionando sola
-- [ ] T031 [US3] Ajustar `presenterLink.ts`/`PresenterPage.tsx` hasta que pase T030
-- [ ] T032 [US3] Ampliar `e2e/presenter.spec.ts`: recargar B y A en mitad de una pregunta (el marcador no cambia y la respuesta vuelve a estar oculta en A), cerrar y reabrir B, abrir una segunda `#/jugar` (aviso, «Tomar el control»)
+- [x] T026 [P] [US3] Test rojo en `src/sync/leader.test.ts` (FR-015, SC-006): una pantalla nueva envía `whois`, queda `passive` si responde un líder y `leader` tras 300 ms si no; `takeover` convierte a la anterior en pasiva (emite `bye`, ignora órdenes) y a la nueva en líder; dos presentadores con la misma `baseRev`: solo se aplica la primera orden y la otra recibe `reject`
+- [x] T027 [US3] Implementar el liderazgo (`whois`/`leader`/`takeover`, `role`) en `src/sync/leader.ts`
+- [x] T028 [P] [US3] Test rojo `src/features/play/PassivePlay.test.tsx` y ampliación de `PlayPage.presenter.test.tsx` (FR-015, FR-018): en modo pasivo se ve el título, el aviso «La partida ya está abierta en otra ventana» y «Tomar el control», sin tablero ni controles; «Tomar el control» recarga la partida guardada (`resume()`) y pasa a líder; al cambiar de partida, la instantánea nueva sustituye a la anterior en el presentador sin dejar rastro de respuestas previas
+- [x] T029 [US3] Implementar `src/features/play/PassivePlay.tsx` y conectarlo en `PlayPage.tsx` según `role`
+- [x] T030 [P] [US3] Test rojo en `src/features/presenter/PresenterPage.test.tsx` y `src/sync/presenterLink.test.ts`: recarga/reapertura del presentador recupera la instantánea sin intervención (`hello`); tras recargar el líder el presentador se reconecta con el siguiente `heartbeat` en menos de 3 s (reloj falso); sin `BroadcastChannel`, la ventana del presentador muestra «Este navegador no permite sincronizar ventanas» y `PlayPage` sigue funcionando sola
+- [x] T031 [US3] Ajustar `presenterLink.ts`/`PresenterPage.tsx` hasta que pase T030
+- [x] T032 [US3] Ampliar `e2e/presenter.spec.ts`: recargar B y A en mitad de una pregunta (el marcador no cambia y la respuesta vuelve a estar oculta en A), cerrar y reabrir B, abrir una segunda `#/jugar` (aviso, «Tomar el control»)
 
 ---
 
 ## Phase 6: Polish & cross-cutting
 
-- [ ] T033 [P] Actualizar `CLAUDE.md` (estructura: `src/sync/`, `src/features/presenter/`; clave de canal sin persistencia) y los contratos de la 002 que mencionen «Revelar respuesta» como estado local (`specs/002-board-play/contracts/ui-contract.md`)
-- [ ] T034 Ejecutar `npm test`, `npm run coverage`, `npm run lint`, `npm run typecheck`, `npm run validate:banks`, `npm run build` y `npm run e2e`; corregir lo que falle
-- [ ] T035 Recorrer [quickstart.md](./quickstart.md) y marcar las casillas de esta lista; ejecutar `npm run format` y, al final, `npm run format:check`
+- [x] T033 [P] Actualizar `CLAUDE.md` (estructura: `src/sync/`, `src/features/presenter/`; clave de canal sin persistencia) y los contratos de la 002 que mencionen «Revelar respuesta» como estado local (`specs/002-board-play/contracts/ui-contract.md`)
+- [x] T034 Ejecutar `npm test`, `npm run coverage`, `npm run lint`, `npm run typecheck`, `npm run validate:banks`, `npm run build` y `npm run e2e`; corregir lo que falle
+- [x] T035 Recorrer [quickstart.md](./quickstart.md) y marcar las casillas de esta lista; ejecutar `npm run format` y, al final, `npm run format:check`
 
 ---
 

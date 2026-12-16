@@ -66,3 +66,48 @@ test('US2: elegir casilla, saltar y deshacer desde la ventana del presentador', 
     juego.getByRole('button', { name: 'Cultura general 100', exact: true }),
   ).toBeEnabled()
 })
+
+test('US3: recargas, cierre del presentador y segunda pantalla de juego', async ({ context }) => {
+  const juego = await context.newPage()
+  await juego.goto('./#/editor')
+  await juego.evaluate(() => localStorage.clear())
+  await juego.reload()
+  await juego.getByRole('button', { name: 'Importar partida de muestra' }).click()
+  await juego.getByRole('button', { name: 'Jugar Cumpleaños de Lucía' }).click()
+  await expect(juego.getByRole('list', { name: 'Marcador' })).toBeVisible()
+
+  let presentador = await context.newPage()
+  await presentador.goto('./#/presentador')
+  await expect(presentador.getByRole('status').first()).toHaveText('Conectado')
+  await presentador.getByRole('button', { name: 'Cultura general 100' }).click()
+  await presentador.getByRole('button', { name: 'Revelar respuesta' }).click()
+  await expect(juego.getByText('Lisboa')).toBeVisible()
+
+  // Recargar la pantalla de juego: la pregunta sigue abierta, la respuesta vuelve a estar oculta
+  await juego.reload()
+  await expect(juego.getByRole('dialog')).toBeVisible()
+  await expect(juego.getByText('Lisboa')).toHaveCount(0)
+  await expect(presentador.getByText('Respuesta oculta al público')).toBeVisible({ timeout: 8000 })
+  await expect(presentador.getByRole('status').first()).toHaveText('Conectado')
+
+  // Cerrar y reabrir el presentador: recupera la pregunta sola
+  await presentador.close()
+  presentador = await context.newPage()
+  await presentador.goto('./#/presentador')
+  await expect(presentador.getByRole('region', { name: 'Pregunta abierta' })).toBeVisible()
+
+  // Recargar el presentador
+  await presentador.reload()
+  await expect(presentador.getByRole('region', { name: 'Pregunta abierta' })).toBeVisible()
+
+  // Segunda pantalla de juego: aviso y «Tomar el control»
+  const otra = await context.newPage()
+  await otra.goto('./#/jugar')
+  await expect(otra.getByRole('alert')).toContainText('La partida ya está abierta en otra ventana')
+  await otra.getByRole('button', { name: 'Tomar el control' }).click()
+  await expect(otra.getByRole('dialog')).toBeVisible()
+  await expect(juego.getByRole('alert')).toContainText('La partida ya está abierta en otra ventana')
+  // El presentador sigue al nuevo líder
+  await presentador.getByRole('button', { name: 'Saltar' }).click()
+  await expect(otra.getByRole('dialog')).toHaveCount(0)
+})

@@ -6,6 +6,7 @@ import type { Transport } from '../../sync/transport'
 import { useLeader } from '../presenter/useLeader'
 import { Board } from './Board'
 import { Controls } from './Controls'
+import { PassivePlay } from './PassivePlay'
 import { QuestionModal } from './QuestionModal'
 import { ScoreAdjust } from './ScoreAdjust'
 import { Scoreboard } from './Scoreboard'
@@ -31,7 +32,11 @@ export function PlayPage({ game: input, connect }: Props) {
   const setTimeLeft = usePlayStore((s) => s.setTimeLeft)
 
   useEffect(() => init(input), [init, input])
-  useLeader(connect)
+  const { role, takeover } = useLeader(connect)
+
+  if (role === 'passive') {
+    return <PassivePlay title={game?.title ?? 'Respardy'} onTakeover={takeover} />
+  }
 
   if (loadErrors.length > 0) {
     return (

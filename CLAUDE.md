@@ -18,7 +18,8 @@ Web estática (React + TS + Vite) para partidas de preguntas estilo concurso. Se
 
 - `src/domain/`: esquemas Zod y motor del juego (funciones puras).
 - `src/store/`: stores de Zustand y persistencia en `localStorage` (borradores `respardy:drafts:v1`; partida en curso `respardy:play:v2`).
-- `src/features/{home,editor,play,banks}/`: pantallas (`editor`: lista y formulario de partidas; `play`: juego).
+- `src/sync/`: protocolo entre ventanas (`BroadcastChannel` `respardy:sync:v1`, sin persistencia): la pantalla de juego es el líder y el presentador envía órdenes.
+- `src/features/{home,editor,play,presenter,banks}/`: pantallas (`editor`: lista y formulario de partidas; `play`: juego; `presenter`: ventana privada `#/presentador` con la respuesta y los controles).
 - `src/components/`: componentes reutilizables.
 - `banks/*.json`: bancos de preguntas.
 - `public/media/`: multimedia propia.

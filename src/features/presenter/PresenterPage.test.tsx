@@ -1,4 +1,5 @@
-import { screen, within } from '@testing-library/react'
+import { act, render, screen, within } from '@testing-library/react'
+import { MemoryRouter } from 'react-router-dom'
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import {
@@ -8,6 +9,7 @@ import {
   buildTeam,
   play,
 } from '../../domain/__fixtures__/builders'
+import { PresenterPage } from './PresenterPage'
 import { renderPresenter, select } from './testUtils'
 
 const stealGame = () =>
@@ -221,5 +223,37 @@ describe('PresenterPage: control completo (US2)', () => {
   it('FR-010: sin tiempo conocido no pinta temporizador', () => {
     renderPresenter({ actions: [select] })
     expect(screen.queryByRole('timer')).not.toBeInTheDocument()
+  })
+})
+
+describe('PresenterPage: robustez (US3)', () => {
+  it('FR-018: al cambiar de partida no queda nada de la anterior', () => {
+    const { publish } = renderPresenter({ actions: [select] })
+    expect(screen.getByText('Respuesta')).toBeInTheDocument()
+    const other = buildGame({ id: 'otra', title: 'Otra partida' })
+    publish({ game: other, state: play(other, []) })
+    expect(screen.getByRole('heading', { level: 1, name: 'Otra partida' })).toBeInTheDocument()
+    expect(screen.queryByText('Respuesta')).not.toBeInTheDocument()
+    expect(screen.queryByRole('region', { name: 'Pregunta abierta' })).not.toBeInTheDocument()
+  })
+
+  it('FR-013: al irse el líder (bye) avisa y desactiva los controles; al volver se reconecta', () => {
+    const { leader, publish } = renderPresenter({ actions: [select] })
+    act(() => leader.post({ t: 'bye', id: 'L' }))
+    expect(screen.getByText(/Desconectado/)).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Acierto' })).not.toBeInTheDocument()
+    publish()
+    expect(screen.getByText('Conectado')).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Acierto' })).toBeInTheDocument()
+  })
+
+  it('FR-017: sin canal disponible lo indica y no hay controles', () => {
+    render(
+      <MemoryRouter>
+        <PresenterPage connect={() => null} />
+      </MemoryRouter>,
+    )
+    expect(screen.getByText('Este navegador no permite sincronizar ventanas')).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Acierto' })).not.toBeInTheDocument()
   })
 })
