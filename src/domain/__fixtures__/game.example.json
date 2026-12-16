@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "id": "ejemplo-cumple",
+  "title": "Cumpleaños de Lucía",
+  "rows": [100, 200],
+  "categories": [
+    {
+      "id": "cultura",
+      "name": "Cultura general",
+      "mode": "team",
+      "questions": [
+        {
+          "type": "open",
+          "points": 100,
+          "prompt": "¿Cuál es la capital de Portugal?",
+          "answer": "Lisboa"
+        },
+        {
+          "type": "choice",
+          "points": 200,
+          "prompt": "¿Cuántos huesos tiene el cuerpo humano adulto?",
+          "options": ["186", "206", "226"],
+          "correctIndex": 1
+        }
+      ]
+    },
+    {
+      "id": "musica-cine",
+      "name": "Música y cine",
+      "mode": "team",
+      "questions": [
+        {
+          "type": "audio",
+          "points": 100,
+          "prompt": "¿Qué canción es?",
+          "answer": "Título de la canción",
+          "media": { "kind": "youtube", "videoId": "dQw4w9WgXcQ", "start": 43, "end": 58 },
+          "revealSteps": [46, 50, 58]
+        },
+        {
+          "type": "video",
+          "points": 200,
+          "prompt": "¿De qué película es esta escena?",
+          "answer": "Título de la película",
+          "media": { "kind": "file", "src": "media/escena.mp4", "start": 10, "end": 25 }
+        }
+      ]
+    },
+    {
+      "id": "retos",
+      "name": "Retos",
+      "mode": "individual",
+      "questions": [
+        {
+          "type": "challenge",
+          "points": 100,
+          "kind": "mime",
+          "prompt": "Representa con mímica el animal secreto",
+          "secret": "Pingüino",
+          "timeLimit": 60
+        },
+        {
+          "type": "challenge",
+          "points": 200,
+          "kind": "drawing",
+          "prompt": "Dibuja el objeto secreto para tu equipo",
+          "secret": "Paraguas",
+          "timeLimit": 90
+        }
+      ]
+    }
+  ],
+  "teams": [
+    {
+      "id": "rojo",
+      "name": "Equipo Rojo",
+      "color": "#e53935",
+      "members": ["Ana", "Bea", "Carlos"]
+    },
+    { "id": "azul", "name": "Equipo Azul", "color": "#1e88e5", "members": ["David", "Elena"] }
+  ],
+  "settings": { "penalizeWrong": false, "allowSteal": true, "timerDefault": 30 }
+}
