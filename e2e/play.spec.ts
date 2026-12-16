@@ -1,9 +1,11 @@
 import { expect, test } from '@playwright/test'
 
 test('SC-008: jugar una casilla y comprobar el marcador', async ({ page }) => {
-  await page.goto('./#/jugar')
+  await page.goto('./#/editor')
   await page.evaluate(() => localStorage.clear())
   await page.reload()
+  await page.getByRole('button', { name: 'Importar partida de muestra' }).click()
+  await page.getByRole('button', { name: 'Jugar Cumpleaños de Lucía' }).click()
 
   await expect(page.getByRole('list', { name: 'Marcador' })).toBeVisible()
   await expect(page.getByRole('listitem', { name: 'Equipo Rojo: 0 puntos, turno' })).toBeVisible()

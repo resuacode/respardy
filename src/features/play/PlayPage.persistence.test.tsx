@@ -1,6 +1,7 @@
 import { cleanup, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { beforeEach, describe, expect, it } from 'vitest'
+import { buildGame } from '../../domain/__fixtures__/builders'
 import { usePlayStore } from '../../store/playStore'
 import { renderPlay, resetPlay } from './testUtils'
 
@@ -23,7 +24,7 @@ describe('PlayPage: persistencia', () => {
   })
 
   it('US6-2: un estado corrupto se descarta con aviso y se empieza de nuevo', () => {
-    localStorage.setItem('respardy:play:v1', '{roto')
+    localStorage.setItem('respardy:play:v2', '{roto')
     renderPlay()
     expect(screen.getByRole('status')).toHaveTextContent(/guardada/i)
     expect(screen.getByRole('button', { name: 'Categoría c1 100' })).toBeEnabled()
@@ -31,8 +32,8 @@ describe('PlayPage: persistencia', () => {
 
   it('US6-2: un estado de otra partida se descarta', () => {
     localStorage.setItem(
-      'respardy:play:v1',
-      JSON.stringify({ version: 1, gameId: 'otra', state: {} }),
+      'respardy:play:v2',
+      JSON.stringify({ version: 2, game: { ...buildGame(), id: 'otra' }, state: {} }),
     )
     renderPlay()
     expect(screen.getByRole('status')).toBeInTheDocument()

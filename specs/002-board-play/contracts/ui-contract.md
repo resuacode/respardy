@@ -4,7 +4,7 @@ Contrato que fijan los tests de componentes (consultas por rol o texto accesible
 
 ## Ruta
 
-`/jugar` (HashRouter ⇒ `#/jugar`). La portada enlaza con "Jugar".
+`/jugar` (HashRouter ⇒ `#/jugar`). La portada enlaza con "Jugar". Desde la 003, sin prop `game` reanuda la partida en curso; si no hay ninguna muestra «No hay ninguna partida en curso» con el enlace «Ir al editor».
 
 ## Roles y nombres accesibles
 
@@ -39,4 +39,4 @@ Contrato que fijan los tests de componentes (consultas por rol o texto accesible
 
 ## Persistencia
 
-`loadSaved(game)` → `GameState | null` · `save(game, state)` · `clearSaved()`; ver [data-model.md](../data-model.md).
+`loadSaved(game)` → `GameState | null` · `loadSavedGame()` → `{ game, state } | null` · `save(game, state)` · `clearSaved()`; ver [data-model.md](../data-model.md).

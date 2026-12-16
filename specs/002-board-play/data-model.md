@@ -12,19 +12,19 @@ Los tipos de partida y estado vienen de `src/domain` (ver [001 data-model](../00
 | `notice`     | `string \| null`    | aviso de estado guardado descartado                                        |
 | `error`      | `string \| null`    | mensaje de la última `Rejection`; se limpia con la siguiente acción válida |
 
-Acciones del store: `init()`, `dispatch(action: Action): boolean`, `dismissError()`, `newGame()`.
+Acciones del store: `init(input?)`, `dispatch(action: Action): boolean`, `dismissError()`, `newGame()`. La feature 003 añade `start(game)` y `resume()`; `init()` sin argumento equivale a `resume()` (ya no hay partida de ejemplo por defecto).
 
-## SavedGame (localStorage)
+## SavedGame (localStorage) — actualizado por la 003
 
 ```ts
 interface SavedGame {
-  version: 1
-  gameId: string
+  version: 2
+  game: Game // instantánea de la partida
   state: GameState
 }
 ```
 
-Clave: `respardy:play:v1`. Reglas de carga: JSON válido, `version === 1`, `gameId === game.id`, `state.scores` con una entrada numérica por equipo, `state.history` array, `state.turnTeamId` existente. Cualquier fallo ⇒ descartar + `notice`.
+Clave: `respardy:play:v2`. Reglas de carga: JSON válido, `version === 2`, `validateGame(game)` correcto y `state` con forma coherente (una puntuación numérica por equipo, `history` y `usedCells` array, `turnTeamId` existente). Cualquier fallo ⇒ descartar + `notice`. `loadSaved(game)` solo devuelve el estado si `saved.game.id === game.id`. La clave `respardy:play:v1` (002 original) se migra si era la del ejemplo y se borra; ver [003 research R1](../003-game-editor/research.md).
 
 ## Estado local de UI (no persistido)
 
