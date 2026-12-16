@@ -1,7 +1,7 @@
 import { act, render, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildGame } from '../../domain/__fixtures__/builders'
 import { usePlayStore } from '../../store/playStore'
 import { createMemoryBus } from '../../sync/testUtils'
@@ -75,5 +75,44 @@ describe('PlayPage + ventana del presentador (US1)', () => {
       acierto.click()
     })
     expect(usePlayStore.getState().state?.scores).toEqual({ a: 100, b: 0 })
+  })
+})
+
+describe('PlayPage + ventana del presentador (US2)', () => {
+  beforeEach(() => resetPlay())
+  afterEach(() => {
+    vi.useRealTimers()
+    vi.unstubAllGlobals()
+  })
+
+  it('FR-011: «Abrir ventana del presentador» abre #/presentador en una ventana con nombre fijo', async () => {
+    const open = vi.fn()
+    vi.stubGlobal('open', open)
+    const { play } = renderBoth()
+    await userEvent.click(play.getByRole('button', { name: 'Abrir ventana del presentador' }))
+    expect(open).toHaveBeenCalledTimes(1)
+    const [url, name] = open.mock.calls[0] as [string, string]
+    expect(url).toMatch(/#\/presentador$/)
+    expect(name).toBe('respardy-presentador')
+  })
+
+  it('FR-010: el presentador ve el mismo tiempo que la pantalla de juego', async () => {
+    vi.useFakeTimers()
+    const { presenter } = renderBoth()
+    act(
+      () =>
+        void usePlayStore.getState().dispatch({ type: 'selectCell', categoryId: 'c1', value: 100 }),
+    )
+    expect(presenter.getByRole('timer')).toHaveTextContent('30 s')
+    act(() => void vi.advanceTimersByTime(3000))
+    expect(presenter.getByRole('timer')).toHaveTextContent('27 s')
+  })
+
+  it('US2-1: elegir casilla desde el presentador abre la pregunta en la pantalla de juego', async () => {
+    const { play, presenter } = renderBoth()
+    await userEvent.click(presenter.getByRole('button', { name: 'Categoría c2 200' }))
+    expect(
+      play.getByRole('dialog', { name: 'Pregunta de Categoría c2 por 200' }),
+    ).toBeInTheDocument()
   })
 })

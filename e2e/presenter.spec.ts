@@ -38,3 +38,31 @@ test('US1: el presentador juzga y revela desde su ventana sin desvelar la respue
     await expect(page.getByRole('listitem', { name: /Equipo Rojo: 0 puntos/ })).toBeVisible()
   }
 })
+
+test('US2: elegir casilla, saltar y deshacer desde la ventana del presentador', async ({
+  context,
+}) => {
+  const juego = await context.newPage()
+  await juego.goto('./#/editor')
+  await juego.evaluate(() => localStorage.clear())
+  await juego.reload()
+  await juego.getByRole('button', { name: 'Importar partida de muestra' }).click()
+  await juego.getByRole('button', { name: 'Jugar Cumpleaños de Lucía' }).click()
+
+  const presentador = await context.newPage()
+  await presentador.goto('./#/presentador')
+  await expect(presentador.getByRole('status').first()).toHaveText('Conectado')
+
+  await presentador.getByRole('button', { name: 'Cultura general 100' }).click()
+  await expect(juego.getByRole('dialog')).toBeVisible()
+  await expect(presentador.getByRole('timer')).toContainText(' s')
+
+  await presentador.getByRole('button', { name: 'Saltar' }).click()
+  await expect(juego.getByRole('dialog')).toHaveCount(0)
+  await expect(juego.getByRole('button', { name: 'Cultura general 100, usada' })).toBeDisabled()
+
+  await presentador.getByRole('button', { name: 'Deshacer' }).click()
+  await expect(
+    juego.getByRole('button', { name: 'Cultura general 100', exact: true }),
+  ).toBeEnabled()
+})

@@ -19,6 +19,11 @@ interface Props {
   game?: unknown
 }
 
+/** Abre (o reutiliza) la ventana del presentador. */
+function openPresenterWindow() {
+  window.open(`${window.location.href.split('#')[0]}#/presentador`, 'respardy-presentador')
+}
+
 export function PlayPage({ game: input, connect }: Props) {
   const { game, state, error, notice, loadErrors, init, dispatch, newGame } = usePlayStore()
   const revealed = usePlayStore((s) => s.revealed)
@@ -108,6 +113,9 @@ export function PlayPage({ game: input, connect }: Props) {
           game={game}
           onAdjust={(teamId, delta) => dispatch({ type: 'adjustScore', teamId, delta })}
         />
+        <button type="button" className="play__presenter" onClick={openPresenterWindow}>
+          Abrir ventana del presentador
+        </button>
       </footer>
     </main>
   )

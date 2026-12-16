@@ -9,7 +9,7 @@ Texto en español; los tests consultan por rol o texto accesible.
 - Marcador (reutiliza `Scoreboard`) y tablero (`Board`, casillas usadas deshabilitadas); elegir casilla envía `selectCell`.
 - Pregunta abierta (`role="region"`, nombre «Pregunta abierta»): enunciado, opciones con la correcta marcada con texto «✔ Correcta» y `aria-label`, «Respuesta (privada)» con la solución («Sin respuesta definida» si falta), responsable del turno, temporizador (`role="timer"`) y «Respuesta mostrada al público» / «Respuesta oculta al público».
 - Botones: «Revelar respuesta», «Acierto», «Fallo», «Saltar»; con `awaitingSteal`, grupo «Equipo que roba» como en la 002.
-- Pie: «Deshacer», «Pasar turno», ajuste manual (`Controls`, `ScoreAdjust`). Partida terminada: `Standings` con «Deshacer» y «Empezar partida nueva».
+- Pie: «Deshacer», «Pasar turno», ajuste manual (`Controls`, `ScoreAdjust`). Partida terminada: `Standings` con «Deshacer» y «Nueva partida».
 - Mensajes de órdenes rechazadas en `role="alert"`.
 - Todo operable con teclado; foco visible.
 

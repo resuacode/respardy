@@ -146,3 +146,80 @@ describe('PresenterPage: vista privada (US1)', () => {
     expect(screen.queryByRole('region', { name: 'Pregunta abierta' })).not.toBeInTheDocument()
   })
 })
+
+describe('PresenterPage: control completo (US2)', () => {
+  it('FR-009: elegir casilla envía selectCell y las usadas están deshabilitadas', async () => {
+    const { orders } = renderPresenter({
+      actions: [select, { type: 'markCorrect' }],
+    })
+    expect(screen.getByRole('button', { name: 'Categoría c1 100, usada' })).toBeDisabled()
+    await userEvent.click(screen.getByRole('button', { name: 'Categoría c1 200' }))
+    expect(orders()).toEqual([
+      { kind: 'action', action: { type: 'selectCell', categoryId: 'c1', value: 200 } },
+    ])
+  })
+
+  it('FR-009: con una pregunta abierta el tablero no permite elegir otra casilla', () => {
+    renderPresenter({ actions: [select] })
+    expect(screen.getByRole('button', { name: 'Categoría c1 200' })).toBeDisabled()
+  })
+
+  it('FR-009: Saltar, Pasar turno y Deshacer envían sus órdenes', async () => {
+    const { orders } = renderPresenter({ actions: [select] })
+    await userEvent.click(screen.getByRole('button', { name: 'Saltar' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Pasar turno' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Deshacer' }))
+    expect(orders()).toEqual([
+      { kind: 'action', action: { type: 'skip' } },
+      { kind: 'action', action: { type: 'passTurn' } },
+      { kind: 'action', action: { type: 'undo' } },
+    ])
+  })
+
+  it('FR-009: Deshacer está deshabilitado sin historial', () => {
+    renderPresenter()
+    expect(screen.getByRole('button', { name: 'Deshacer' })).toBeDisabled()
+  })
+
+  it('FR-009: el ajuste manual envía adjustScore', async () => {
+    const { orders } = renderPresenter()
+    const form = screen.getByRole('group', { name: 'Ajustar puntos' })
+    await userEvent.selectOptions(within(form).getByLabelText('Equipo'), 'b')
+    await userEvent.type(within(form).getByLabelText('Puntos'), '-50')
+    await userEvent.click(within(form).getByRole('button', { name: 'Aplicar' }))
+    expect(orders()).toEqual([
+      { kind: 'action', action: { type: 'adjustScore', teamId: 'b', delta: -50 } },
+    ])
+  })
+
+  it('FR-011 (002): con la partida terminada muestra la clasificación con Deshacer y Nueva partida', async () => {
+    const all = ['c1', 'c2'].flatMap((c) =>
+      [100, 200].flatMap((v) => [
+        { type: 'selectCell', categoryId: c, value: v } as const,
+        { type: 'markCorrect' } as const,
+      ]),
+    )
+    const { orders } = renderPresenter({ actions: all })
+    expect(screen.getByRole('heading', { name: 'Clasificación' })).toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Nueva partida' }))
+    await userEvent.click(screen.getByRole('button', { name: 'Deshacer' }))
+    expect(orders()).toEqual([{ kind: 'newGame' }, { kind: 'action', action: { type: 'undo' } }])
+  })
+
+  it('FR-010: muestra el tiempo de la instantánea y avisa al agotarse', () => {
+    const { publish } = renderPresenter({
+      actions: [select],
+      snapshot: { timeLeft: 12, timeTotal: 30 },
+    })
+    expect(screen.getByRole('timer')).toHaveTextContent('12 s')
+    publish({ timeLeft: 0 })
+    expect(screen.getByRole('timer')).toHaveTextContent('¡Tiempo!')
+    // No resuelve la casilla por sí solo
+    expect(screen.getByRole('region', { name: 'Pregunta abierta' })).toBeInTheDocument()
+  })
+
+  it('FR-010: sin tiempo conocido no pinta temporizador', () => {
+    renderPresenter({ actions: [select] })
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument()
+  })
+})

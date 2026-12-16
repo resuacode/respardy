@@ -1,14 +1,17 @@
 import { getResponder, getQuestion, type Game, type GameState } from '../../domain'
 import { QuestionBody } from '../play/QuestionBody'
+import { TimerView } from '../play/Timer'
 
 interface Props {
   game: Game
   state: GameState
   revealed: boolean
+  /** Tiempo restante publicado por la pantalla de juego. */
+  timeLeft: number | null
 }
 
 /** Pregunta abierta con su solución, solo para el presentador. */
-export function PresenterQuestion({ game, state, revealed }: Props) {
+export function PresenterQuestion({ game, state, revealed, timeLeft }: Props) {
   const active = state.active!
   const category = game.categories.find((c) => c.id === active.categoryId)!
   const question = getQuestion(game, active.categoryId, active.value)!
@@ -32,6 +35,7 @@ export function PresenterQuestion({ game, state, revealed }: Props) {
             : `Responde: ${team.name}`}
         </p>
       )}
+      {timeLeft !== null && <TimerView left={timeLeft} />}
       <QuestionBody question={question} revealed={false} showCorrect />
       <div className="presenter__answer">
         <h3>Respuesta (privada)</h3>

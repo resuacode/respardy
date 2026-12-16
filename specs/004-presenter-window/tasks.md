@@ -66,13 +66,13 @@ description: 'Lista de tareas de la feature 004: ventana de presentador'
 
 **Independent Test**: desde la ventana del presentador elegir casilla, saltar, deshacer, pasar turno y ajustar puntos, con el resultado reflejado en ambas (spec US2).
 
-- [ ] T019 [P] [US2] Test rojo en `src/features/presenter/PresenterPage.test.tsx`: elegir casilla envía `selectCell` (casillas usadas deshabilitadas); «Saltar», «Deshacer», «Pasar turno» y el ajuste manual envían sus órdenes con las mismas reglas y mensajes que la 002; con la partida terminada se ve la clasificación con «Deshacer» y «Empezar partida nueva» (`newGame`); el temporizador muestra el valor de la instantánea y «¡Tiempo!» al llegar a 0 sin resolver la casilla (FR-010)
-- [ ] T020 [US2] Implementar en `PresenterPage.tsx` el tablero, `Controls`, `ScoreAdjust`, `Standings` y el temporizador de solo lectura
-- [ ] T021 [P] [US2] Test rojo en `src/features/play/PlayPage.presenter.test.tsx`: la pantalla de juego tiene el botón «Abrir ventana del presentador» que llama a `window.open` con la URL `#/presentador` y un nombre de ventana fijo (FR-011); el tiempo que ve el presentador sigue al del líder (`timeLeft` se publica cada segundo)
-- [ ] T022 [US2] Añadir el botón «Abrir ventana del presentador» en `src/features/play/PlayPage.tsx`; comprobar que `Timer` publica el tiempo en cada tick
-- [ ] T023 [P] [US2] Test rojo de teclado en `src/features/presenter/keyboard.test.tsx` (FR-019, SC-007): `user.tab()`/`keyboard` recorre y activa elegir casilla, revelar, acierto, fallo, robo, saltar, deshacer y pasar turno; los controles tienen nombre accesible
-- [ ] T024 [US2] Ajustar la UI (`presenter.css`, orden de tabulación, foco visible) hasta que pase T023
-- [ ] T025 [US2] Ampliar `e2e/presenter.spec.ts`: elegir casilla, saltar y deshacer desde B con A reflejándolo
+- [x] T019 [P] [US2] Test rojo en `src/features/presenter/PresenterPage.test.tsx`: elegir casilla envía `selectCell` (casillas usadas deshabilitadas); «Saltar», «Deshacer», «Pasar turno» y el ajuste manual envían sus órdenes con las mismas reglas y mensajes que la 002; con la partida terminada se ve la clasificación con «Deshacer» y «Nueva partida» (`newGame`); el temporizador muestra el valor de la instantánea y «¡Tiempo!» al llegar a 0 sin resolver la casilla (FR-010)
+- [x] T020 [US2] Implementar en `PresenterPage.tsx` el tablero, `Controls`, `ScoreAdjust`, `Standings` y el temporizador de solo lectura
+- [x] T021 [P] [US2] Test rojo en `src/features/play/PlayPage.presenter.test.tsx`: la pantalla de juego tiene el botón «Abrir ventana del presentador» que llama a `window.open` con la URL `#/presentador` y un nombre de ventana fijo (FR-011); el tiempo que ve el presentador sigue al del líder (`timeLeft` se publica cada segundo)
+- [x] T022 [US2] Añadir el botón «Abrir ventana del presentador» en `src/features/play/PlayPage.tsx`; comprobar que `Timer` publica el tiempo en cada tick
+- [x] T023 [P] [US2] Test rojo de teclado en `src/features/presenter/keyboard.test.tsx` (FR-019, SC-007): `user.tab()`/`keyboard` recorre y activa elegir casilla, revelar, acierto, fallo, robo, saltar, deshacer y pasar turno; los controles tienen nombre accesible
+- [x] T024 [US2] Ajustar la UI (`presenter.css`, orden de tabulación, foco visible) hasta que pase T023
+- [x] T025 [US2] Ampliar `e2e/presenter.spec.ts`: elegir casilla, saltar y deshacer desde B con A reflejándolo
 
 ---
 

@@ -1,6 +1,10 @@
-import { getStealCandidates } from '../../domain'
+import { canUndo, getStealCandidates } from '../../domain'
 import type { Transport } from '../../sync/transport'
+import { Board } from '../play/Board'
+import { Controls } from '../play/Controls'
+import { ScoreAdjust } from '../play/ScoreAdjust'
 import { Scoreboard } from '../play/Scoreboard'
+import { Standings } from '../play/Standings'
 import '../play/play.css'
 import './presenter.css'
 import { PresenterQuestion } from './PresenterQuestion'
@@ -48,7 +52,12 @@ export function PresenterPage({ connect }: Props) {
           <Scoreboard game={game} state={state} />
           {state.active && (
             <>
-              <PresenterQuestion game={game} state={state} revealed={snapshot.revealed} />
+              <PresenterQuestion
+                game={game}
+                state={state}
+                revealed={snapshot.revealed}
+                timeLeft={snapshot.timeLeft}
+              />
               {state.active.awaitingSteal && (
                 <div role="group" aria-label="Equipo que roba" className="modal__steal">
                   {getStealCandidates(game, state).map((id) => (
@@ -82,7 +91,45 @@ export function PresenterPage({ connect }: Props) {
                     </button>
                   </>
                 )}
+                <button
+                  type="button"
+                  onClick={() => act({ kind: 'action', action: { type: 'skip' } })}
+                >
+                  Saltar
+                </button>
               </div>
+            </>
+          )}
+          {state.finished && !state.active ? (
+            <Standings
+              game={game}
+              state={state}
+              onUndo={() => act({ kind: 'action', action: { type: 'undo' } })}
+              onNewGame={() => act({ kind: 'newGame' })}
+            />
+          ) : (
+            <>
+              <Board
+                game={game}
+                state={state}
+                locked={state.active !== null}
+                onSelect={(categoryId, value) =>
+                  act({ kind: 'action', action: { type: 'selectCell', categoryId, value } })
+                }
+              />
+              <footer className="controls">
+                <Controls
+                  canUndo={canUndo(state)}
+                  onUndo={() => act({ kind: 'action', action: { type: 'undo' } })}
+                  onPassTurn={() => act({ kind: 'action', action: { type: 'passTurn' } })}
+                />
+                <ScoreAdjust
+                  game={game}
+                  onAdjust={(teamId, delta) =>
+                    act({ kind: 'action', action: { type: 'adjustScore', teamId, delta } })
+                  }
+                />
+              </footer>
             </>
           )}
         </>

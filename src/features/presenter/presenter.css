@@ -5,3 +5,29 @@
   font-weight: 700;
   text-align: center;
 }
+.presenter__status {
+  font-weight: 700;
+}
+.presenter__question {
+  border: 3px solid #b45309;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  margin: 1rem 0;
+}
+.presenter__answer {
+  background: #fef3c7;
+  color: #1c1917;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  margin-top: 1rem;
+}
+.presenter__answer h3 {
+  margin-top: 0;
+}
+.question__correct {
+  color: #166534;
+}
+.play__presenter {
+  font-size: 1rem;
+  margin: 0.5rem 0;
+}
