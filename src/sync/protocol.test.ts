@@ -110,3 +110,54 @@ describe('parseOrder', () => {
     expect(parseOrder({ kind: 'borrar' })).toBeNull()
   })
 })
+
+describe('mensajes de reto (006)', () => {
+  const snap = {
+    t: 'snapshot',
+    leaderId: 'l',
+    rev: 3,
+    revealed: false,
+    timeLeft: null,
+    timeTotal: null,
+    game: null,
+    state: null,
+  }
+
+  it('acepta una instantánea con challenge y sin él (se lee como null)', () => {
+    const challenge = { phase: 'running', actor: 'Ana' }
+    expect(parseMessage({ ...snap, challenge })).toMatchObject({ challenge })
+    expect(parseMessage({ ...snap, challenge: null })).toMatchObject({ challenge: null })
+    expect(parseMessage(snap)).toMatchObject({ challenge: null })
+  })
+
+  it('descarta una fase desconocida', () => {
+    expect(parseMessage({ ...snap, challenge: { phase: 'otra', actor: null } })).toBeNull()
+  })
+
+  it('acepta la orden challenge: start, finish y actor con nombre o null', () => {
+    expect(parseOrder({ kind: 'challenge', command: 'start' })).toEqual({
+      kind: 'challenge',
+      command: 'start',
+    })
+    expect(parseOrder({ kind: 'challenge', command: 'finish' })).toEqual({
+      kind: 'challenge',
+      command: 'finish',
+    })
+    expect(parseOrder({ kind: 'challenge', command: 'actor', actor: 'Ana' })).toEqual({
+      kind: 'challenge',
+      command: 'actor',
+      actor: 'Ana',
+    })
+    expect(parseOrder({ kind: 'challenge', command: 'actor', actor: null })).toEqual({
+      kind: 'challenge',
+      command: 'actor',
+      actor: null,
+    })
+  })
+
+  it('descarta comandos desconocidos y actor que no es texto ni null', () => {
+    expect(parseOrder({ kind: 'challenge', command: 'pausa' })).toBeNull()
+    expect(parseOrder({ kind: 'challenge', command: 'actor', actor: 3 })).toBeNull()
+    expect(parseOrder({ kind: 'challenge', command: 'actor' })).toBeNull()
+  })
+})

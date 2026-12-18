@@ -7,6 +7,10 @@ import {
   type Game,
   type GameState,
 } from '../../domain'
+import { usePlayStore } from '../../store/playStore'
+import { ChallengeStage } from '../challenge/ChallengeStage'
+import { ChallengeTimer } from '../challenge/ChallengeTimer'
+import { getChallengeWho } from '../challenge/actor'
 import { MediaStage } from '../media/MediaStage'
 import { QuestionBody } from './QuestionBody'
 import { Timer } from './Timer'
@@ -48,6 +52,14 @@ function ModalContent({ game, state, onAction, revealed, onReveal, onTick }: Pro
   const responder = getResponder(state)
   const responderTeam = game.teams.find((t) => t.id === responder?.teamId)
   const candidates = getStealCandidates(game, state)
+  const challenge = usePlayStore((s) => s.challenge)
+  const challengeCommand = usePlayStore((s) => s.challengeCommand)
+  const isChallenge = question.type === 'challenge'
+  // En un reto solo se puede juzgar y revelar cuando ha terminado la actuación
+  const judgeable = !isChallenge || challenge.phase === 'judging'
+  const who = isChallenge ? getChallengeWho(game, state, challenge) : null
+  const timerSeconds = question.timeLimit ?? game.settings.timerDefault
+  const timerKey = `${active.categoryId}:${active.value}`
 
   return (
     <div className="modal-backdrop">
@@ -59,12 +71,18 @@ function ModalContent({ game, state, onAction, revealed, onReveal, onTick }: Pro
         tabIndex={-1}
         className="modal"
       >
-        <Timer
-          seconds={question.timeLimit ?? game.settings.timerDefault}
-          resetKey={`${active.categoryId}:${active.value}`}
-          onTick={onTick}
-        />
-        {responder && responderTeam && (
+        {isChallenge ? (
+          <ChallengeTimer
+            seconds={timerSeconds}
+            resetKey={timerKey}
+            running={challenge.phase === 'running'}
+            onTick={onTick}
+            onTimeUp={() => void challengeCommand({ command: 'finish' })}
+          />
+        ) : (
+          <Timer seconds={timerSeconds} resetKey={timerKey} onTick={onTick} />
+        )}
+        {!isChallenge && responder && responderTeam && (
           <div className="modal__responder">
             {responder.member ? (
               <>
@@ -85,6 +103,16 @@ function ModalContent({ game, state, onAction, revealed, onReveal, onTick }: Pro
             ) : undefined
           }
         />
+        {question.type === 'challenge' && (
+          <ChallengeStage
+            question={question}
+            view={challenge}
+            who={who?.text ?? null}
+            members={who?.members ?? []}
+            revealed={revealed}
+            onCommand={(c) => void challengeCommand(c)}
+          />
+        )}
         {active.awaitingSteal && (
           <div role="group" aria-label="Equipo que roba" className="modal__steal">
             {candidates.map((id) => (
@@ -99,10 +127,12 @@ function ModalContent({ game, state, onAction, revealed, onReveal, onTick }: Pro
           </div>
         )}
         <div className="modal__actions">
-          <button type="button" onClick={onReveal}>
-            Revelar respuesta
-          </button>
-          {!active.awaitingSteal && (
+          {judgeable && (
+            <button type="button" onClick={onReveal}>
+              Revelar respuesta
+            </button>
+          )}
+          {!active.awaitingSteal && judgeable && (
             <>
               <button type="button" onClick={() => onAction({ type: 'markCorrect' })}>
                 Acierto

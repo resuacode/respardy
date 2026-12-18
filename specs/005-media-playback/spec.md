@@ -172,4 +172,4 @@ El contenido multimedia nunca revela la respuesta por sí mismo: ni un título v
 - Se parte de un solo reproductor activo a la vez, en la pantalla de juego con el control.
 - El estado de reproducción es efímero: no se persiste, ni siquiera la pista actual (principio VI de la constitución).
 - La separación del secreto es de presentación, no de seguridad, igual que en la 004.
-- Fuera de alcance: retos (feature 006), bancos de preguntas (007), subida de archivos, edición de los medios y control del volumen del sistema. Los números de carpeta de las features son secuenciales, así que esta es la 005.
+- Fuera de alcance: retos (feature 006, ya implementada), bancos de preguntas (007), subida de archivos, edición de los medios y control del volumen del sistema. Los números de carpeta de las features son secuenciales, así que esta es la 005.

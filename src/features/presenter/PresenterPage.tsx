@@ -29,6 +29,8 @@ export function PresenterPage({ connect }: Props) {
   const state = snapshot?.state ?? null
   const live = status === 'connected' && snapshot && game && state
 
+  // En un reto solo se juzga y se revela cuando ha terminado la actuación
+  const waiting = !!snapshot?.challenge && snapshot.challenge.phase !== 'judging'
   const act = (action: Parameters<typeof send>[0]) => send(action)
 
   return (
@@ -58,6 +60,8 @@ export function PresenterPage({ connect }: Props) {
                 revealed={snapshot.revealed}
                 timeLeft={snapshot.timeLeft}
                 playback={snapshot.playback}
+                challenge={snapshot.challenge}
+                onChallengeCommand={(c) => act({ kind: 'challenge', ...c })}
                 onMediaCommand={(command, fromStep) => act({ kind: 'media', command, fromStep })}
               />
               {state.active.awaitingSteal && (
@@ -74,19 +78,21 @@ export function PresenterPage({ connect }: Props) {
                 </div>
               )}
               <div className="modal__actions">
-                <button type="button" onClick={() => act({ kind: 'reveal' })}>
+                <button type="button" disabled={waiting} onClick={() => act({ kind: 'reveal' })}>
                   Revelar respuesta
                 </button>
                 {!state.active.awaitingSteal && (
                   <>
                     <button
                       type="button"
+                      disabled={waiting}
                       onClick={() => act({ kind: 'action', action: { type: 'markCorrect' } })}
                     >
                       Acierto
                     </button>
                     <button
                       type="button"
+                      disabled={waiting}
                       onClick={() => act({ kind: 'action', action: { type: 'markWrong' } })}
                     >
                       Fallo

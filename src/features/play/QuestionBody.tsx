@@ -10,11 +10,6 @@ interface Props {
   media?: ReactNode
 }
 
-// Se sustituirá por la dinámica de retos (006)
-const PLACEHOLDERS: Partial<Record<Question['type'], string>> = {
-  challenge: 'Reto disponible próximamente',
-}
-
 export function QuestionBody({ question, revealed, showCorrect = false, media }: Props) {
   return (
     <div className="question">
@@ -32,14 +27,15 @@ export function QuestionBody({ question, revealed, showCorrect = false, media }:
         </ol>
       )}
       {media}
-      {PLACEHOLDERS[question.type] && (
-        <div role="note" className="question__placeholder">
-          {PLACEHOLDERS[question.type]}
-        </div>
-      )}
       {revealed && (
         <div className="question__answer">
           <h3>Solución</h3>
+          {question.type === 'challenge' && (
+            <div className="question__secret">
+              <h4>Secreto</h4>
+              <p>{question.secret}</p>
+            </div>
+          )}
           {question.type === 'choice' && (
             <p>Opción correcta: {question.options[question.correctIndex]}</p>
           )}

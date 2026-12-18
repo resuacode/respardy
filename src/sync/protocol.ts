@@ -1,5 +1,6 @@
 import { z } from 'zod'
 import type { Action, Game, GameState } from '../domain'
+import { challengeSchema, type ChallengeCommand, type ChallengeView } from '../challenge/challenge'
 import {
   MEDIA_COMMANDS,
   playbackSchema,
@@ -34,6 +35,15 @@ const orderSchema = z.discriminatedUnion('kind', [
     command: z.enum(MEDIA_COMMANDS),
     fromStep: z.number().int().optional(),
   }),
+  z
+    .object({
+      kind: z.literal('challenge'),
+      command: z.enum(['start', 'finish', 'actor']),
+      actor: z.string().nullable().optional(),
+    })
+    .refine((o) => o.command !== 'actor' || o.actor !== undefined, {
+      message: 'La orden actor necesita un miembro o null',
+    }),
 ])
 
 export type Order =
@@ -41,6 +51,7 @@ export type Order =
   | { kind: 'reveal' }
   | { kind: 'newGame' }
   | { kind: 'media'; command: MediaCommand; fromStep?: number }
+  | ({ kind: 'challenge' } & ChallengeCommand)
 
 const idMessage = (t: 'whois' | 'leader' | 'takeover' | 'hello' | 'bye') =>
   z.object({ t: z.literal(t), id: z.string() })
@@ -62,6 +73,7 @@ const messageSchema = z.discriminatedUnion('t', [
     timeLeft: z.number().nullable(),
     timeTotal: z.number().nullable(),
     playback: playbackSchema.nullable().default(null),
+    challenge: challengeSchema.nullable().default(null),
   }),
   z.object({
     t: z.literal('order'),
@@ -82,6 +94,8 @@ export interface Snapshot {
   timeTotal: number | null
   /** Estado de reproducción de la pregunta multimedia abierta (005). */
   playback: PlaybackView | null
+  /** Estado del reto de la pregunta abierta (006). */
+  challenge: ChallengeView | null
 }
 
 export type Message =

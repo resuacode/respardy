@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildGame } from '../domain/__fixtures__/builders'
+import { challengeGame } from '../features/challenge/testUtils'
 import { resetPlay } from '../features/play/testUtils'
 import { usePlayStore } from '../store/playStore'
 import { HEARTBEAT_MS, STALE_MESSAGE, WHOIS_MS, parseMessage, type Message } from './protocol'
@@ -286,6 +287,79 @@ describe('leader · reproducción (005)', () => {
     expect(received.find((m) => m.t === 'reject')).toMatchObject({
       orderId: 'o2',
       message: STALE_MESSAGE,
+    })
+  })
+})
+
+describe('leader · reto (006)', () => {
+  beforeEach(() => {
+    vi.useFakeTimers()
+    resetPlay()
+    usePlayStore.getState().start(challengeGame())
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('publica challenge: null si la casilla abierta no es un reto o no hay casilla', () => {
+    const { leader, snapshots } = setup()
+    leader.activate()
+    expect(snapshots().at(-1)).toMatchObject({ challenge: null })
+    usePlayStore.getState().dispatch({ type: 'selectCell', categoryId: 'c3', value: 100 })
+    expect(snapshots().at(-1)).toMatchObject({ challenge: null })
+  })
+
+  it('publica una instantánea cuando solo cambia challenge, sin subir rev', () => {
+    usePlayStore.getState().dispatch({ type: 'selectCell', categoryId: 'c1', value: 100 })
+    const { leader, snapshots } = setup()
+    leader.activate()
+    expect(snapshots().at(-1)).toMatchObject({ challenge: { phase: 'preparation', actor: null } })
+    const before = snapshots().length
+    const { rev } = usePlayStore.getState()
+    usePlayStore.getState().challengeCommand({ command: 'start' })
+    expect(snapshots()).toHaveLength(before + 1)
+    expect(snapshots().at(-1)).toMatchObject({ rev, challenge: { phase: 'running' } })
+  })
+
+  it('aplica una orden challenge y rechaza una obsoleta', () => {
+    usePlayStore.getState().dispatch({ type: 'selectCell', categoryId: 'c1', value: 100 })
+    const { leader, other, received } = setup()
+    leader.activate()
+    const { rev } = usePlayStore.getState()
+    other.post({
+      t: 'order',
+      id: 'P',
+      orderId: 'o1',
+      baseRev: rev,
+      order: { kind: 'challenge', command: 'start' },
+    })
+    expect(usePlayStore.getState().challenge.phase).toBe('running')
+    other.post({
+      t: 'order',
+      id: 'P',
+      orderId: 'o2',
+      baseRev: rev - 1,
+      order: { kind: 'challenge', command: 'finish' },
+    })
+    expect(received.find((m) => m.t === 'reject')).toMatchObject({
+      orderId: 'o2',
+      message: STALE_MESSAGE,
+    })
+    expect(usePlayStore.getState().challenge.phase).toBe('running')
+  })
+
+  it('rechaza con mensaje una orden challenge que no encaja', () => {
+    usePlayStore.getState().dispatch({ type: 'selectCell', categoryId: 'c1', value: 100 })
+    const { leader, other, received } = setup()
+    leader.activate()
+    other.post({
+      t: 'order',
+      id: 'P',
+      orderId: 'o3',
+      baseRev: usePlayStore.getState().rev,
+      order: { kind: 'challenge', command: 'finish' },
+    })
+    expect(received.find((m) => m.t === 'reject')).toMatchObject({
+      orderId: 'o3',
+      message: 'El reto aún no ha empezado.',
     })
   })
 })

@@ -9,6 +9,14 @@ import {
   type ValidationError,
 } from '../domain'
 import { getQuestion } from '../domain'
+import {
+  INITIAL_CHALLENGE,
+  NOT_A_CHALLENGE,
+  NOT_JUDGING,
+  applyChallengeCommand,
+  type ChallengeCommand,
+  type ChallengeView,
+} from '../challenge/challenge'
 import { INITIAL_PLAYBACK, type MediaCommand, type PlaybackView } from '../media/playback'
 import { STALE_MESSAGE, type Order } from '../sync/protocol'
 import { clearSaved, hasSaved, loadSaved, loadSavedGame, save } from './persistence'
@@ -28,6 +36,13 @@ const LAST_STEP = 'Ya estás en la última pista.'
 const activeKey = (s: GameState | null) =>
   s?.active ? `${s.active.categoryId}:${s.active.value}` : null
 
+/** Pregunta de la casilla abierta, si es un reto. */
+function activeChallenge(game: Game | null, state: GameState | null) {
+  const a = state?.active
+  const q = game && a ? getQuestion(game, a.categoryId, a.value) : undefined
+  return q?.type === 'challenge' ? q : null
+}
+
 interface PlayStore {
   game: Game | null
   state: GameState | null
@@ -44,6 +59,10 @@ interface PlayStore {
   /** Estado de reproducción de la pregunta abierta; no sube `rev` (005). */
   playback: PlaybackView
   playbackRequest: PlaybackRequest | null
+  /** Fase y actor del reto de la pregunta abierta; no sube `rev` (006). */
+  challenge: ChallengeView
+  /** Aplica un comando del reto (empezar, terminar, elegir quién actúa). */
+  challengeCommand: (command: ChallengeCommand) => OrderResult
   /** Veces que se ha pedido «Reintentar»; el reproductor se recrea con cada una. */
   mediaAttempt: number
   /** Pide una acción de reproducción; la ejecuta el reproductor de la pantalla de juego. */
@@ -75,6 +94,7 @@ const fresh = (rev: number) => ({
   playback: INITIAL_PLAYBACK,
   playbackRequest: null,
   mediaAttempt: 0,
+  challenge: INITIAL_CHALLENGE,
 })
 
 const DISCARDED = 'La partida guardada no era válida y se ha empezado una nueva.'
@@ -92,6 +112,7 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
   playback: INITIAL_PLAYBACK,
   playbackRequest: null,
   mediaAttempt: 0,
+  challenge: INITIAL_CHALLENGE,
 
   init: (input) => {
     if (input === undefined) return get().resume()
@@ -165,6 +186,14 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
   dispatch: (action) => {
     const { game, state } = get()
     if (!game || !state) return false
+    if (
+      (action.type === 'markCorrect' || action.type === 'markWrong') &&
+      activeChallenge(game, state) &&
+      get().challenge.phase !== 'judging'
+    ) {
+      set({ error: NOT_JUDGING })
+      return false
+    }
     const result = applyAction(game, state, action)
     if (!result.ok) {
       set({ error: result.error.message })
@@ -178,6 +207,7 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
             playback: get().playback,
             playbackRequest: get().playbackRequest,
             mediaAttempt: get().mediaAttempt,
+            challenge: get().challenge,
           }
         : {}
     set({ state: result.value, error: null, ...fresh(get().rev), ...keep })
@@ -185,8 +215,9 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
   },
 
   reveal: () => {
-    const { state, revealed, rev } = get()
+    const { game, state, revealed, rev, challenge } = get()
     if (!state?.active || revealed) return
+    if (activeChallenge(game, state) && challenge.phase !== 'judging') return
     set({ revealed: true, rev: rev + 1 })
   },
 
@@ -226,14 +257,34 @@ export const usePlayStore = create<PlayStore>((set, get) => ({
     set({ playback: { ...playback, ...patch } })
   },
 
+  challengeCommand: (command) => {
+    const { game, state, challenge } = get()
+    if (!game || !state?.active || !activeChallenge(game, state))
+      return { ok: false, message: NOT_A_CHALLENGE }
+    const { categoryId, responderId } = state.active
+    const result = applyChallengeCommand(challenge, command, {
+      individual: game.categories.find((c) => c.id === categoryId)?.mode === 'individual',
+      members: game.teams.find((t) => t.id === responderId)?.members ?? [],
+    })
+    if (!result.ok) return result
+    if (result.view !== challenge) set({ challenge: result.view })
+    return { ok: true }
+  },
+
   applyOrder: (order, baseRev) => {
     const store = get()
     if (!store.game || !store.state)
       return { ok: false, message: 'No hay ninguna partida abierta.' }
     if (baseRev !== store.rev) return { ok: false, message: STALE_MESSAGE }
     if (order.kind === 'reveal') {
+      if (activeChallenge(store.game, store.state) && store.challenge.phase !== 'judging')
+        return { ok: false, message: NOT_JUDGING }
       store.reveal()
       return { ok: true }
+    }
+    if (order.kind === 'challenge') {
+      const { kind: _kind, ...command } = order
+      return store.challengeCommand(command)
     }
     if (order.kind === 'media') return store.mediaCommand(order.command, order.fromStep)
     if (order.kind === 'newGame') {
