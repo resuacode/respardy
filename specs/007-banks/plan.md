@@ -101,8 +101,8 @@ tsconfig.node.json              # moduleResolution bundler para que scripts impo
 
 ## Complexity Tracking
 
-| Abstracción | Por qué hace falta | Alternativa más simple rechazada |
-|-------------|--------------------|----------------------------------|
-| `Dialog` genérico | El selector y el de guardar necesitan contenido libre, enlaces y casillas; `ConfirmDialog` solo tiene Cancelar/Confirmar y atrapa el foco solo entre `button` | Reutilizar `ConfirmDialog`: no atrapa el foco en casillas/inputs |
-| `bankStore` en memoria | Los bancos importados han de sobrevivir al cerrar/abrir el diálogo sin persistir | Estado local del diálogo: se perdería al cerrarlo, y el usuario tendría que reimportar en cada uso |
-| `scripts/bankCheck.ts` separado del script | Poder probar la validación con Vitest sin ejecutar el proceso | Probar solo con `execFile`: lento y frágil |
+| Abstracción                                | Por qué hace falta                                                                                                                                            | Alternativa más simple rechazada                                                                   |
+| ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `Dialog` genérico                          | El selector y el de guardar necesitan contenido libre, enlaces y casillas; `ConfirmDialog` solo tiene Cancelar/Confirmar y atrapa el foco solo entre `button` | Reutilizar `ConfirmDialog`: no atrapa el foco en casillas/inputs                                   |
+| `bankStore` en memoria                     | Los bancos importados han de sobrevivir al cerrar/abrir el diálogo sin persistir                                                                              | Estado local del diálogo: se perdería al cerrarlo, y el usuario tendría que reimportar en cada uso |
+| `scripts/bankCheck.ts` separado del script | Poder probar la validación con Vitest sin ejecutar el proceso                                                                                                 | Probar solo con `execFile`: lento y frágil                                                         |

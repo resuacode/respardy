@@ -4,7 +4,7 @@ Todo en español; nombres accesibles = textos visibles.
 
 ## Editor del borrador (`#/editor/:id`)
 
-Cabecera, junto a «Jugar» y «Exportar»: botones **«Añadir desde un banco»** y **«Guardar como banco»**.
+Barra «Bancos de preguntas» (grupo accesible) justo debajo del resumen de errores y encima del formulario (no en la cabecera, para no alterar el orden de Tab de la 003: Jugar → Exportar → enlaces del resumen): botones **«Añadir desde un banco»** y **«Guardar como banco»**, y debajo una región `role="status"` «Resultado de añadir desde un banco».
 
 ## Diálogo «Añadir desde un banco» (`role="dialog"`, nombre «Añadir desde un banco»)
 

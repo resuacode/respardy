@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { BankPicker } from '../banks/BankPicker'
 import { validateGame } from '../../domain'
 import { alignQuestionsToRows, setTitle } from './draftOps'
 import { useDraftStore } from '../../store/draftStore'
@@ -20,6 +21,8 @@ export function EditorPage() {
   const { id = '' } = useParams()
   const { loaded, drafts, load, update, saveFailed, loadProblem } = useDraftStore()
   const [confirm, setConfirm] = useState<Parameters<Ask>[0] | null>(null)
+  const [bankOpen, setBankOpen] = useState(false)
+  const [bankNotice, setBankNotice] = useState('')
   const { launch, dialog } = usePlayLauncher()
 
   useEffect(() => load(), [load])
@@ -90,6 +93,15 @@ export function EditorPage() {
 
       <ErrorSummary errors={errorList} />
 
+      <div className="editor__actions" role="group" aria-label="Bancos de preguntas">
+        <button type="button" onClick={() => setBankOpen(true)}>
+          Añadir desde un banco
+        </button>
+      </div>
+      <p role="status" aria-label="Resultado de añadir desde un banco">
+        {bankNotice}
+      </p>
+
       <form onSubmit={(e) => e.preventDefault()} aria-label="Editor de la partida">
         <Field path={['title']} label="Título" errors={errors}>
           {(p) => (
@@ -115,6 +127,17 @@ export function EditorPage() {
           onConfirm={() => {
             confirm.onConfirm()
             setConfirm(null)
+          }}
+        />
+      )}
+      {bankOpen && (
+        <BankPicker
+          game={game}
+          onClose={() => setBankOpen(false)}
+          onAdd={(next, message) => {
+            onChange(next)
+            setBankNotice(message)
+            setBankOpen(false)
           }}
         />
       )}

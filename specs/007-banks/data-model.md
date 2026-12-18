@@ -8,11 +8,11 @@ No hay esquemas nuevos de dominio. Todo lo persistente es el JSON de banco exist
 
 ## AvailableBank (en memoria, módulo banks)
 
-| Campo    | Tipo                        | Notas |
-| -------- | --------------------------- | ----- |
-| `key`    | `string`                    | `incluido:<id>` o `importado:<id>`; identifica en la UI |
-| `origin` | `'included' \| 'imported'`  | determina la etiqueta «Importado» |
-| `bank`   | `Bank`                      | ya validado |
+| Campo    | Tipo                       | Notas                                                   |
+| -------- | -------------------------- | ------------------------------------------------------- |
+| `key`    | `string`                   | `incluido:<id>` o `importado:<id>`; identifica en la UI |
+| `origin` | `'included' \| 'imported'` | determina la etiqueta «Importado»                       |
+| `bank`   | `Bank`                     | ya validado                                             |
 
 Derivados para la lista: nº de categorías y de preguntas.
 
@@ -24,17 +24,20 @@ Derivados para la lista: nº de categorías y de preguntas.
 
 ```ts
 type AddResult =
-  | { ok: true; game: Game; report: AddReport }
-  | { ok: false; errors: TooManyQuestions[] }
+  { ok: true; game: Game; report: AddReport } | { ok: false; errors: TooManyQuestions[] }
 
 interface AddReport {
-  categories: number            // categorías añadidas
-  questions: number             // preguntas copiadas del banco
-  filled: number                // abiertas vacías de relleno (a completar)
+  categories: number // categorías añadidas
+  questions: number // preguntas copiadas del banco
+  filled: number // abiertas vacías de relleno (a completar)
   renamed: { from: string; to: string }[]
-  removedPlaceholders: number   // categorías marcador retiradas
+  removedPlaceholders: number // categorías marcador retiradas
 }
-interface TooManyQuestions { category: string; selected: number; max: number }
+interface TooManyQuestions {
+  category: string
+  selected: number
+  max: number
+}
 ```
 
 ## ExportInput / ExportResult

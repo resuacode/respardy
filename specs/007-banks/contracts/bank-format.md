@@ -14,7 +14,13 @@ Es el `BankSchema` del dominio (versión 1); esta feature no lo modifica.
       "name": "Retos",
       "mode": "team",
       "questions": [
-        { "type": "challenge", "points": 100, "prompt": "Imita a un animal", "kind": "imitation", "secret": "Un gato" }
+        {
+          "type": "challenge",
+          "points": 100,
+          "prompt": "Imita a un animal",
+          "kind": "imitation",
+          "secret": "Un gato"
+        }
       ]
     }
   ]

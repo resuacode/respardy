@@ -194,3 +194,42 @@
   max-height: 90vh;
   overflow-y: auto;
 }
+.bank__list {
+  list-style: none;
+  padding: 0;
+}
+.bank__list li {
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-block: 0.75rem;
+}
+.bank__list p {
+  margin: 0.25rem 0;
+}
+.bank__badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid currentColor;
+  border-radius: 0.375rem;
+  font-weight: 700;
+}
+.bank__category {
+  margin-block: 1rem;
+}
+.bank__category ul {
+  list-style: none;
+  padding: 0;
+}
+.bank__category li {
+  margin-block: 0.4rem;
+}
+.bank__all {
+  font-weight: 700;
+}
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}

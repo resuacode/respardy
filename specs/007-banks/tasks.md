@@ -71,18 +71,18 @@ Ejecutar `npm test` y comprobar que T006–T011 fallan (módulos inexistentes).
 
 ### Tests en rojo (componentes, integración y e2e, todos antes de la UI)
 
-- [ ] T026 [P] [US1] Tests de `BankDetail` en `src/features/banks/BankDetail.test.tsx` (Testing Library por rol/nombre): `fieldset` por categoría con leyenda, casilla «Seleccionar toda la categoría» (marca todo y queda indeterminada con selección parcial), casilla por pregunta con nombre `{valor} · {tipo}: {enunciado}`, **ninguna respuesta, opción correcta ni secreto en el DOM**, «Añadir al borrador» deshabilitado sin selección.
-- [ ] T027 [P] [US1] Tests de `BankPicker` (lista) en `src/features/banks/BankPicker.test.tsx`: lista «Bancos disponibles» con título, descripción, recuentos y etiqueta «Importado»; abrir detalle y «Volver a los bancos»; añadir con éxito llama a `onAdd` y cierra; exceso → `role="alert"` con el texto del contrato y el borrador intacto; Escape cierra sin cambios.
-- [ ] T028 [P] [US1] Tests de integración en `src/features/editor/EditorPage.banks.test.tsx`: botón «Añadir desde un banco» abre el diálogo, añadir una categoría entera actualiza el borrador (categoría presente, marcador vacío retirado, «Jugar» habilitado), aviso en `role="status"`, el foco vuelve al botón, el borrador persiste en `respardy:drafts:v1`.
-- [ ] T029 [US1] Escribir `e2e/banks.spec.ts` (flujo principal): `#/editor` → «Nueva partida» → «Añadir desde un banco» → «Cultura general» → «Seleccionar toda la categoría» → «Añadir al borrador» → «Jugar» → abrir una casilla y puntuar; segunda parte: preguntas sueltas de audio, vídeo y reto de «Fiesta multimedia». Ejecutar `npm run e2e -- banks` y **comprobar que falla** (aún no hay botón).
-- [ ] T030 [US1] Ejecutar `npm test` y comprobar que T026–T028 fallan antes de implementar.
+- [x] T026 [P] [US1] Tests de `BankDetail` en `src/features/banks/BankDetail.test.tsx` (Testing Library por rol/nombre): `fieldset` por categoría con leyenda, casilla «Seleccionar toda la categoría» (marca todo y queda indeterminada con selección parcial), casilla por pregunta con nombre `{valor} · {tipo}: {enunciado}`, **ninguna respuesta, opción correcta ni secreto en el DOM**, «Añadir al borrador» deshabilitado sin selección.
+- [x] T027 [P] [US1] Tests de `BankPicker` (lista) en `src/features/banks/BankPicker.test.tsx`: lista «Bancos disponibles» con título, descripción, recuentos y etiqueta «Importado»; abrir detalle y «Volver a los bancos»; añadir con éxito llama a `onAdd` y cierra; exceso → `role="alert"` con el texto del contrato y el borrador intacto; Escape cierra sin cambios.
+- [x] T028 [P] [US1] Tests de integración en `src/features/editor/EditorPage.banks.test.tsx`: botón «Añadir desde un banco» abre el diálogo, añadir una categoría entera actualiza el borrador (categoría presente, marcador vacío retirado, «Jugar» habilitado), aviso en `role="status"`, el foco vuelve al botón, el borrador persiste en `respardy:drafts:v1`.
+- [x] T029 [US1] Escribir `e2e/banks.spec.ts` (flujo principal): `#/editor` → «Nueva partida» → «Añadir desde un banco» → «Cultura general» → «Seleccionar toda la categoría» → «Añadir al borrador» → «Jugar» → abrir una casilla y puntuar; segunda parte: preguntas sueltas de audio, vídeo y reto de «Fiesta multimedia». Ejecutar `npm run e2e -- banks` y **comprobar que falla** (aún no hay botón).
+- [x] T030 [US1] Ejecutar `npm test` y comprobar que T026–T028 fallan antes de implementar.
 
 ### Implementación
 
-- [ ] T031 [P] [US1] Implementar `src/features/banks/BankDetail.tsx` (verde T026).
-- [ ] T032 [US1] Implementar `src/features/banks/BankPicker.tsx` con `Dialog`, `includedBanks` y `useBankStore`, usando `addFromBank` y `describeReport` (verde T027).
-- [ ] T033 [US1] Integrar en `src/features/editor/EditorPage.tsx` el botón «Añadir desde un banco», el diálogo y el aviso `role="status"` tras `onChange(result.game)` (verde T028).
-- [ ] T034 [US1] Ejecutar `npm run e2e -- banks` hasta verde y `npm test`.
+- [x] T031 [P] [US1] Implementar `src/features/banks/BankDetail.tsx` (verde T026).
+- [x] T032 [US1] Implementar `src/features/banks/BankPicker.tsx` con `Dialog`, `includedBanks` y `useBankStore`, usando `addFromBank` y `describeReport` (verde T027).
+- [x] T033 [US1] Integrar en `src/features/editor/EditorPage.tsx` el botón «Añadir desde un banco», el diálogo y el aviso `role="status"` tras `onChange(result.game)` (verde T028).
+- [x] T034 [US1] Ejecutar `npm run e2e -- banks` hasta verde y `npm test`.
 
 **Checkpoint**: MVP (US1 + US2).
 
