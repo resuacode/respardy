@@ -77,7 +77,7 @@ Por pregunta: tipo en texto («Abierta», «Opciones», «Audio», «Vídeo», �
 - **Vídeo**: WebM VP9 de 3–4 s, 320×180, sin audio, de animación geométrica generada fotograma a fotograma como PNG (escritos a mano con `zlib`) y enviados a ffmpeg por `image2pipe`. Objetivo < 60 KiB.
 - **Imágenes**: SVG escritos a mano (formas, banderas simplificadas no; solo formas y colores propios).
 
-El generador (`scripts/generate-bank-media.py`) se versiona para que sea reproducible y se declara en `public/media/LICENCIA.md`: «Obra del proyecto Respardy, dedicada al dominio público (CC0 1.0)». Las melodías son composiciones triviales propias (escala/arpegio), no obras protegidas. **No se usa YouTube** en los bancos incluidos: no se puede verificar la licencia de un vídeo desde aquí y pondría en riesgo el funcionamiento sin conexión. Los `prueba-*` no se usan en los bancos.
+El generador (`scripts/generate-bank-media.mjs`) se versiona para que sea reproducible y se declara en `public/media/LICENCIA.md`: «Obra del proyecto Respardy, dedicada al dominio público (CC0 1.0)». Las melodías son composiciones triviales propias (escala/arpegio), no obras protegidas. **No se usa YouTube** en los bancos incluidos: no se puede verificar la licencia de un vídeo desde aquí y pondría en riesgo el funcionamiento sin conexión. Los `prueba-*` no se usan en los bancos.
 
 **Limitación a comunicar**: un audio sintético de tonos permite preguntas como «¿Qué instrumento/nota/cuántas notas suenan?» o «¿qué melodía popular?» solo si la melodía fuese de dominio público, así que el banco usa preguntas de oído (contar notas, ¿sube o baja?, ¿rápido o lento?), válidas y jugables; no «adivina la canción».
 

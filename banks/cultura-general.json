@@ -1,0 +1,95 @@
+{
+  "schemaVersion": 1,
+  "id": "cultura-general",
+  "title": "Cultura general",
+  "description": "Preguntas abiertas, de opciones y de imagen para empezar. Las imágenes son del proyecto Respardy (CC0 1.0). Una categoría tiene cuatro preguntas para poder elegir.",
+  "categories": [
+    {
+      "id": "geografia",
+      "name": "Geografía",
+      "mode": "team",
+      "questions": [
+        {
+          "type": "open",
+          "points": 100,
+          "prompt": "¿Cuál es la capital de Francia?",
+          "answer": "París"
+        },
+        {
+          "type": "choice",
+          "points": 200,
+          "prompt": "¿Cuál es el río más largo de la península ibérica?",
+          "options": ["Ebro", "Tajo", "Duero", "Guadalquivir"],
+          "correctIndex": 1,
+          "answer": "El Tajo, con unos 1 000 km"
+        },
+        {
+          "type": "open",
+          "points": 300,
+          "prompt": "¿En qué continente está Etiopía?",
+          "answer": "África"
+        }
+      ]
+    },
+    {
+      "id": "ciencia",
+      "name": "Ciencia",
+      "mode": "team",
+      "questions": [
+        {
+          "type": "open",
+          "points": 100,
+          "prompt": "¿Cuántos planetas tiene el Sistema Solar?",
+          "answer": "Ocho"
+        },
+        {
+          "type": "choice",
+          "points": 200,
+          "prompt": "¿Qué gas respiramos para vivir?",
+          "options": ["Nitrógeno", "Oxígeno", "Helio"],
+          "correctIndex": 1
+        },
+        {
+          "type": "open",
+          "points": 300,
+          "prompt": "¿A qué temperatura hierve el agua al nivel del mar, en grados Celsius?",
+          "answer": "100"
+        },
+        {
+          "type": "open",
+          "points": 400,
+          "prompt": "¿Cómo se llama el proceso por el que las plantas fabrican su alimento con la luz?",
+          "answer": "Fotosíntesis"
+        }
+      ]
+    },
+    {
+      "id": "formas",
+      "name": "Formas",
+      "mode": "individual",
+      "questions": [
+        {
+          "type": "image",
+          "points": 100,
+          "prompt": "¿Cuántos lados tiene esta figura?",
+          "src": "media/banco-figura-1.svg",
+          "answer": "Cinco (pentágono)"
+        },
+        {
+          "type": "image",
+          "points": 200,
+          "prompt": "¿Cómo se llama esta figura?",
+          "src": "media/banco-figura-2.svg",
+          "answer": "Hexágono"
+        },
+        {
+          "type": "image",
+          "points": 300,
+          "prompt": "¿Cuántos ángulos tiene esta figura?",
+          "src": "media/banco-figura-3.svg",
+          "answer": "Ocho (octógono)"
+        }
+      ]
+    }
+  ]
+}

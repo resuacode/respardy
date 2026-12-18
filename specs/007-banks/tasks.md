@@ -52,14 +52,14 @@ Ejecutar `npm test` y comprobar que T006–T011 fallan (módulos inexistentes).
 **Meta**: dos bancos válidos con medios propios, validados en CI y jugables sin conexión.
 **Test independiente**: `npm run validate:banks` pasa con los bancos y falla con uno roto (quickstart).
 
-- [ ] T018 [US2] Test en rojo en `scripts/bankCheck.test.ts`/`src/features/banks/catalog.test.ts` (ya escritos T009, T011): ejecutar `npm test` y `npm run validate:banks` y anotar que el contenido de bancos falla (0 bancos, `includedBanks.length < 2`).
-- [ ] T019 [P] [US2] Escribir `scripts/generate-bank-media.py` (R10): WAV de tonos (sin material de terceros), WebM VP9 320×180 de 3–4 s por `~/.cache/ms-playwright/ffmpeg-*/ffmpeg-linux` con `image2pipe`, y SVG propios; parámetros de salida a `public/media/`.
-- [ ] T020 [US2] Ejecutar el generador y confirmar tamaños (< 100 KiB audio, < 60 KiB vídeo cada uno), que los archivos se reproducen (`ffprobe`/cabeceras) y guardar `public/media/banco-*.wav|webm|svg`.
-- [ ] T021 [P] [US2] Escribir `public/media/LICENCIA.md` (autoría Respardy, CC0 1.0, lista de medios y del script generador).
-- [ ] T022 [US2] Crear `banks/cultura-general.json` (≥ 2 categorías, preguntas abiertas, de opciones e imagen con SVG propios; descripción con autoría).
-- [ ] T023 [US2] Crear `banks/fiesta-multimedia.json` (categorías de audio con `revealSteps`, de vídeo y de reto con imitación, dibujo y mímica; medios `media/banco-*`; descripción con licencia CC0; sin YouTube).
-- [ ] T024 [US2] Ejecutar `npm test` y `npm run validate:banks`: verde (incluido el test de contenido de T009); añadir en `scripts/validate-banks.ts` un aviso si los bancos suman > 250 KiB (R2).
-- [ ] T025 [US2] Confirmar que `.github/workflows/ci.yml` ya ejecuta `npm run validate:banks` (sí) y que la validación negativa del quickstart falla con ubicación en español.
+- [x] T018 [US2] Test en rojo en `scripts/bankCheck.test.ts`/`src/features/banks/catalog.test.ts` (ya escritos T009, T011): ejecutar `npm test` y `npm run validate:banks` y anotar que el contenido de bancos falla (0 bancos, `includedBanks.length < 2`).
+- [x] T019 [P] [US2] Escribir `scripts/generate-bank-media.mjs` (R10): WAV de tonos (sin material de terceros), WebM VP9 320×180 de 3–4 s por `~/.cache/ms-playwright/ffmpeg-*/ffmpeg-linux` con `image2pipe`, y SVG propios; parámetros de salida a `public/media/`.
+- [x] T020 [US2] Ejecutar el generador y confirmar tamaños (< 100 KiB audio, < 60 KiB vídeo cada uno), que los archivos se reproducen (`ffprobe`/cabeceras) y guardar `public/media/banco-*.wav|webm|svg`.
+- [x] T021 [P] [US2] Escribir `public/media/LICENCIA.md` (autoría Respardy, CC0 1.0, lista de medios y del script generador).
+- [x] T022 [US2] Crear `banks/cultura-general.json` (≥ 2 categorías, preguntas abiertas, de opciones e imagen con SVG propios; descripción con autoría).
+- [x] T023 [US2] Crear `banks/fiesta-multimedia.json` (categorías de audio con `revealSteps`, de vídeo y de reto con imitación, dibujo y mímica; medios `media/banco-*`; descripción con licencia CC0; sin YouTube).
+- [x] T024 [US2] Ejecutar `npm test` y `npm run validate:banks`: verde (incluido el test de contenido de T009); añadir en `scripts/validate-banks.ts` un aviso si los bancos suman > 250 KiB (R2).
+- [x] T025 [US2] Confirmar que `.github/workflows/ci.yml` ya ejecuta `npm run validate:banks` (sí) y que la validación negativa del quickstart falla con ubicación en español.
 
 **Checkpoint**: US2 completa; el CI valida los bancos.
 
