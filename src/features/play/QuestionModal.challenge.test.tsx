@@ -107,3 +107,49 @@ describe('QuestionModal: reto (006)', () => {
     expect(screen.getByText(`${SECRET}-mime`)).toBeInTheDocument()
   })
 })
+
+describe('QuestionModal: quién actúa (US3)', () => {
+  beforeEach(() => resetPlay())
+
+  it('categoría individual: anuncia al miembro del turno, sin selector', async () => {
+    renderPlay(challengeGame())
+    await click('Categoría c2 100')
+    expect(screen.getByText('Actúa: Ana (Equipo A)')).toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: 'Quién actúa' })).not.toBeInTheDocument()
+  })
+
+  it('categoría colectiva con miembros: elige un miembro y se muestra', async () => {
+    renderPlay(challengeGame())
+    await click('Categoría c1 100')
+    expect(screen.getByText('Actúa: Equipo A')).toBeInTheDocument()
+    const select = screen.getByRole('combobox', { name: 'Quién actúa' })
+    expect(
+      within(select)
+        .getAllByRole('option')
+        .map((o) => o.textContent),
+    ).toEqual(['Sin indicar', 'Ana', 'Luis'])
+    await userEvent.selectOptions(select, 'Luis')
+    expect(screen.getByText('Actúa: Luis (Equipo A)')).toBeInTheDocument()
+    await click('Empezar')
+    expect(screen.queryByRole('combobox', { name: 'Quién actúa' })).not.toBeInTheDocument()
+    expect(screen.getByText('Actúa: Luis (Equipo A)')).toBeInTheDocument()
+  })
+
+  it('equipo sin miembros: solo el nombre del equipo y sin selector', async () => {
+    renderPlay(challengeGame())
+    await click('Pasar turno')
+    await click('Categoría c1 100')
+    expect(screen.getByText('Actúa: Equipo B')).toBeInTheDocument()
+    expect(screen.queryByRole('combobox', { name: 'Quién actúa' })).not.toBeInTheDocument()
+  })
+
+  it('el actor elegido se olvida al cambiar de casilla', async () => {
+    renderPlay(challengeGame())
+    await click('Categoría c1 100')
+    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Quién actúa' }), 'Luis')
+    await click('Saltar')
+    await click('Categoría c1 200')
+    expect(screen.queryByText(/Luis/)).not.toBeInTheDocument()
+    expect(screen.getByText(/^Actúa: Equipo/)).toBeInTheDocument()
+  })
+})

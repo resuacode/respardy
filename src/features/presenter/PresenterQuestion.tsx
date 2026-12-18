@@ -1,6 +1,13 @@
 import { useState } from 'react'
 import { getResponder, getQuestion, type Game, type GameState, type Question } from '../../domain'
 import type { MediaCommand, PlaybackView } from '../../media/playback'
+import {
+  INITIAL_CHALLENGE,
+  type ChallengeCommand,
+  type ChallengeView,
+} from '../../challenge/challenge'
+import { getChallengeWho } from '../challenge/actor'
+import { ChallengeControls } from '../challenge/ChallengeControls'
 import { MediaControls } from '../media/MediaControls'
 import { QuestionBody } from '../play/QuestionBody'
 import { TimerView } from '../play/Timer'
@@ -14,6 +21,9 @@ interface Props {
   /** Estado de reproducción publicado por la pantalla de juego. */
   playback: PlaybackView | null
   onMediaCommand: (command: MediaCommand, fromStep?: number) => void
+  /** Estado del reto publicado por la pantalla de juego (null si no es un reto). */
+  challenge: ChallengeView | null
+  onChallengeCommand: (command: ChallengeCommand) => void
 }
 
 const IDLE: PlaybackView = { status: 'idle', step: 0, blocked: false, error: null }
@@ -26,12 +36,16 @@ export function PresenterQuestion({
   timeLeft,
   playback,
   onMediaCommand,
+  challenge,
+  onChallengeCommand,
 }: Props) {
   const active = state.active!
   const category = game.categories.find((c) => c.id === active.categoryId)!
   const question = getQuestion(game, active.categoryId, active.value)!
   const responder = getResponder(state)
   const team = game.teams.find((t) => t.id === responder?.teamId)
+  const challengeView = question.type === 'challenge' ? (challenge ?? INITIAL_CHALLENGE) : null
+  const who = challengeView ? getChallengeWho(game, state, challengeView) : null
 
   return (
     <section
@@ -43,7 +57,8 @@ export function PresenterQuestion({
       <h2>
         {category.name} · {active.value}
       </h2>
-      {team && (
+      {who?.text && <p className="presenter__responder">Actúa: {who.text}</p>}
+      {!challengeView && team && (
         <p className="presenter__responder">
           {responder?.member
             ? `Responde: ${responder.member} (${team.name})`
@@ -62,6 +77,12 @@ export function PresenterQuestion({
               playback={playback ?? IDLE}
               stepCount={question.type === 'audio' ? (question.revealSteps?.length ?? 0) : 0}
               onCommand={onMediaCommand}
+            />
+          ) : challengeView && who ? (
+            <ChallengeControls
+              view={challengeView}
+              members={who.members}
+              onCommand={onChallengeCommand}
             />
           ) : undefined
         }

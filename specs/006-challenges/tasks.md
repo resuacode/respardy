@@ -79,10 +79,10 @@ description: 'Lista de tareas de la feature 006: dinámicas de reto'
 
 **Independent Test**: reto individual anuncia el miembro del turno; reto colectivo permite elegir miembro y se ve en ambas ventanas.
 
-- [ ] T021 [P] [US3] Test rojo en `src/features/challenge/ChallengeControls.actor.test.tsx` y en `QuestionModal.challenge.test.tsx`: individual → «Actúa: Nombre (Equipo)» sin selector; colectiva con miembros → «Actúa: Equipo» y `select` «Quién actúa» con los miembros y «Sin indicar»; elegir miembro lo muestra («Actúa: Ana (Equipo)»); equipo sin miembros → sin selector; el selector desaparece al empezar. Anotar el rojo
-- [ ] T022 [US3] Implementar el selector en `ChallengeControls`/`ChallengeStage` usando `getResponder` y `ChallengeView.actor`, y `challengeCommand('actor', …)`
-- [ ] T023 [P] [US3] Test rojo en `src/features/presenter/PresenterPage.challenge.test.tsx`: la ventana muestra quién actúa y permite elegir el miembro (envía la orden `challenge` con `actor` y `baseRev`); tras empezar el selector ya no está. Anotar el rojo
-- [ ] T024 [US3] Implementar el selector y el texto «Actúa:» en `PresenterQuestion.tsx` con `ChallengeControls`
+- [x] T021 [P] [US3] Test rojo en `src/features/challenge/ChallengeControls.actor.test.tsx` y en `QuestionModal.challenge.test.tsx`: individual → «Actúa: Nombre (Equipo)» sin selector; colectiva con miembros → «Actúa: Equipo» y `select` «Quién actúa» con los miembros y «Sin indicar»; elegir miembro lo muestra («Actúa: Ana (Equipo)»); equipo sin miembros → sin selector; el selector desaparece al empezar. Anotar el rojo
+- [x] T022 [US3] Implementar el selector en `ChallengeControls`/`ChallengeStage` usando `getResponder` y `ChallengeView.actor`, y `challengeCommand('actor', …)`
+- [x] T023 [P] [US3] Test rojo en `src/features/presenter/PresenterPage.challenge.test.tsx`: la ventana muestra quién actúa y permite elegir el miembro (envía la orden `challenge` con `actor` y `baseRev`); tras empezar el selector ya no está. Anotar el rojo
+- [x] T024 [US3] Implementar el selector y el texto «Actúa:» en `PresenterQuestion.tsx` con `ChallengeControls`
 
 ---
 
@@ -92,8 +92,8 @@ description: 'Lista de tareas de la feature 006: dinámicas de reto'
 
 **Independent Test**: abrir un reto de cada tipo y ver su etiqueta y regla; el flujo de la US1 funciona igual.
 
-- [ ] T025 [P] [US4] Test rojo en `src/features/challenge/ChallengeStage.kinds.test.tsx` ([contracts/ui.md](./contracts/ui.md)): etiqueta y regla distintas para `imitation`, `drawing` y `mime`, sin el secreto; con robo activo en juicio el contenido del reto sigue visible. Anotar el rojo
-- [ ] T026 [US4] Implementar etiquetas y reglas en `ChallengeStage.tsx`
+- [x] T025 [P] [US4] Test rojo en `src/features/challenge/ChallengeStage.kinds.test.tsx` ([contracts/ui.md](./contracts/ui.md)): etiqueta y regla distintas para `imitation`, `drawing` y `mime`, sin el secreto; con robo activo en juicio el contenido del reto sigue visible. Anotar el rojo
+- [x] T026 [US4] Implementar etiquetas y reglas en `ChallengeStage.tsx`
 
 ---
 
@@ -118,8 +118,8 @@ description: 'Lista de tareas de la feature 006: dinámicas de reto'
 
 **Independent Test**: dos ventanas con transporte falso; el reto completo desde el presentador se refleja en la pantalla.
 
-- [ ] T033 [P] [US6] Test rojo en `src/features/presenter/PresenterPage.challenge.test.tsx`: la ventana muestra fase y temporizador (`timeLeft`); «Empezar» y «Terminar ya» envían órdenes `challenge` con `baseRev`; «Acierto»/«Fallo»/«Revelar respuesta» están deshabilitados fuera de juicio; sin pantalla de juego conectada no hay controles del reto y se ve el aviso de la 004; una orden rechazada muestra el mensaje en español. Anotar el rojo
-- [ ] T034 [US6] Implementar en `PresenterQuestion.tsx` y `PresenterPage.tsx` la fase, los controles, el estado de los botones de juicio y el paso de `challenge` y las órdenes
+- [x] T033 [P] [US6] Test rojo en `src/features/presenter/PresenterPage.challenge.test.tsx`: la ventana muestra fase y temporizador (`timeLeft`); «Empezar» y «Terminar ya» envían órdenes `challenge` con `baseRev`; «Acierto»/«Fallo»/«Revelar respuesta» están deshabilitados fuera de juicio; sin pantalla de juego conectada no hay controles del reto y se ve el aviso de la 004; una orden rechazada muestra el mensaje en español. Anotar el rojo
+- [x] T034 [US6] Implementar en `PresenterQuestion.tsx` y `PresenterPage.tsx` la fase, los controles, el estado de los botones de juicio y el paso de `challenge` y las órdenes
 - [ ] T035 [P] [US6] Test rojo de integración en `src/features/play/PlayPage.challenge.test.tsx` (líder + presentador sobre un transporte en memoria, como `PlayPage.presenter.test.tsx`): «Empezar» desde el presentador pone la pantalla en «En marcha»; dos «Empezar» simultáneos dan el mismo resultado; una orden con `baseRev` obsoleto se rechaza; recargar la pantalla de juego devuelve a «Preparación» y no escribe claves nuevas en `localStorage`. Anotar el rojo
 - [ ] T036 [US6] Corregir lo que revele T035 en `playStore`/`leader` hasta verde
 - [ ] T037 [P] [US6] Test rojo de teclado en `src/features/challenge/keyboard.test.tsx` (patrón de `src/features/play/keyboard.test.tsx`): el orden de tabulación recorre selector, «Empezar»/«Terminar ya», «Deshacer», «Borrar todo», «Revelar respuesta», «Acierto», «Fallo», «Saltar», y Enter/Espacio los activa. Anotar el rojo si falla; si ya pasa por usar controles nativos, decirlo en el informe
