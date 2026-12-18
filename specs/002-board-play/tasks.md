@@ -105,7 +105,7 @@ description: 'Lista de tareas de la feature 002: pantalla de juego'
 ## Phase 8: US6 — Recarga y preguntas con multimedia o reto (P3)
 
 - [x] T032 [P] [US6] Test de integración: puntuar, desmontar y montar de nuevo recupera marcador, casillas, turno y casilla abierta; estado corrupto o de otro `gameId` se descarta con `status` de aviso y partida nueva (US6-1/2, FR-016) en `src/features/play/PlayPage.persistence.test.tsx`
-- [x] T033 [P] [US6] Test de `QuestionBody`: audio, vídeo, imagen y reto muestran enunciado y `note` de "próximamente"; el `secret` del reto no está en el DOM ni tras revelar; se puede puntuar (US6-3/4, FR-012, SC-007) en `src/features/play/QuestionBody.placeholder.test.tsx`
+- [x] T033 [P] [US6] Test de `QuestionBody`: audio, vídeo, imagen y reto muestran enunciado y `note` de "próximamente"; el `secret` del reto no está en el DOM ni tras revelar (_superado: la 005 sustituyó el marcador multimedia y la 006 el del reto, que ahora muestra el secreto al revelar_); se puede puntuar (US6-3/4, FR-012, SC-007) en `src/features/play/QuestionBody.placeholder.test.tsx`
 - [x] T034 [US6] Cargar el estado guardado al iniciar y guardarlo en cada cambio (suscripción del store), con el aviso de descarte, en `src/store/playStore.ts` y `src/features/play/PlayPage.tsx`
 - [x] T035 [US6] Añadir los marcadores de posición por tipo (`switch` exhaustivo sobre `question.type`) en `src/features/play/QuestionBody.tsx`
 

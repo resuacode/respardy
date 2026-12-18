@@ -21,3 +21,5 @@ Campo nuevo `playback: PlaybackView | null` (ver [data-model](../data-model.md))
 2. `playback` no cambia `rev`. Las órdenes `media` aplicadas no suben `rev`.
 3. El presentador nunca recibe ni envía datos del medio (URL, `videoId`): solo estado y órdenes.
 4. Una orden que el navegador de la pantalla bloquea no genera `reject`: se refleja como `playback.blocked = true` en la siguiente instantánea.
+
+> **Ampliado por la 006** ([sync-protocol-delta.md](../../006-challenges/contracts/sync-protocol-delta.md)): el mismo patrón (estado efímero fuera de `rev`, publicado en la instantánea, órdenes que valida el líder) se reutiliza para el reto con el campo `challenge` y la orden `{ kind: 'challenge' }`. No cambia nada de `playback` ni de la orden `media`.

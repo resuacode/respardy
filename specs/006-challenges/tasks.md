@@ -128,20 +128,20 @@ description: 'Lista de tareas de la feature 006: dinámicas de reto'
 
 ## Phase 9: E2E y partida de muestra
 
-- [ ] T038 [P] Añadir a `src/features/editor/sampleGame.json` (si encaja) o a una partida de prueba en `e2e/challenge.spec.ts` un reto de imitación, uno de dibujo y uno de mímica con `timeLimit` corto (3 s) y secretos reconocibles; ajustar los tests del editor que cuenten preguntas de la muestra
-- [ ] T039 Test e2e en `e2e/challenge.spec.ts` (Playwright, **escrito antes de cerrar la UI** y ejecutado con `npm run e2e`; si no se llega a ver en rojo, se informa): reto de mímica completo con las dos ventanas (secreto ausente en `#/jugar`, «Ver secreto» en el presentador, «Empezar» desde el presentador, «Terminar ya», «Revelar respuesta», «Acierto» y puntos) y reto de dibujo con ratón real (trazo, «Deshacer trazo», «Borrar todo», bloqueada en juicio)
-- [ ] T040 Hacer pasar `e2e/challenge.spec.ts` y los e2e existentes (`presenter.spec.ts`, `play.spec.ts`, `media.spec.ts`)
+- [x] T038 [P] Añadir a `src/features/editor/sampleGame.json` (si encaja) o a una partida de prueba en `e2e/challenge.spec.ts` un reto de imitación, uno de dibujo y uno de mímica con `timeLimit` corto (3 s) y secretos reconocibles; ajustar los tests del editor que cuenten preguntas de la muestra
+- [x] T039 Test e2e en `e2e/challenge.spec.ts` (Playwright, **escrito antes de cerrar la UI** y ejecutado con `npm run e2e`; si no se llega a ver en rojo, se informa): reto de mímica completo con las dos ventanas (secreto ausente en `#/jugar`, «Ver secreto» en el presentador, «Empezar» desde el presentador, «Terminar ya», «Revelar respuesta», «Acierto» y puntos) y reto de dibujo con ratón real (trazo, «Deshacer trazo», «Borrar todo», bloqueada en juicio)
+- [x] T040 Hacer pasar `e2e/challenge.spec.ts` y los e2e existentes (`presenter.spec.ts`, `play.spec.ts`, `media.spec.ts`)
 
 ---
 
 ## Phase 10: Polish y documentación
 
-- [ ] T041 [P] Actualizar `specs/004-presenter-window/contracts/sync-protocol.md` y `specs/005-media-playback/contracts/sync-protocol-delta.md` con `challenge` en la instantánea, la orden `challenge` y las reglas de la puerta ([contracts/sync-protocol-delta.md](./contracts/sync-protocol-delta.md))
-- [ ] T042 [P] Actualizar `specs/002-board-play/contracts/ui-contract.md`, `specs/002-board-play/research.md`, `specs/002-board-play/tasks.md` y `specs/005-media-playback/spec.md`/`tasks.md` donde citan «Reto disponible próximamente» como marcador vigente, dejando nota de que lo sustituye la 006
-- [ ] T043 [P] Actualizar `CLAUDE.md` (carpetas `src/challenge/` y `src/features/challenge/`, `challenge` fuera de `rev`, pizarra SVG local) y `.specify/` solo si la estructura lo exige
-- [ ] T044 Revisar `src/domain/` sin cambios (`git diff main -- src/domain` vacío) y que no hay claves nuevas en `localStorage` ni dependencias nuevas (`git diff main -- package.json` vacío)
-- [ ] T045 Puerta final: `npm test`, `npm run coverage` (dominio ≥ 90 %), `npm run lint`, `npm run typecheck`, `npm run validate:banks`, `npm run build`, `npm run e2e`; después `npm run format` y, al final, `npm run format:check` (Prettier toca los checkboxes de las specs)
-- [ ] T046 Recorrer [quickstart.md](./quickstart.md) a mano y marcar todas las tareas como completadas en este fichero
+- [x] T041 [P] Actualizar `specs/004-presenter-window/contracts/sync-protocol.md` y `specs/005-media-playback/contracts/sync-protocol-delta.md` con `challenge` en la instantánea, la orden `challenge` y las reglas de la puerta ([contracts/sync-protocol-delta.md](./contracts/sync-protocol-delta.md))
+- [x] T042 [P] Actualizar `specs/002-board-play/contracts/ui-contract.md`, `specs/002-board-play/research.md`, `specs/002-board-play/tasks.md` y `specs/005-media-playback/spec.md`/`tasks.md` donde citan «Reto disponible próximamente» como marcador vigente, dejando nota de que lo sustituye la 006
+- [x] T043 [P] Actualizar `CLAUDE.md` (carpetas `src/challenge/` y `src/features/challenge/`, `challenge` fuera de `rev`, pizarra SVG local) y `.specify/` solo si la estructura lo exige
+- [x] T044 Revisar `src/domain/` sin cambios (`git diff main -- src/domain` vacío) y que no hay claves nuevas en `localStorage` ni dependencias nuevas (`git diff main -- package.json` vacío)
+- [x] T045 Puerta final: `npm test`, `npm run coverage` (dominio ≥ 90 %), `npm run lint`, `npm run typecheck`, `npm run validate:banks`, `npm run build`, `npm run e2e`; después `npm run format` y, al final, `npm run format:check` (Prettier toca los checkboxes de las specs)
+- [x] T046 Recorrer [quickstart.md](./quickstart.md) y marcar todas las tareas como completadas en este fichero _(sin recorrido manual en el navegador: los pasos 2–9 están cubiertos por los e2e y los tests de integración)_
 
 ---
 

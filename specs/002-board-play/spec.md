@@ -116,8 +116,8 @@ Si se recarga la página, la partida en curso se recupera tal cual (puntos, casi
 
 1. **Given** una partida con progreso, **When** se recarga la página, **Then** se recupera el mismo estado, incluida una casilla abierta si la había.
 2. **Given** un estado guardado ilegible, de otra partida o incompatible, **When** se carga la página, **Then** se descarta, se empieza una partida nueva y se avisa al presentador.
-3. **Given** una pregunta de audio, vídeo, imagen o reto, **When** se abre, **Then** se muestra el enunciado y un marcador de posición que indica que ese contenido llegará más adelante, y se puede puntuar igual que una pregunta abierta.
-4. **Given** una pregunta de reto con secreto, **When** se abre, **Then** el secreto no se muestra.
+3. **Given** una pregunta de audio, vídeo, imagen o reto, **When** se abre, **Then** se muestra el enunciado y un marcador de posición que indica que ese contenido llegará más adelante, y se puede puntuar igual que una pregunta abierta. _(Superado: la 005 reproduce audio, vídeo e imagen y la 006 dota de dinámica al reto; el marcador ya no existe.)_
+4. **Given** una pregunta de reto con secreto, **When** se abre, **Then** el secreto no se muestra. _(Sigue vigente hasta revelar: desde la 006 el secreto se muestra tras «Revelar respuesta», que en un reto solo está disponible en el juicio.)_
 5. **Given** que el JSON de ejemplo no es válido, **When** se carga la pantalla, **Then** se muestran los errores de validación en español en lugar del tablero.
 
 ---
@@ -148,7 +148,7 @@ Si se recarga la página, la partida en curso se recupera tal cual (puntos, casi
 - **FR-009**: Los controles "Deshacer", "Pasar turno" y el ajuste manual de puntos DEBEN estar siempre visibles; "Deshacer" se deshabilita cuando no hay nada que deshacer.
 - **FR-010**: El ajuste manual DEBE permitir sumar o restar una cantidad entera a cualquier equipo y rechazar cantidades no válidas con un mensaje en español.
 - **FR-011**: Cuando la partida termina, DEBE mostrarse una clasificación con posición, nombre y puntos, con los empates en la misma posición; desde ella se puede deshacer o empezar una partida nueva.
-- **FR-012**: Las preguntas de audio, vídeo, imagen y reto DEBEN mostrarse con su enunciado y un marcador de posición, sin reproducción ni dinámica de reto, y DEBEN poder puntuarse con los mismos botones; el secreto de un reto NO DEBE mostrarse.
+- **FR-012**: Las preguntas de audio, vídeo, imagen y reto DEBEN mostrarse con su enunciado y un marcador de posición, sin reproducción ni dinámica de reto, y DEBEN poder puntuarse con los mismos botones; el secreto de un reto NO DEBE mostrarse. _(Actualizado por la 005 y la 006: audio, vídeo, imagen y reto ya tienen su dinámica; el secreto se muestra solo al revelar.)_
 - **FR-013**: Todas las reglas (turnos, puntuación, robo, deshacer, fin de partida, clasificación, miembro que responde) DEBEN obtenerse del dominio de la feature 001; la pantalla no puede reimplementarlas.
 - **FR-014**: Si el dominio rechaza una acción, la pantalla DEBE mostrar su mensaje y mantener el estado.
 - **FR-015**: La partida se DEBE cargar de un JSON de ejemplo incluido en el repositorio y validarlo antes de mostrarla; si es inválido, DEBE mostrar los errores de validación en español.
