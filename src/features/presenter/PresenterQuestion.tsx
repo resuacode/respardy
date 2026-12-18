@@ -1,4 +1,5 @@
-import { getResponder, getQuestion, type Game, type GameState } from '../../domain'
+import { useState } from 'react'
+import { getResponder, getQuestion, type Game, type GameState, type Question } from '../../domain'
 import type { MediaCommand, PlaybackView } from '../../media/playback'
 import { MediaControls } from '../media/MediaControls'
 import { QuestionBody } from '../play/QuestionBody'
@@ -65,22 +66,47 @@ export function PresenterQuestion({
           ) : undefined
         }
       />
-      <div className="presenter__answer">
-        <h3>Respuesta (privada)</h3>
-        {question.type === 'challenge' && <p>Secreto: {question.secret}</p>}
-        {question.type === 'choice' && (
-          <p>Opción correcta: {question.options[question.correctIndex]}</p>
-        )}
-        {question.answer ? (
-          <p>{question.answer}</p>
-        ) : (
-          question.type !== 'challenge' &&
-          question.type !== 'choice' && <p>Sin respuesta definida</p>
-        )}
-        <p role="status" className="presenter__visibility">
-          {revealed ? 'Respuesta mostrada al público' : 'Respuesta oculta al público'}
-        </p>
-      </div>
+      <PrivateAnswer question={question} revealed={revealed} />
     </section>
+  )
+}
+
+/** Respuesta privada. En un reto, el secreto se oculta hasta pulsar «Ver secreto» (estado local). */
+function PrivateAnswer({ question, revealed }: { question: Question; revealed: boolean }) {
+  const [secretVisible, setSecretVisible] = useState(false)
+  const hidden = question.type === 'challenge' && !secretVisible
+  return (
+    <div className="presenter__answer">
+      <h3>Respuesta (privada)</h3>
+      {question.type === 'challenge' && (
+        <>
+          {hidden ? (
+            <>
+              <p role="note">Asegúrate de que esta ventana no se proyecta.</p>
+              <button type="button" onClick={() => setSecretVisible(true)}>
+                Ver secreto
+              </button>
+            </>
+          ) : (
+            <>
+              <p>Secreto: {question.secret}</p>
+              <button type="button" onClick={() => setSecretVisible(false)}>
+                Ocultar secreto
+              </button>
+            </>
+          )}
+        </>
+      )}
+      {question.type === 'choice' && (
+        <p>Opción correcta: {question.options[question.correctIndex]}</p>
+      )}
+      {!hidden && question.answer && <p>{question.answer}</p>}
+      {!question.answer && question.type !== 'challenge' && question.type !== 'choice' && (
+        <p>Sin respuesta definida</p>
+      )}
+      <p role="status" className="presenter__visibility">
+        {revealed ? 'Respuesta mostrada al público' : 'Respuesta oculta al público'}
+      </p>
+    </div>
   )
 }

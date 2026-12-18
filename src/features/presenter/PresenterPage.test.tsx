@@ -69,7 +69,7 @@ describe('PresenterPage: vista privada (US1)', () => {
     expect(items[1]).toHaveTextContent('✔ Correcta')
   })
 
-  it('sin respuesta definida lo dice; en un reto muestra el secreto', () => {
+  it('sin respuesta definida lo dice; en un reto muestra el secreto tras «Ver secreto»', async () => {
     const game = buildGame({
       categories: [
         buildCategory('c1', [100, 200], {
@@ -85,6 +85,8 @@ describe('PresenterPage: vista privada (US1)', () => {
     expect(screen.getByText('Sin respuesta definida')).toBeInTheDocument()
     unmount()
     renderPresenter({ game, actions: [{ type: 'selectCell', categoryId: 'c1', value: 200 }] })
+    expect(screen.queryByText('Secreto: Un elefante')).not.toBeInTheDocument()
+    await userEvent.click(screen.getByRole('button', { name: 'Ver secreto' }))
     expect(screen.getByText('Secreto: Un elefante')).toBeInTheDocument()
   })
 
