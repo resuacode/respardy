@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import type { ChallengeCommand, ChallengePhase, ChallengeView } from '../../challenge/challenge'
 
 interface Props {
@@ -18,8 +19,17 @@ const PHASE_TEXT: Record<ChallengePhase, string> = {
 /** Fase y controles del reto; los usan la pantalla de juego y el presentador. */
 export function ChallengeControls({ view, members, disabled = false, onCommand }: Props) {
   const { phase, actor } = view
+  const root = useRef<HTMLDivElement>(null)
+  // Al pasar al juicio desaparece el botón que tenía el foco: se deja en este bloque
+  useEffect(() => {
+    if (
+      phase === 'judging' &&
+      (!document.activeElement || document.activeElement === document.body)
+    )
+      root.current?.focus()
+  }, [phase])
   return (
-    <div className="challenge__controls">
+    <div className="challenge__controls" ref={root} tabIndex={-1}>
       <p role="status" className="challenge__phase">
         {PHASE_TEXT[phase]}
       </p>
@@ -40,14 +50,14 @@ export function ChallengeControls({ view, members, disabled = false, onCommand }
           </select>
         </label>
       )}
-      {phase === 'preparation' && (
-        <button type="button" disabled={disabled} onClick={() => onCommand({ command: 'start' })}>
-          Empezar
-        </button>
-      )}
-      {phase === 'running' && (
-        <button type="button" disabled={disabled} onClick={() => onCommand({ command: 'finish' })}>
-          Terminar ya
+      {phase !== 'judging' && (
+        // Un solo botón para las dos fases: así el foco del teclado no se pierde al empezar
+        <button
+          type="button"
+          disabled={disabled}
+          onClick={() => onCommand({ command: phase === 'preparation' ? 'start' : 'finish' })}
+        >
+          {phase === 'preparation' ? 'Empezar' : 'Terminar ya'}
         </button>
       )}
     </div>
