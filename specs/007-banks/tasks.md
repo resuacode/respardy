@@ -25,23 +25,23 @@
 
 ### Tests en rojo
 
-- [ ] T006 [P] Tests de `addFromBank` en `src/features/banks/bankOps.test.ts` con tipos de [data-model.md](./data-model.md) (`Selection.questionIndexes`, `AddReport.*`): orden por valor, asignación `questions[i].points === game.rows[i]`, relleno con abiertas vacías (`AddReport.filled`), rechazo total por exceso (`errors` por categoría con `max`/`selected`), ids nuevos, nombres únicos con sufijo «(2)», «(3)» también entre las añadidas en la misma operación, retirada de categoría marcador vacía y no de la editada (`removedPlaceholders`), modo y campos de cada tipo de pregunta conservados (audio con pasos, reto, opciones), no muta `game` ni `bank`, resultado sin errores de `validateGame` salvo los vacíos de relleno.
-- [ ] T007 [P] Tests de `exportBank` y `describeReport`/`countQuestions` en `src/features/banks/bankOps.export.test.ts`: banco sin equipos ni ajustes, `schemaVersion: 1`, errores en español con título vacío, sin categorías marcadas o categorías inválidas; ida y vuelta exportar → `validateBank` → `addFromBank` conserva preguntas y valores; textos de aviso en singular y plural.
-- [ ] T008 [P] Tests de `parseBank` en `src/features/banks/bankImport.test.ts`: banco válido, no JSON, > 2 MiB, versión no soportada, errores múltiples con ubicación, y «es una partida» (objeto con `rows`/`teams`) con el texto exacto del contrato.
-- [ ] T009 [P] Tests de `loadIncludedBanks` en `src/features/banks/catalog.test.ts`: acepta mapa de archivos, descarta y reporta los inválidos, ids duplicados; y test «hay ≥ 2 bancos incluidos con las seis tipos de pregunta y los tres tipos de reto» sobre `includedBanks` (rojo hasta T026).
-- [ ] T010 [P] Tests de `useBankStore` en `src/features/banks/bankStore.test.ts`: `importText` válido añade a `imported`, el mismo `id` sustituye, error conserva la lista y rellena `importErrors`, `dismiss`, y **no escribe en `localStorage`** (espiar `Storage.prototype.setItem`).
-- [ ] T011 [P] Tests de `checkBank` en `scripts/bankCheck.test.ts`: banco válido → `ok`; JSON roto; error de esquema con archivo y ubicación en español; nombre de archivo distinto del `id`; id repetido (`seenIds`); medio de archivo inexistente (`exists`); medio `prueba-*`; YouTube no permitido en bancos incluidos.
+- [x] T006 [P] Tests de `addFromBank` en `src/features/banks/bankOps.test.ts` con tipos de [data-model.md](./data-model.md) (`Selection.questionIndexes`, `AddReport.*`): orden por valor, asignación `questions[i].points === game.rows[i]`, relleno con abiertas vacías (`AddReport.filled`), rechazo total por exceso (`errors` por categoría con `max`/`selected`), ids nuevos, nombres únicos con sufijo «(2)», «(3)» también entre las añadidas en la misma operación, retirada de categoría marcador vacía y no de la editada (`removedPlaceholders`), modo y campos de cada tipo de pregunta conservados (audio con pasos, reto, opciones), no muta `game` ni `bank`, resultado sin errores de `validateGame` salvo los vacíos de relleno.
+- [x] T007 [P] Tests de `exportBank` y `describeReport`/`countQuestions` en `src/features/banks/bankOps.export.test.ts`: banco sin equipos ni ajustes, `schemaVersion: 1`, errores en español con título vacío, sin categorías marcadas o categorías inválidas; ida y vuelta exportar → `validateBank` → `addFromBank` conserva preguntas y valores; textos de aviso en singular y plural.
+- [x] T008 [P] Tests de `parseBank` en `src/features/banks/bankImport.test.ts`: banco válido, no JSON, > 2 MiB, versión no soportada, errores múltiples con ubicación, y «es una partida» (objeto con `rows`/`teams`) con el texto exacto del contrato.
+- [x] T009 [P] Tests de `loadIncludedBanks` en `src/features/banks/catalog.test.ts`: acepta mapa de archivos, descarta y reporta los inválidos, ids duplicados; y test «hay ≥ 2 bancos incluidos con las seis tipos de pregunta y los tres tipos de reto» sobre `includedBanks` (rojo hasta T026).
+- [x] T010 [P] Tests de `useBankStore` en `src/features/banks/bankStore.test.ts`: `importText` válido añade a `imported`, el mismo `id` sustituye, error conserva la lista y rellena `importErrors`, `dismiss`, y **no escribe en `localStorage`** (espiar `Storage.prototype.setItem`).
+- [x] T011 [P] Tests de `checkBank` en `scripts/bankCheck.test.ts`: banco válido → `ok`; JSON roto; error de esquema con archivo y ubicación en español; nombre de archivo distinto del `id`; id repetido (`seenIds`); medio de archivo inexistente (`exists`); medio `prueba-*`; YouTube no permitido en bancos incluidos.
 
 Ejecutar `npm test` y comprobar que T006–T011 fallan (módulos inexistentes).
 
 ### Implementación
 
-- [ ] T012 Implementar `src/features/banks/bankOps.ts` (`addFromBank`, `exportBank`, `describeReport`, `countQuestions`; reutiliza `newId` de `src/features/editor/draftOps.ts`) hasta verde T006 y T007.
-- [ ] T013 [P] Implementar `src/features/banks/bankImport.ts` (`parseBank`, `MAX_BANK_CHARS`) hasta verde T008.
-- [ ] T014 [P] Implementar `src/features/banks/catalog.ts` (`loadIncludedBanks` y `includedBanks` con `import.meta.glob('../../../banks/*.json', { eager: true, import: 'default' })`); verde de T009 salvo el test de contenido (rojo hasta T026).
-- [ ] T015 [P] Implementar `src/features/banks/bankStore.ts` (Zustand sin `persist`) hasta verde T010.
-- [ ] T016 [P] Implementar `scripts/bankCheck.ts` (puro, R9) hasta verde T011.
-- [ ] T017 Reescribir `scripts/validate-banks.ts`: leer `banks/*.json`, llamar a `checkBank` con `exists` sobre `public/`, imprimir ✔/✘ por archivo y los errores en español, `process.exit(1)` si hay alguno (y 0 sin bancos); ejecutar `npm run validate:banks` y `npm run typecheck`.
+- [x] T012 Implementar `src/features/banks/bankOps.ts` (`addFromBank`, `exportBank`, `describeReport`, `countQuestions`; reutiliza `newId` de `src/features/editor/draftOps.ts`) hasta verde T006 y T007.
+- [x] T013 [P] Implementar `src/features/banks/bankImport.ts` (`parseBank`, `MAX_BANK_CHARS`) hasta verde T008.
+- [x] T014 [P] Implementar `src/features/banks/catalog.ts` (`loadIncludedBanks` y `includedBanks` con `import.meta.glob('../../../banks/*.json', { eager: true, import: 'default' })`); verde de T009 salvo el test de contenido (rojo hasta T026).
+- [x] T015 [P] Implementar `src/features/banks/bankStore.ts` (Zustand sin `persist`) hasta verde T010.
+- [x] T016 [P] Implementar `scripts/bankCheck.ts` (puro, R9) hasta verde T011.
+- [x] T017 Reescribir `scripts/validate-banks.ts`: leer `banks/*.json`, llamar a `checkBank` con `exists` sobre `public/`, imprimir ✔/✘ por archivo y los errores en español, `process.exit(1)` si hay alguno (y 0 sin bancos); ejecutar `npm run validate:banks` y `npm run typecheck`.
 
 **Checkpoint**: la lógica pura y el script están verdes; el test de contenido de T009 sigue en rojo a propósito.
 
