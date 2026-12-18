@@ -126,3 +126,35 @@ test('importar un banco propio, usarlo y comprobar que no se guarda', async ({ p
   await expect(again.getByRole('button', { name: 'Cultura general' })).toBeVisible()
   await expect(again.getByRole('button', { name: 'Mi banco de pruebas' })).toHaveCount(0)
 })
+
+test('guardar categorías como banco, importarlas y obtener lo mismo', async ({ page }) => {
+  await newDraft(page)
+  await addCategories(page, 'Cultura general', ['Geografía', 'Ciencia'].slice(0, 1))
+  await page.getByRole('button', { name: 'Guardar como banco' }).click()
+  const dialog = page.getByRole('dialog', { name: 'Guardar como banco' })
+  await dialog.getByRole('button', { name: 'Descargar banco' }).click()
+  await expect(dialog.getByRole('alert')).toContainText('Título')
+
+  await dialog.getByRole('textbox', { name: 'Título del banco' }).fill('Banco exportado')
+  const [download] = await Promise.all([
+    page.waitForEvent('download'),
+    dialog.getByRole('button', { name: 'Descargar banco' }).click(),
+  ])
+  expect(download.suggestedFilename()).toBe('banco-exportado.json')
+  const path = await download.path()
+  await expect(dialog).toBeHidden()
+
+  await page.getByRole('button', { name: 'Añadir desde un banco' }).click()
+  const picker = page.getByRole('dialog')
+  await picker.getByLabel('Archivo de banco').setInputFiles(path)
+  await picker.getByRole('button', { name: 'Banco exportado' }).click()
+  await expect(picker.getByRole('group', { name: 'Geografía', exact: true })).toBeVisible()
+  await expect(
+    picker.getByRole('checkbox', { name: '100 · Abierta: ¿Cuál es la capital de Francia?' }),
+  ).toBeVisible()
+  await expect(
+    picker.getByRole('checkbox', {
+      name: '200 · Opciones: ¿Cuál es el río más largo de la península ibérica?',
+    }),
+  ).toBeVisible()
+})

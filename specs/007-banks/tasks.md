@@ -92,9 +92,9 @@ Ejecutar `npm test` y comprobar que T006–T011 fallan (módulos inexistentes).
 
 **Test independiente**: importar un banco válido y uno con tres errores (e2e y componente).
 
-- [ ] T035 [P] [US3] Tests en rojo en `src/features/banks/BankPicker.import.test.tsx`: «Importar banco…» con archivo válido aparece con «Importado» y el aviso; archivo inválido muestra todos los errores en `role="alert"` sin cambiar la lista; una partida da el mensaje «es una partida»; texto «Los bancos importados duran hasta que recargues la página»; reimportar el mismo `id` no duplica.
-- [ ] T036 [US3] Ampliar `e2e/banks.spec.ts` con: importar un banco propio (JSON de `e2e/fixtures/banco-propio.json`, crearlo), usar una categoría suya, y un archivo roto con errores visibles; recargar → ya no está. Ejecutar y comprobar que falla.
-- [ ] T037 [US3] Implementar la importación en `src/features/banks/BankPicker.tsx` (entrada oculta «Archivo de banco», `useBankStore.importText`, alertas) hasta verde T035 y T036.
+- [x] T035 [P] [US3] Tests en rojo en `src/features/banks/BankPicker.import.test.tsx`: «Importar banco…» con archivo válido aparece con «Importado» y el aviso; archivo inválido muestra todos los errores en `role="alert"` sin cambiar la lista; una partida da el mensaje «es una partida»; texto «Los bancos importados duran hasta que recargues la página»; reimportar el mismo `id` no duplica.
+- [x] T036 [US3] Ampliar `e2e/banks.spec.ts` con: importar un banco propio (JSON de `e2e/fixtures/banco-propio.json`, crearlo), usar una categoría suya, y un archivo roto con errores visibles; recargar → ya no está. Ejecutar y comprobar que falla.
+- [x] T037 [US3] Implementar la importación en `src/features/banks/BankPicker.tsx` (entrada oculta «Archivo de banco», `useBankStore.importText`, alertas) hasta verde T035 y T036.
 
 ---
 
@@ -102,10 +102,10 @@ Ejecutar `npm test` y comprobar que T006–T011 fallan (módulos inexistentes).
 
 **Test independiente**: guardar dos categorías, importar el archivo y obtener las mismas preguntas.
 
-- [ ] T038 [P] [US4] Tests en rojo en `src/features/banks/SaveBankDialog.test.tsx`: campos «Título del banco» y «Descripción (opcional)», casillas de categorías todas marcadas, error sin título o sin categorías, errores de validación en español sin descarga (espiar `downloadFile`), éxito descarga JSON válido con nombre de `fileNameFor` y avisa.
-- [ ] T039 [P] [US4] Test de integración en `src/features/editor/EditorPage.banks.test.tsx`: «Guardar como banco» abre el diálogo y devuelve el foco.
-- [ ] T040 [US4] Ampliar `e2e/banks.spec.ts` con el ciclo guardar → descargar (`page.waitForEvent('download')`) → importar → categorías idénticas. Ejecutar y comprobar que falla.
-- [ ] T041 [US4] Implementar `src/features/banks/SaveBankDialog.tsx` e integrar el botón «Guardar como banco» en `src/features/editor/EditorPage.tsx` hasta verde T038–T040.
+- [x] T038 [P] [US4] Tests en rojo en `src/features/banks/SaveBankDialog.test.tsx`: campos «Título del banco» y «Descripción (opcional)», casillas de categorías todas marcadas, error sin título o sin categorías, errores de validación en español sin descarga (espiar `downloadFile`), éxito descarga JSON válido con nombre de `fileNameFor` y avisa.
+- [x] T039 [P] [US4] Test de integración en `src/features/editor/EditorPage.banks.test.tsx`: «Guardar como banco» abre el diálogo y devuelve el foco.
+- [x] T040 [US4] Ampliar `e2e/banks.spec.ts` con el ciclo guardar → descargar (`page.waitForEvent('download')`) → importar → categorías idénticas. Ejecutar y comprobar que falla.
+- [x] T041 [US4] Implementar `src/features/banks/SaveBankDialog.tsx` e integrar el botón «Guardar como banco» en `src/features/editor/EditorPage.tsx` hasta verde T038–T040.
 
 ---
 

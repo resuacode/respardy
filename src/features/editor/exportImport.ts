@@ -4,14 +4,14 @@ export const MAX_IMPORT_CHARS = 2 * 1024 * 1024
 
 export const serializeGame = (game: Game): string => JSON.stringify(game, null, 2)
 
-export function fileNameFor(title: string): string {
+export function fileNameFor(title: string, fallback = 'partida'): string {
   const slug = title
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-  return `${slug || 'partida'}.json`
+  return `${slug || fallback}.json`
 }
 
 /** Descarga un texto como archivo JSON con el nombre dado. */

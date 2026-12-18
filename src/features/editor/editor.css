@@ -233,3 +233,15 @@
   gap: 0.5rem;
   margin-top: 1rem;
 }
+.bank__field {
+  display: block;
+  margin-block: 0.75rem;
+  font-weight: 700;
+}
+.bank__field input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.25rem;
+}

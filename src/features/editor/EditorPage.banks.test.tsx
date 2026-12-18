@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildCategory, buildGame } from '../../domain/__fixtures__/builders'
 import { loadDrafts } from '../../store/draftPersistence'
 import { renderEditor, resetEditor, seed } from './testUtils'
@@ -53,5 +53,29 @@ describe('«Añadir desde un banco» en el editor', () => {
     await user.keyboard('{Escape}')
     expect(screen.queryByRole('dialog')).toBeNull()
     expect(loadDrafts().drafts[0].game).toEqual(game)
+  })
+})
+
+describe('«Guardar como banco» en el editor', () => {
+  beforeEach(() => resetEditor())
+
+  it('abre el diálogo, descarga y devuelve el foco con un aviso', async () => {
+    const user = userEvent.setup()
+    const create = vi.fn(() => 'blob:z')
+    Object.assign(URL, { createObjectURL: create, revokeObjectURL: vi.fn() })
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    seed(buildGame({ id: 'g1', title: 'Mi partida' }))
+    renderEditor('/editor/g1')
+    const opener = screen.getByRole('button', { name: 'Guardar como banco' })
+    await user.click(opener)
+    await user.type(screen.getByRole('textbox', { name: 'Título del banco' }), 'Mi banco')
+    await user.click(screen.getByRole('button', { name: 'Descargar banco' }))
+    expect(click).toHaveBeenCalledOnce()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(
+      screen.getByRole('status', { name: 'Resultado de añadir desde un banco' }),
+    ).toHaveTextContent('Banco «Mi banco» guardado')
+    expect(opener).toHaveFocus()
+    click.mockRestore()
   })
 })
