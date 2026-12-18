@@ -21,6 +21,7 @@ export function resetPlay() {
     playback: { status: 'idle', step: 0, blocked: false, error: null },
     playbackRequest: null,
     mediaAttempt: 0,
+    challenge: { phase: 'preparation', actor: null },
   })
 }
 

@@ -57,11 +57,11 @@ export function createPresenterLink({ connect, id = newId() }: Options): Present
     const m = parseMessage(data)
     if (!m) return
     if (m.t === 'snapshot') {
-      const { rev, game, state, revealed, timeLeft, timeTotal, playback } = m
+      const { rev, game, state, revealed, timeLeft, timeTotal, playback, challenge } = m
       arm()
       set({
         status: 'connected',
-        snapshot: { rev, game, state, revealed, timeLeft, timeTotal, playback },
+        snapshot: { rev, game, state, revealed, timeLeft, timeTotal, playback, challenge },
         error: null,
       })
     } else if (m.t === 'bye') {

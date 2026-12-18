@@ -158,3 +158,35 @@ describe('presenterLink · playback (005)', () => {
     link.stop()
   })
 })
+
+describe('presenterLink · reto (006)', () => {
+  it('conserva challenge de la instantánea y envía órdenes challenge con baseRev', () => {
+    const bus = createMemoryBus()
+    const leader = bus.transport()
+    const received: unknown[] = []
+    leader.subscribe((d) => received.push(d))
+    const link = createPresenterLink({ connect: () => bus.transport(), id: 'P' })
+    link.start()
+    const challenge = { phase: 'running', actor: 'Ana' }
+    leader.post({
+      t: 'snapshot',
+      leaderId: 'L',
+      rev: 7,
+      game: null,
+      state: null,
+      revealed: false,
+      timeLeft: null,
+      timeTotal: null,
+      playback: null,
+      challenge,
+    })
+    expect(link.getView().snapshot?.challenge).toEqual(challenge)
+    link.send({ kind: 'challenge', command: 'actor', actor: 'Luis' })
+    expect(received.at(-1)).toMatchObject({
+      t: 'order',
+      baseRev: 7,
+      order: { kind: 'challenge', command: 'actor', actor: 'Luis' },
+    })
+    link.stop()
+  })
+})

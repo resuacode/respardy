@@ -1,3 +1,4 @@
+import { getQuestion } from '../domain'
 import { usePlayStore } from '../store/playStore'
 import { HEARTBEAT_MS, WHOIS_MS, newId, parseMessage, type Message } from './protocol'
 import type { Transport } from './transport'
@@ -24,6 +25,13 @@ interface Options {
 }
 
 /** Controlador de la pantalla de juego: publica el estado y aplica las órdenes del presentador. */
+/** La casilla abierta es un reto (solo entonces se publica su fase). */
+function isChallengeOpen(): boolean {
+  const { game, state } = usePlayStore.getState()
+  const a = state?.active
+  return !!game && !!a && getQuestion(game, a.categoryId, a.value)?.type === 'challenge'
+}
+
 export function createLeader({ transport, id = newId() }: Options): Leader {
   let role: LeaderRole = 'idle'
   const roleListeners = new Set<(role: LeaderRole) => void>()
@@ -36,6 +44,7 @@ export function createLeader({ transport, id = newId() }: Options): Leader {
     timeLeft: null as number | null,
     timeTotal: null as number | null,
     playback: null as unknown,
+    challenge: null as unknown,
   }
 
   const post = (m: Message) => transport.post(m)
@@ -47,8 +56,10 @@ export function createLeader({ transport, id = newId() }: Options): Leader {
   }
 
   function publish() {
-    const { game, state, revealed, timeLeft, timeTotal, rev, playback } = usePlayStore.getState()
-    lastPublished = { rev, timeLeft, timeTotal, playback }
+    const { game, state, revealed, timeLeft, timeTotal, rev, playback, challenge } =
+      usePlayStore.getState()
+    lastPublished = { rev, timeLeft, timeTotal, playback, challenge }
+    const isChallenge = isChallengeOpen()
     post({
       t: 'snapshot',
       leaderId: id,
@@ -59,6 +70,7 @@ export function createLeader({ transport, id = newId() }: Options): Leader {
       timeLeft,
       timeTotal,
       playback: state?.active ? playback : null,
+      challenge: isChallenge ? challenge : null,
     })
   }
 
@@ -79,7 +91,8 @@ export function createLeader({ transport, id = newId() }: Options): Leader {
         s.rev !== lastPublished.rev ||
         s.timeLeft !== lastPublished.timeLeft ||
         s.timeTotal !== lastPublished.timeTotal ||
-        s.playback !== lastPublished.playback
+        s.playback !== lastPublished.playback ||
+        s.challenge !== lastPublished.challenge
       )
         publish()
     })
