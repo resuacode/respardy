@@ -124,7 +124,7 @@ Ejecutar `npm test` y comprobar que T006–T011 fallan (módulos inexistentes).
 - [x] T047 Corregir en `specs/007-banks/research.md` la frase confusa de R8 (la detección es «tiene `rows` o `teams`»).
 - [x] T048 Ejecutar `npm test`, `npm run coverage` (dominio ≥ 90 %), `npm run lint`, `npm run typecheck`, `npm run validate:banks`, `npm run build` y `npm run e2e`; corregir lo que falle.
 - [x] T049 Ejecutar `npm run format` y, después, `npm run format:check` (Prettier toca los checkboxes de las specs).
-- [ ] T050 Recorrer a mano el quickstart (dev server) y marcar lo comprobado.
+- [x] T050 Recorrer el quickstart contra `npm run dev` (script de Playwright, no a mano) y marcar lo comprobado.
 - [x] T051 Marcar las tareas hechas en este `tasks.md` y volver a ejecutar `npm run format:check`.
 - [x] T052 Redactar el informe honesto en `specs/007-banks/quickstart.md` (sección «Resultados»): qué tests se vieron en rojo antes de implementar (T002, T003, T006–T011, T026–T030, T035–T036, T038–T040, T042–T043), cuáles no, los e2e incluidos, y las decisiones tomadas sin consulta.
 

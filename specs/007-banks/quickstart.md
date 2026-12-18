@@ -50,7 +50,7 @@ Comprobación negativa de la validación: copiar un banco a `banks/roto.json`, r
 - `src/features/banks/keyboard.test.tsx` (3), y los e2e de teclado, «sin conexión» y «los medios existen» (T042–T043): pasaron a la primera porque el `Dialog` ya cumplía lo que comprueban.
 - La validación negativa de `validate:banks` (un banco roto) se comprobó **a mano** con un `banks/roto.json` temporal; lo automático es `bankCheck.test.ts`, que no ejecuta el script como proceso.
 - La regresión del orden de Tab de la 003 la detectó un test **existente** (`keyboard.test.tsx` del editor), no uno nuevo.
-- T050 (recorrido manual del quickstart con `npm run dev`): **no se hizo** como tal; lo cubren los e2e y las capturas de pantalla del selector (se revisaron dos).
+- T050 (recorrido del quickstart con `npm run dev`): hecho después con un script desechable de Playwright contra el servidor de desarrollo (no a mano): los 7 pasos pasan, sin errores de consola. Un FALLO inicial en la reproducción fue de mi script (no esperaba al estado); repetido esperando, audio y vídeo reproducen y terminan.
 
 ### Decisiones tomadas sin consultar
 
