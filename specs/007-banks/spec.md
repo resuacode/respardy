@@ -30,6 +30,7 @@ El presentador está editando un borrador de partida (feature 003) y pulsa «Añ
 8. **Given** una categoría del banco cuyo nombre ya existe en el borrador (sin distinguir mayúsculas ni tildes de uso), **When** se añade, **Then** se añade con el nombre distinguible («Geografía (2)») para que el borrador siga siendo válido, y la categoría ya existente no se toca.
 9. **Given** que se añade dos veces el mismo banco o categoría, **When** se mira el borrador, **Then** hay dos categorías independientes con identificadores distintos y modificar una no altera la otra ni el banco.
 10. **Given** el selector abierto, **When** se cierra sin añadir, **Then** el borrador queda exactamente igual.
+11. **Given** un borrador recién creado, cuya única categoría sigue siendo la vacía que trae por defecto (sin tocar), **When** se añade algo de un banco, **Then** esa categoría vacía se retira y se avisa («Se ha retirado 1 categoría vacía»), para que la partida resultante se pueda jugar sin borrar nada a mano; las categorías vacías que el usuario haya editado (con enunciado, respuesta o tiempo) nunca se retiran.
 
 ---
 
@@ -46,7 +47,7 @@ La aplicación incluye al menos dos bancos pequeños y válidos que sirven de ej
 1. **Given** el repositorio, **When** se ejecuta la validación de bancos, **Then** cada archivo de banco se valida con las reglas del dominio y se imprime, por cada error, el archivo y la ubicación en español; si hay errores el proceso termina con fallo.
 2. **Given** los bancos incluidos, **When** se cuentan, **Then** hay al menos dos, cada uno con al menos dos categorías, y entre los dos hay al menos una pregunta de cada tipo: abierta, opciones, imagen, audio, vídeo y reto (los tres tipos de reto: imitación, dibujo y mímica).
 3. **Given** un banco incluido con medios, **When** se revisan sus preguntas de audio, vídeo e imagen, **Then** cada medio es de creación propia o de licencia libre, y el banco declara su autoría o licencia en la descripción.
-4. **Given** que la página ya está cargada y se pierde la conexión, **When** se abre el selector de bancos, se añade una categoría con audio, vídeo e imagen de archivo y se juega, **Then** todo funciona igual (los medios que son enlaces externos, como YouTube, necesitan conexión por su naturaleza y el banco lo indica en la descripción).
+4. **Given** que la página ya está cargada y se pierde la conexión, **When** se abre el selector de bancos, se añade una categoría con audio, vídeo e imagen de archivo y se juega, **Then** todo funciona igual (los bancos incluidos no dependen de enlaces externos).
 5. **Given** un banco incluido, **When** se añade a una partida, **Then** la partida resultante pasa la validación de partidas sin más cambios que completar las preguntas vacías que se hayan rellenado por falta de preguntas.
 
 ---
@@ -64,7 +65,7 @@ El presentador tiene un banco en un archivo JSON (de un compañero, o guardado p
 1. **Given** el selector de bancos, **When** se importa un archivo con un banco válido, **Then** aparece en la lista marcado como importado, se puede abrir y usar como los demás, y se confirma con un mensaje.
 2. **Given** un archivo que no es JSON, demasiado grande (más de 2 MiB, como las partidas) o con una versión de esquema no soportada, **When** se importa, **Then** se muestra un único mensaje claro en español y no cambia nada.
 3. **Given** un archivo con varios errores de validación, **When** se importa, **Then** se listan todos con su ubicación legible en español, sin cifras internas ni jerga técnica.
-4. **Given** un archivo que es una partida (no un banco), **When** se importa como banco, **Then** el mensaje lo dice explícitamente y propone importarlo desde «Importar partida» en la lista de partidas.
+4. **Given** un archivo que es una partida (no un banco), **When** se importa como banco, **Then** el mensaje lo dice explícitamente y propone importarlo con «Importar JSON» en la lista de partidas.
 5. **Given** un banco importado y la aplicación recargada, **When** se vuelve a abrir el selector, **Then** el banco importado ya no está (no se guarda nada); se avisa en el selector de que los bancos importados duran hasta recargar la página.
 6. **Given** un banco importado con el mismo identificador que uno incluido, **When** se importa, **Then** conviven en la lista sin confundirse, y el importado se distingue por la etiqueta «Importado».
 
@@ -126,6 +127,7 @@ Todo el flujo (elegir banco, abrir, marcar, añadir, importar, guardar) se hace 
 - **FR-003**: El usuario MUST poder marcar categorías enteras o preguntas sueltas y añadir la selección al borrador en una sola acción; cada categoría con alguna pregunta marcada produce una categoría nueva en el borrador.
 - **FR-004**: Al añadir, el sistema MUST adaptar los valores de las preguntas a las filas de la partida: ordenar por valor ascendente y asignar la fila correspondiente por posición.
 - **FR-005**: Si una categoría tiene menos preguntas que filas, el sistema MUST rellenar las filas restantes con preguntas abiertas vacías y avisar de cuántas hay que completar; si la selección de una categoría supera el número de filas, MUST rechazar la acción sin cambiar el borrador y explicar el límite.
+- **FR-006a**: Al añadir, el sistema MUST retirar las categorías del borrador que sean un marcador vacío sin tocar (todas sus preguntas abiertas sin enunciado, respuesta ni tiempo) y avisarlo; nunca retira categorías con contenido.
 - **FR-006**: El sistema MUST dar siempre identificadores nuevos a las categorías añadidas y MUST evitar nombres repetidos (sin distinguir mayúsculas) añadiendo un sufijo numérico «(2)», «(3)»…, sin alterar las categorías existentes.
 - **FR-007**: El sistema MUST conservar sin cambios el resto de campos de cada pregunta (tipo, enunciado, respuesta, tiempo límite, opciones, medio, pasos de revelado, imagen, tipo y secreto de reto) y el modo de la categoría.
 - **FR-008**: El sistema MUST incluir al menos dos bancos válidos que, entre los dos, contengan preguntas de los seis tipos y de los tres tipos de reto, con medios sin derechos de autor y su autoría o licencia declarada.
@@ -165,5 +167,5 @@ Todo el flujo (elegir banco, abrir, marcar, añadir, importar, guardar) se hace 
 - Las respuestas se ocultan al explorar para evitar desvelos al compartir pantalla; si el presentador quiere ver una respuesta, la verá en su borrador tras añadirla. Es una decisión por defecto, no de seguridad fuerte.
 - Elegir qué filas ocupan las preguntas sueltas (insertar en una categoría existente) queda fuera: las preguntas sueltas siempre forman categorías nuevas en el borrador, que el presentador puede reorganizar con el editor.
 - Los bancos importados no se guardan: la constitución limita el almacenamiento local a borradores y partida en curso. Quien quiera conservarlos los mantiene como archivo.
-- Los medios de YouTube de los bancos incluidos son de licencia libre o de creación propia y requieren conexión al reproducirse; los medios en archivo propio no.
+- Los bancos incluidos no usan YouTube: todos sus medios son archivos de creación propia dedicados al dominio público, de modo que funcionan sin conexión; los bancos de terceros que importe el usuario sí pueden usar YouTube (que requiere conexión).
 - Fuera de alcance: las mejoras visuales de la 005 (título de YouTube visible), editar un banco dentro de la aplicación, borrar bancos incluidos, backend, cuentas, búsqueda y filtros por etiqueta.
