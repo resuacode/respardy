@@ -1,7 +1,10 @@
 import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { challengeGame, SECRET } from '../challenge/testUtils'
+import { createLeader } from '../../sync/leader'
+import { createMemoryBus } from '../../sync/testUtils'
+import { usePlayStore } from '../../store/playStore'
+import { challengeGame, drawStroke, SECRET } from '../challenge/testUtils'
 import { renderPlay, resetPlay } from './testUtils'
 
 const click = (name: string | RegExp) => userEvent.click(screen.getByRole('button', { name }))
@@ -151,5 +154,102 @@ describe('QuestionModal: quién actúa (US3)', () => {
     await click('Categoría c1 200')
     expect(screen.queryByText(/Luis/)).not.toBeInTheDocument()
     expect(screen.getByText(/^Actúa: Equipo/)).toBeInTheDocument()
+  })
+})
+
+describe('QuestionModal: pizarra del dibujo (US5)', () => {
+  beforeEach(() => resetPlay())
+  const board = () => screen.getByRole('img', { name: 'Pizarra de dibujo' })
+  const stroke = [
+    { x: 10, y: 10 },
+    { x: 60, y: 40 },
+  ]
+
+  it('solo el reto de dibujo tiene pizarra', async () => {
+    renderPlay(challengeGame())
+    await click('Categoría c1 100') // mímica
+    expect(screen.queryByRole('group', { name: 'Pizarra' })).not.toBeInTheDocument()
+    await click('Saltar')
+    await click('Categoría c1 200') // dibujo
+    expect(screen.getByRole('group', { name: 'Pizarra' })).toBeInTheDocument()
+  })
+
+  it('bloqueada en preparación, se dibuja en marcha y queda congelada en el juicio', async () => {
+    renderPlay(challengeGame())
+    await click('Categoría c1 200')
+    drawStroke(board(), stroke)
+    expect(board().querySelectorAll('polyline')).toHaveLength(0)
+    await click('Empezar')
+    drawStroke(board(), stroke)
+    expect(board().querySelectorAll('polyline')).toHaveLength(1)
+    await click('Terminar ya')
+    drawStroke(board(), stroke)
+    expect(board().querySelectorAll('polyline')).toHaveLength(1)
+    expect(screen.getByRole('button', { name: 'Deshacer trazo' })).toBeDisabled()
+  })
+
+  it('los trazos se conservan al abrir el robo y se descartan al cambiar de casilla', async () => {
+    renderPlay(challengeGame())
+    await click('Categoría c1 200')
+    await click('Empezar')
+    drawStroke(board(), stroke)
+    await click('Terminar ya')
+    await click('Fallo')
+    expect(board().querySelectorAll('polyline')).toHaveLength(1)
+    const group = screen.getByRole('group', { name: 'Equipo que roba' })
+    await userEvent.click(within(group).getByRole('button', { name: 'Equipo B' }))
+    expect(board().querySelectorAll('polyline')).toHaveLength(1)
+    await click('Saltar')
+    await click('Categoría c1 300')
+    await click('Saltar')
+    expect(screen.queryByRole('img', { name: 'Pizarra de dibujo' })).not.toBeInTheDocument()
+  })
+
+  it('la pizarra de una casilla nueva empieza vacía', async () => {
+    const game = challengeGame()
+    game.categories[0]!.questions.push({ ...game.categories[0]!.questions[1]!, points: 400 })
+    game.rows = [100, 200, 300, 400]
+    for (const c of game.categories.slice(1))
+      c.questions.push({ ...c.questions[1]!, points: 400 } as never)
+    renderPlay(game)
+    await click('Categoría c1 200')
+    await click('Empezar')
+    drawStroke(board(), stroke)
+    expect(board().querySelectorAll('polyline')).toHaveLength(1)
+    await click('Saltar')
+    await click('Categoría c1 400')
+    expect(board().querySelectorAll('polyline')).toHaveLength(0)
+  })
+})
+
+describe('Pizarra: nada de trazos en el estado compartido (US5-8)', () => {
+  it('la instantánea publicada solo añade «challenge» y no contiene trazos', async () => {
+    resetPlay()
+    usePlayStore.getState().start(challengeGame())
+    usePlayStore.getState().dispatch({ type: 'selectCell', categoryId: 'c1', value: 200 })
+    const bus = createMemoryBus()
+    const leader = createLeader({ transport: bus.transport(), id: 'L' })
+    const other = bus.transport()
+    const seen: unknown[] = []
+    other.subscribe((d) => seen.push(d))
+    leader.activate()
+    usePlayStore.getState().challengeCommand({ command: 'start' })
+    const last = seen.at(-1) as Record<string, unknown>
+    expect(Object.keys(last).sort()).toEqual(
+      [
+        'challenge',
+        'game',
+        'leaderId',
+        'playback',
+        'rev',
+        'revealed',
+        'state',
+        't',
+        'timeLeft',
+        'timeTotal',
+      ].sort(),
+    )
+    expect(JSON.stringify(last.challenge)).toBe('{"phase":"running","actor":null}')
+    leader.stop()
   })
 })

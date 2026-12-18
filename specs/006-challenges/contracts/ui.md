@@ -23,7 +23,7 @@ Región «Reto» dentro del modal de la pregunta:
 
 ### Pizarra (solo dibujo)
 
-- `role="group"` «Pizarra» con un `<svg role="img">` de nombre «Pizarra de dibujo»; botones «Deshacer» y «Borrar todo»; en preparación y juicio la pizarra está bloqueada (`aria-disabled`), y «Deshacer»/«Borrar todo» deshabilitados.
+- `role="group"` «Pizarra» con un `<svg role="img">` de nombre «Pizarra de dibujo»; botones «Deshacer trazo» y «Borrar todo»; en preparación y juicio la pizarra está bloqueada (`aria-disabled`) y los botones deshabilitados. El nombre es «Deshacer trazo» (no «Deshacer») para no confundirlo con el «Deshacer» de la partida del pie.
 - Texto de ayuda: «Dibuja con el ratón, el dedo o un lápiz. Sin puntero, dibuja en papel.»
 
 ## Ventana del presentador (`#/presentador`)

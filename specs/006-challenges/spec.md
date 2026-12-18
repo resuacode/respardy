@@ -87,7 +87,7 @@ En «Dibujo» y «Mímica», un miembro actúa y su equipo adivina. La pantalla 
 
 ### User Story 5 - Pizarra en pantalla para el dibujo (Priority: P2)
 
-En un reto de dibujo, la pantalla proyectada ofrece una pizarra: un área grande donde dibujar con ratón, dedo o lápiz, con «Deshacer» (último trazo) y «Borrar todo». La pizarra se puede usar durante la fase «En marcha» (y queda visible, congelada, en el juicio). Quien actúa dibuja en la propia pantalla proyectada (ratón, pantalla táctil o pizarra digital); no hace falta nada en la ventana del presentador. Se decide incluir la pizarra porque con solo papel físico el público no vería el dibujo en el proyector y el presentador no podría juzgarlo a distancia, y se construye con lo mínimo que ofrece el navegador, sin dependencias nuevas.
+En un reto de dibujo, la pantalla proyectada ofrece una pizarra: un área grande donde dibujar con ratón, dedo o lápiz, con «Deshacer trazo» (último trazo) y «Borrar todo». La pizarra se puede usar durante la fase «En marcha» (y queda visible, congelada, en el juicio). Quien actúa dibuja en la propia pantalla proyectada (ratón, pantalla táctil o pizarra digital); no hace falta nada en la ventana del presentador. Se decide incluir la pizarra porque con solo papel físico el público no vería el dibujo en el proyector y el presentador no podría juzgarlo a distancia, y se construye con lo mínimo que ofrece el navegador, sin dependencias nuevas.
 
 **Why this priority**: Sin pizarra el dibujo sería una mímica con lápiz que el público no ve; pero el flujo base es jugable sin ella (se puede dibujar en papel o en una pizarra del aula).
 
@@ -97,9 +97,9 @@ En un reto de dibujo, la pantalla proyectada ofrece una pizarra: un área grande
 
 1. **Given** un reto de dibujo en preparación, **When** se mira la pantalla de juego, **Then** la pizarra se muestra deshabilitada y vacía, y no se puede dibujar.
 2. **Given** un reto de dibujo en marcha, **When** se arrastra el puntero (ratón, dedo o lápiz) sobre la pizarra, **Then** se dibuja un trazo que sigue al puntero sin retraso apreciable.
-3. **Given** uno o más trazos, **When** se pulsa «Deshacer», **Then** desaparece el último trazo; con «Borrar todo» desaparecen todos.
+3. **Given** uno o más trazos, **When** se pulsa «Deshacer trazo», **Then** desaparece el último trazo; con «Borrar todo» desaparecen todos.
 4. **Given** el juicio, **When** se mira la pizarra, **Then** el dibujo sigue visible pero ya no se puede dibujar ni modificar.
-5. **Given** la pizarra, **When** se usa solo el teclado, **Then** «Deshacer» y «Borrar todo» se alcanzan con el tabulador, tienen foco visible y nombre accesible; el trazo en sí requiere un puntero, y la pantalla indica que, sin puntero, se puede dibujar en papel.
+5. **Given** la pizarra, **When** se usa solo el teclado, **Then** «Deshacer trazo» y «Borrar todo» se alcanzan con el tabulador, tienen foco visible y nombre accesible; el trazo en sí requiere un puntero, y la pantalla indica que, sin puntero, se puede dibujar en papel.
 6. **Given** que cambia la pregunta, se salta, se resuelve o se recarga la pantalla de juego, **When** se abre el siguiente reto de dibujo, **Then** la pizarra empieza vacía.
 7. **Given** una pantalla táctil, **When** se dibuja con el dedo, **Then** la página no se desplaza ni hace zoom durante el trazo.
 8. **Given** una pizarra con trazos, **When** se mira el estado compartido con la ventana del presentador, **Then** el dibujo no forma parte de él: el presentador lo ve en la pantalla proyectada, no en su ventana.
@@ -162,7 +162,7 @@ Las acciones «Empezar», «Terminar ya», «Acierto», «Fallo», «Revelar res
 - **FR-015**: Las órdenes del presentador sobre el reto («Empezar», «Terminar ya», elección de quien actúa) DEBEN ejecutarse en la pantalla de juego, que es la única fuente de verdad; DEBEN llevar la revisión del estado para descartar las obsoletas, y las rechazadas DEBEN comunicarse con un mensaje en español. Las órdenes de acierto, fallo, robo, revelar y saltar reutilizan las existentes de la 004.
 - **FR-016**: Los cambios de fase del reto NO DEBEN subir la revisión del estado de la partida (son efímeros, como la reproducción de la 005); lo hacen solo las acciones del motor que ya lo hacen.
 - **FR-017**: Al cambiar la pregunta abierta (abrir otra, saltar, resolver, deshacer, terminar o cambiar de partida), la fase del reto, quien actúa elegido y la pizarra DEBEN reiniciarse, y las órdenes anteriores no DEBEN afectar a la pregunta nueva.
-- **FR-018**: En el reto de dibujo, la pantalla de juego DEBE ofrecer una pizarra con trazo continuo con ratón, dedo o lápiz, «Deshacer» (último trazo) y «Borrar todo»; solo se puede dibujar en «En marcha»; en «Juicio» queda visible y bloqueada.
+- **FR-018**: En el reto de dibujo, la pantalla de juego DEBE ofrecer una pizarra con trazo continuo con ratón, dedo o lápiz, «Deshacer trazo» (último trazo) y «Borrar todo»; solo se puede dibujar en «En marcha»; en «Juicio» queda visible y bloqueada.
 - **FR-019**: El contenido de la pizarra NO DEBE enviarse a otras ventanas ni guardarse; se descarta al cambiar de pregunta o recargar. En pantallas táctiles el trazo NO DEBE desplazar ni ampliar la página.
 - **FR-020**: Los controles de la pizarra DEBEN ser operables con teclado, con foco visible y nombre accesible, y la pantalla DEBE indicar que sin puntero se puede dibujar en papel.
 - **FR-021**: Esta feature NO DEBE añadir almacenamiento persistente nuevo, ni cambiar el formato de las partidas guardadas o de los bancos, ni añadir dependencias de ejecución nuevas, y el dominio (`src/domain/`) NO DEBE cambiar salvo que el plan lo justifique (quién actúa ya lo determina el motor).
@@ -187,7 +187,7 @@ Las acciones «Empezar», «Terminar ya», «Acierto», «Fallo», «Revelar res
 - **SC-002**: En el 100 % de las fases de los tres tipos de reto, el texto del secreto no aparece en ningún texto visible ni accesible de la pantalla de juego antes de «Revelar respuesta», con la ventana del presentador abierta o cerrada.
 - **SC-003**: Toda orden de reto dada desde la ventana del presentador se refleja en la pantalla proyectada y en la propia ventana en menos de 1 segundo, y el temporizador no se desvía más de 1 segundo entre las dos.
 - **SC-004**: Las acciones de reto no suben la revisión del estado de la partida y no escriben nada nuevo en el almacenamiento local (verificable por inspección tras un reto completo).
-- **SC-005**: Un trazo en la pizarra aparece sin retraso perceptible (menos de 100 ms desde el movimiento del puntero) y «Deshacer» y «Borrar todo» surten efecto de inmediato.
+- **SC-005**: Un trazo en la pizarra aparece sin retraso perceptible (menos de 100 ms desde el movimiento del puntero) y «Deshacer trazo» y «Borrar todo» surten efecto de inmediato.
 - **SC-006**: Todas las acciones del reto se pueden hacer solo con teclado (salvo el trazo en la pizarra), y un presentador nuevo entiende en menos de 10 segundos qué pulsar para empezar.
 - **SC-007**: Tras saltar, resolver o deshacer un reto, no quedan fase, temporizador ni trazos del reto anterior en el siguiente.
 - **SC-008**: Las pruebas automáticas del reto (componentes y un e2e de un reto completo) pasan sin conexión a internet.

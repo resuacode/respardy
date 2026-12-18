@@ -99,16 +99,16 @@ description: 'Lista de tareas de la feature 006: dinámicas de reto'
 
 ## Phase 7: User Story 5 - Pizarra en pantalla para el dibujo (Priority: P2)
 
-**Goal**: pizarra SVG con puntero, «Deshacer» y «Borrar todo», solo en marcha.
+**Goal**: pizarra SVG con puntero, «Deshacer trazo» y «Borrar todo», solo en marcha.
 
 **Independent Test**: reto de dibujo: trazar en marcha, deshacer, borrar; bloqueada en preparación y juicio.
 
-- [ ] T027 [P] [US5] Test rojo en `src/features/challenge/strokes.test.ts` ([data-model.md](./data-model.md) «Trazos»): `startStroke`, `extendStroke`, `undoStroke` (quita el último; vacío no falla), `clearStrokes`, inmutabilidad, `toViewBox` con rect normal y de tamaño 0. Anotar el rojo
-- [ ] T028 [US5] Implementar `src/features/challenge/strokes.ts` (puro)
-- [ ] T029 [P] [US5] Test rojo en `src/features/challenge/Whiteboard.test.tsx` con `drawStroke`: en `running` un trazo añade un `polyline` en el SVG de nombre «Pizarra de dibujo»; «Deshacer» quita el último; «Borrar todo» vacía; en `preparation` y `judging` no se dibuja y los botones están deshabilitados; el trazo cancelado (`pointercancel`) conserva lo dibujado; el texto de ayuda («Dibuja con el ratón, el dedo o un lápiz. Sin puntero, dibuja en papel.») está presente; foco por teclado en los dos botones. Anotar el rojo
-- [ ] T030 [US5] Implementar `src/features/challenge/Whiteboard.tsx` (SVG `viewBox` 1000×600, Pointer Events con `setPointerCapture` si existe, `touch-action: none`, trazos en estado local) y estilos
-- [ ] T031 [P] [US5] Test rojo en `src/features/play/QuestionModal.challenge.test.tsx`: la pizarra solo aparece en `drawing`; los trazos se descartan al cambiar de casilla y se conservan al abrir el robo; ningún `snapshot` publicado contiene trazos (el objeto publicado no tiene claves nuevas aparte de `challenge`). Anotar el rojo
-- [ ] T032 [US5] Integrar `Whiteboard` en `ChallengeStage` (`drawing`) con `disabled = phase !== 'running'`
+- [x] T027 [P] [US5] Test rojo en `src/features/challenge/strokes.test.ts` ([data-model.md](./data-model.md) «Trazos»): `startStroke`, `extendStroke`, `undoStroke` (quita el último; vacío no falla), `clearStrokes`, inmutabilidad, `toViewBox` con rect normal y de tamaño 0. Anotar el rojo
+- [x] T028 [US5] Implementar `src/features/challenge/strokes.ts` (puro)
+- [x] T029 [P] [US5] Test rojo en `src/features/challenge/Whiteboard.test.tsx` con `drawStroke`: en `running` un trazo añade un `polyline` en el SVG de nombre «Pizarra de dibujo»; «Deshacer trazo» quita el último; «Borrar todo» vacía; en `preparation` y `judging` no se dibuja y los botones están deshabilitados; el trazo cancelado (`pointercancel`) conserva lo dibujado; el texto de ayuda («Dibuja con el ratón, el dedo o un lápiz. Sin puntero, dibuja en papel.») está presente; foco por teclado en los dos botones. Anotar el rojo
+- [x] T030 [US5] Implementar `src/features/challenge/Whiteboard.tsx` (SVG `viewBox` 1000×600, Pointer Events con `setPointerCapture` si existe, `touch-action: none`, trazos en estado local) y estilos
+- [x] T031 [P] [US5] Test rojo en `src/features/play/QuestionModal.challenge.test.tsx`: la pizarra solo aparece en `drawing`; los trazos se descartan al cambiar de casilla y se conservan al abrir el robo; ningún `snapshot` publicado contiene trazos (el objeto publicado no tiene claves nuevas aparte de `challenge`). Anotar el rojo
+- [x] T032 [US5] Integrar `Whiteboard` en `ChallengeStage` (`drawing`) con `disabled = phase !== 'running'`
 
 ---
 
@@ -122,14 +122,14 @@ description: 'Lista de tareas de la feature 006: dinámicas de reto'
 - [x] T034 [US6] Implementar en `PresenterQuestion.tsx` y `PresenterPage.tsx` la fase, los controles, el estado de los botones de juicio y el paso de `challenge` y las órdenes
 - [ ] T035 [P] [US6] Test rojo de integración en `src/features/play/PlayPage.challenge.test.tsx` (líder + presentador sobre un transporte en memoria, como `PlayPage.presenter.test.tsx`): «Empezar» desde el presentador pone la pantalla en «En marcha»; dos «Empezar» simultáneos dan el mismo resultado; una orden con `baseRev` obsoleto se rechaza; recargar la pantalla de juego devuelve a «Preparación» y no escribe claves nuevas en `localStorage`. Anotar el rojo
 - [ ] T036 [US6] Corregir lo que revele T035 en `playStore`/`leader` hasta verde
-- [ ] T037 [P] [US6] Test rojo de teclado en `src/features/challenge/keyboard.test.tsx` (patrón de `src/features/play/keyboard.test.tsx`): el orden de tabulación recorre selector, «Empezar»/«Terminar ya», «Deshacer», «Borrar todo», «Revelar respuesta», «Acierto», «Fallo», «Saltar», y Enter/Espacio los activa. Anotar el rojo si falla; si ya pasa por usar controles nativos, decirlo en el informe
+- [ ] T037 [P] [US6] Test rojo de teclado en `src/features/challenge/keyboard.test.tsx` (patrón de `src/features/play/keyboard.test.tsx`): el orden de tabulación recorre selector, «Empezar»/«Terminar ya», «Deshacer trazo», «Borrar todo», «Revelar respuesta», «Acierto», «Fallo», «Saltar», y Enter/Espacio los activa. Anotar el rojo si falla; si ya pasa por usar controles nativos, decirlo en el informe
 
 ---
 
 ## Phase 9: E2E y partida de muestra
 
 - [ ] T038 [P] Añadir a `src/features/editor/sampleGame.json` (si encaja) o a una partida de prueba en `e2e/challenge.spec.ts` un reto de imitación, uno de dibujo y uno de mímica con `timeLimit` corto (3 s) y secretos reconocibles; ajustar los tests del editor que cuenten preguntas de la muestra
-- [ ] T039 Test e2e en `e2e/challenge.spec.ts` (Playwright, **escrito antes de cerrar la UI** y ejecutado con `npm run e2e`; si no se llega a ver en rojo, se informa): reto de mímica completo con las dos ventanas (secreto ausente en `#/jugar`, «Ver secreto» en el presentador, «Empezar» desde el presentador, «Terminar ya», «Revelar respuesta», «Acierto» y puntos) y reto de dibujo con ratón real (trazo, «Deshacer», «Borrar todo», bloqueada en juicio)
+- [ ] T039 Test e2e en `e2e/challenge.spec.ts` (Playwright, **escrito antes de cerrar la UI** y ejecutado con `npm run e2e`; si no se llega a ver en rojo, se informa): reto de mímica completo con las dos ventanas (secreto ausente en `#/jugar`, «Ver secreto» en el presentador, «Empezar» desde el presentador, «Terminar ya», «Revelar respuesta», «Acierto» y puntos) y reto de dibujo con ratón real (trazo, «Deshacer trazo», «Borrar todo», bloqueada en juicio)
 - [ ] T040 Hacer pasar `e2e/challenge.spec.ts` y los e2e existentes (`presenter.spec.ts`, `play.spec.ts`, `media.spec.ts`)
 
 ---

@@ -21,7 +21,7 @@ npm run format && npm run format:check
 3. En el presentador: «Ver secreto» muestra el secreto; la pantalla de juego no cambia. «Ocultar secreto» lo oculta.
 4. «Empezar» (en cualquiera): ambas pasan a «En marcha» y corre el tiempo. «Acierto»/«Fallo» y «Revelar respuesta» no están disponibles.
 5. «Terminar ya» (o esperar): «Juicio». «Revelar respuesta» muestra el secreto en la proyectada. «Acierto» suma los puntos.
-6. Abrir una casilla de **Dibujo**: en «En marcha» trazar con el ratón, «Deshacer», «Borrar todo»; en «Juicio» ya no se puede dibujar.
+6. Abrir una casilla de **Dibujo**: en «En marcha» trazar con el ratón, «Deshacer trazo», «Borrar todo»; en «Juicio» ya no se puede dibujar.
 7. Con robo activo: «Fallo» → elegir equipo que roba; el dibujo sigue visible.
 8. Recargar `#/jugar` en mitad del reto: vuelve a «Preparación» con la pizarra vacía.
 9. Comprobar en DevTools › Application que `localStorage` no tiene claves nuevas.

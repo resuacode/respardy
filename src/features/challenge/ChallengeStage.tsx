@@ -1,6 +1,7 @@
 import type { Question } from '../../domain'
 import type { ChallengeCommand, ChallengeView } from '../../challenge/challenge'
 import { ChallengeControls } from './ChallengeControls'
+import { Whiteboard } from './Whiteboard'
 import { KINDS } from './kinds'
 import './challenge.css'
 
@@ -26,6 +27,7 @@ export function ChallengeStage({ question, view, who, members, onCommand }: Prop
       </p>
       {who && <p className="challenge__who">Actúa: {who}</p>}
       <ChallengeControls view={view} members={members} onCommand={onCommand} />
+      {question.kind === 'drawing' && <Whiteboard active={view.phase === 'running'} />}
       <p role="note" className="challenge__note">
         El secreto solo se ve en la ventana del presentador. Ábrela con «Abrir ventana del
         presentador».
