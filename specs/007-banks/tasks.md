@@ -11,11 +11,11 @@
 
 ## Phase 1: Setup
 
-- [ ] T001 Cambiar `tsconfig.node.json` a `module: esnext` + `moduleResolution: bundler` (R9) y comprobar que `npm run typecheck` sigue en verde (antes de que `scripts/` importe `src/domain`).
-- [ ] T002 [P] Test en rojo de `downloadFile` en `src/features/editor/exportImport.test.ts` (crea un enlace `download` con el nombre dado y revoca la URL; `downloadGame` sigue usando el nombre de `fileNameFor`); `npm test`, comprobar que falla.
-- [ ] T003 [P] Tests en rojo de `Dialog` en `src/components/Dialog.test.tsx`: rol `dialog` con nombre accesible, foco inicial dentro, Tab y Mayús+Tab cíclicos entre botones, casillas y campos, Escape llama a `onClose`, el foco vuelve al botón que lo abrió al desmontar (R6); `npm test`, comprobar que falla.
-- [ ] T004 Extraer `downloadFile(name, text)` en `src/features/editor/exportImport.ts` y hacer que `downloadGame` lo use (verde T002 y los tests existentes de exportImport).
-- [ ] T005 [P] Implementar `src/components/Dialog.tsx` (y sus estilos en `src/features/editor/editor.css`, reutilizando `dialog-backdrop`/`dialog`) hasta poner T003 en verde.
+- [x] T001 Cambiar `tsconfig.node.json` a `module: esnext` + `moduleResolution: bundler` (R9) y comprobar que `npm run typecheck` sigue en verde (antes de que `scripts/` importe `src/domain`).
+- [x] T002 [P] Test en rojo de `downloadFile` en `src/features/editor/exportImport.test.ts` (crea un enlace `download` con el nombre dado y revoca la URL; `downloadGame` sigue usando el nombre de `fileNameFor`); `npm test`, comprobar que falla.
+- [x] T003 [P] Tests en rojo de `Dialog` en `src/components/Dialog.test.tsx`: rol `dialog` con nombre accesible, foco inicial dentro, Tab y Mayús+Tab cíclicos entre botones, casillas y campos, Escape llama a `onClose`, el foco vuelve al botón que lo abrió al desmontar (R6); `npm test`, comprobar que falla.
+- [x] T004 Extraer `downloadFile(name, text)` en `src/features/editor/exportImport.ts` y hacer que `downloadGame` lo use (verde T002 y los tests existentes de exportImport).
+- [x] T005 [P] Implementar `src/components/Dialog.tsx` (y sus estilos en `src/features/editor/editor.css`, reutilizando `dialog-backdrop`/`dialog`) hasta poner T003 en verde.
 
 ---
 

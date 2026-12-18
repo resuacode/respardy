@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { validateGame } from '../../domain'
 import { buildGame } from '../../domain/__fixtures__/builders'
-import { downloadGame, fileNameFor, parseImport, serializeGame } from './exportImport'
+import { downloadFile, downloadGame, fileNameFor, parseImport, serializeGame } from './exportImport'
 import sampleGame from './sampleGame.json'
 
 describe('exportar', () => {
@@ -25,6 +25,26 @@ describe('exportar', () => {
     const blob = (create.mock.calls[0] as unknown as [Blob])[0]
     expect(JSON.parse(await blob.text()).title).toBe('Mi partida')
     expect(revoke).toHaveBeenCalledWith('blob:x')
+    click.mockRestore()
+  })
+})
+
+describe('downloadFile', () => {
+  it('descarga un texto con el nombre dado y revoca la URL', async () => {
+    const create = vi.fn(() => 'blob:y')
+    const revoke = vi.fn()
+    Object.assign(URL, { createObjectURL: create, revokeObjectURL: revoke })
+    let name = ''
+    const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+      this: HTMLAnchorElement,
+    ) {
+      name = this.download
+    })
+    downloadFile('banco.json', '{"a":1}')
+    expect(name).toBe('banco.json')
+    const blob = (create.mock.calls[0] as unknown as [Blob])[0]
+    expect(await blob.text()).toBe('{"a":1}')
+    expect(revoke).toHaveBeenCalledWith('blob:y')
     click.mockRestore()
   })
 })
