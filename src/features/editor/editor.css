@@ -189,3 +189,77 @@
   border-color: #b71c1c;
   color: #fff;
 }
+.dialog--wide {
+  max-width: min(56rem, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+}
+.bank__list {
+  list-style: none;
+  padding: 0;
+}
+.bank__list li {
+  border: 2px solid currentColor;
+  border-radius: 0.5rem;
+  padding: 0.5rem 1rem;
+  margin-block: 0.75rem;
+}
+.bank__list p {
+  margin: 0.25rem 0;
+}
+.bank__badge {
+  margin-left: 0.5rem;
+  padding: 0.1rem 0.5rem;
+  border: 2px solid currentColor;
+  border-radius: 0.375rem;
+  font-weight: 700;
+}
+.bank__category {
+  margin-block: 1rem;
+}
+.bank__category ul {
+  list-style: none;
+  padding: 0;
+}
+.bank__category li {
+  margin-block: 0.4rem;
+}
+.bank__all {
+  font-weight: 700;
+}
+.dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.bank__field {
+  display: block;
+  margin-block: 0.75rem;
+  font-weight: 700;
+}
+.bank__field input {
+  display: block;
+  width: 100%;
+  font: inherit;
+  padding: 0.4rem 0.6rem;
+  margin-top: 0.25rem;
+}
+.dialog {
+  color-scheme: light;
+}
+.dialog input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  accent-color: #0d47a1;
+}
+.bank__category li label {
+  font-weight: 400;
+}
+.bank__category li label,
+.bank__all {
+  display: block;
+  padding: 0.15rem 0;
+}

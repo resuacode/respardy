@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "id": "fiesta-multimedia",
+  "title": "Fiesta multimedia",
+  "description": "Audio, vídeo y retos para animar la partida. Todos los medios son del proyecto Respardy (CC0 1.0) y funcionan sin conexión.",
+  "categories": [
+    {
+      "id": "al-oido",
+      "name": "Al oído",
+      "mode": "team",
+      "questions": [
+        {
+          "type": "audio",
+          "points": 100,
+          "prompt": "Escucha la melodía: ¿sube o baja?",
+          "media": { "kind": "file", "src": "media/banco-escala-sube.wav" },
+          "answer": "Sube"
+        },
+        {
+          "type": "audio",
+          "points": 200,
+          "prompt": "¿Cuántas notas suenan?",
+          "media": { "kind": "file", "src": "media/banco-notas-bajan.wav" },
+          "answer": "Tres, cada vez más graves"
+        },
+        {
+          "type": "audio",
+          "points": 300,
+          "prompt": "Cuenta los pitidos: ¿cuántos suenan?",
+          "media": { "kind": "file", "src": "media/banco-pitidos.wav" },
+          "revealSteps": [2, 4],
+          "answer": "Cinco"
+        }
+      ]
+    },
+    {
+      "id": "en-movimiento",
+      "name": "En movimiento",
+      "mode": "team",
+      "questions": [
+        {
+          "type": "video",
+          "points": 100,
+          "prompt": "¿Cuántos cuadrados llegan a aparecer?",
+          "media": { "kind": "file", "src": "media/banco-cuadrados.webm" },
+          "answer": "Cuatro"
+        },
+        {
+          "type": "video",
+          "points": 200,
+          "prompt": "¿De qué color es el círculo al final?",
+          "media": { "kind": "file", "src": "media/banco-circulo.webm" },
+          "answer": "Verde"
+        },
+        {
+          "type": "video",
+          "points": 300,
+          "prompt": "¿Qué figura gira?",
+          "media": { "kind": "file", "src": "media/banco-triangulo.webm" },
+          "answer": "Un triángulo azul"
+        }
+      ]
+    },
+    {
+      "id": "retos",
+      "name": "Retos",
+      "mode": "individual",
+      "questions": [
+        {
+          "type": "challenge",
+          "points": 100,
+          "prompt": "Imita al animal sin decir su nombre",
+          "kind": "imitation",
+          "secret": "Un pingüino"
+        },
+        {
+          "type": "challenge",
+          "points": 200,
+          "prompt": "Dibuja el objeto para que tu equipo lo adivine",
+          "kind": "drawing",
+          "secret": "Un faro"
+        },
+        {
+          "type": "challenge",
+          "points": 300,
+          "prompt": "Representa la acción sin hablar",
+          "kind": "mime",
+          "secret": "Montar en bicicleta"
+        }
+      ]
+    }
+  ]
+}

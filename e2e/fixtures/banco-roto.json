@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "roto",
+  "title": "",
+  "categories": [
+    {
+      "id": "c",
+      "name": "Cine",
+      "questions": [
+        {
+          "type": "choice",
+          "points": 300,
+          "prompt": "¿Cuál?",
+          "options": ["solo una"],
+          "correctIndex": 0
+        },
+        { "type": "open", "points": 100, "prompt": "" }
+      ]
+    }
+  ]
+}

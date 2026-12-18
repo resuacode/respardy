@@ -4,27 +4,31 @@ export const MAX_IMPORT_CHARS = 2 * 1024 * 1024
 
 export const serializeGame = (game: Game): string => JSON.stringify(game, null, 2)
 
-export function fileNameFor(title: string): string {
+export function fileNameFor(title: string, fallback = 'partida'): string {
   const slug = title
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
-  return `${slug || 'partida'}.json`
+  return `${slug || fallback}.json`
 }
 
-/** Descarga la partida como archivo JSON. */
-export function downloadGame(game: Game): void {
-  const url = URL.createObjectURL(new Blob([serializeGame(game)], { type: 'application/json' }))
+/** Descarga un texto como archivo JSON con el nombre dado. */
+export function downloadFile(name: string, text: string): void {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }))
   const a = document.createElement('a')
   a.href = url
-  a.download = fileNameFor(game.title)
+  a.download = name
   document.body.append(a)
   a.click()
   a.remove()
   URL.revokeObjectURL(url)
 }
+
+/** Descarga la partida como archivo JSON. */
+export const downloadGame = (game: Game): void =>
+  downloadFile(fileNameFor(game.title), serializeGame(game))
 
 const fileError = (message: string): ValidationError[] => [
   { location: 'Archivo', message, path: [] },

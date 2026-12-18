@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "mi-banco-e2e",
+  "title": "Mi banco de pruebas",
+  "description": "Banco propio para el e2e",
+  "categories": [
+    {
+      "id": "propia",
+      "name": "Mis preguntas",
+      "mode": "team",
+      "questions": [
+        { "type": "open", "points": 10, "prompt": "¿Pregunta propia uno?", "answer": "Uno" },
+        { "type": "open", "points": 20, "prompt": "¿Pregunta propia dos?", "answer": "Dos" },
+        { "type": "open", "points": 30, "prompt": "¿Pregunta propia tres?", "answer": "Tres" }
+      ]
+    }
+  ]
+}
