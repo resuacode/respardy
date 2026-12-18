@@ -88,3 +88,41 @@ test('con más preguntas marcadas que filas no se añade nada', async ({ page })
   await expect(dialog).toBeHidden()
   await expect(page.getByRole('group', { name: 'Categoría 1' })).toBeVisible()
 })
+
+test('importar un banco propio, usarlo y comprobar que no se guarda', async ({ page }) => {
+  await newDraft(page)
+  await page.getByRole('button', { name: 'Añadir desde un banco' }).click()
+  const dialog = page.getByRole('dialog')
+
+  // un archivo roto: errores en español, la lista no cambia
+  await dialog.getByLabel('Archivo de banco').setInputFiles('e2e/fixtures/banco-roto.json')
+  const alert = dialog.getByRole('alert')
+  await expect(alert).toContainText('No se ha podido importar')
+  await expect(alert).toContainText('opciones')
+  await expect(dialog.getByRole('button', { name: 'Mi banco de pruebas' })).toHaveCount(0)
+
+  // el válido aparece como «Importado» y se usa como los incluidos
+  await dialog.getByLabel('Archivo de banco').setInputFiles('e2e/fixtures/banco-propio.json')
+  await expect(dialog.getByRole('status', { name: 'Resultado de la importación' })).toContainText(
+    'Banco «mi-banco-e2e» importado',
+  )
+  await expect(dialog.getByText('Importado', { exact: true })).toBeVisible()
+  await dialog.getByRole('button', { name: 'Mi banco de pruebas' }).click()
+  await dialog.getByRole('checkbox', { name: 'Seleccionar toda la categoría' }).check()
+  await dialog.getByRole('button', { name: 'Añadir al borrador' }).click()
+  await expect(page.getByRole('button', { name: 'Jugar' })).toBeEnabled()
+  await page.getByRole('button', { name: 'Jugar' }).click()
+  await expect(page.getByRole('button', { name: 'Mis preguntas 100' })).toBeVisible()
+
+  // tras recargar el banco importado ya no está; los incluidos sí
+  await page.goto('./#/editor')
+  await page.reload()
+  await page
+    .getByRole('link', { name: /Editar/ })
+    .first()
+    .click()
+  await page.getByRole('button', { name: 'Añadir desde un banco' }).click()
+  const again = page.getByRole('dialog')
+  await expect(again.getByRole('button', { name: 'Cultura general' })).toBeVisible()
+  await expect(again.getByRole('button', { name: 'Mi banco de pruebas' })).toHaveCount(0)
+})

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Dialog } from '../../components/Dialog'
 import type { Bank, Game } from '../../domain'
 import {
@@ -44,6 +44,14 @@ function toSelection(selected: Set<string>): Selection[] {
 /** Diálogo «Añadir desde un banco»: lista de bancos → detalle con casillas → añadir al borrador. */
 export function BankPicker({ game, onAdd, onClose }: Props) {
   const imported = useBankStore((s) => s.imported)
+  const importErrors = useBankStore((s) => s.importErrors)
+  const notice = useBankStore((s) => s.notice)
+  const fileRef = useRef<HTMLInputElement>(null)
+  useEffect(() => {
+    const { dismiss } = useBankStore.getState()
+    dismiss()
+    return dismiss
+  }, [])
   const [open, setOpen] = useState<string | null>(null)
   const [selected, setSelected] = useState(new Set<string>())
   const [errors, setErrors] = useState<string[]>([])
@@ -60,6 +68,12 @@ export function BankPicker({ game, onAdd, onClose }: Props) {
     setErrors([])
   }
 
+  const onFile = async (file: File | undefined) => {
+    if (!file) return
+    useBankStore.getState().importText(await file.text())
+    if (fileRef.current) fileRef.current.value = ''
+  }
+
   const add = () => {
     if (!current) return
     const result = addFromBank(game, current.bank, toSelection(selected))
@@ -71,6 +85,36 @@ export function BankPicker({ game, onAdd, onClose }: Props) {
     <Dialog title="Añadir desde un banco" onClose={onClose}>
       {!current ? (
         <>
+          <div className="editor__actions">
+            <button type="button" onClick={() => fileRef.current?.click()}>
+              Importar banco…
+            </button>
+            <input
+              ref={fileRef}
+              type="file"
+              accept="application/json,.json"
+              aria-label="Archivo de banco"
+              className="visually-hidden"
+              tabIndex={-1}
+              onChange={(e) => void onFile(e.target.files?.[0])}
+            />
+          </div>
+          <p>Los bancos importados duran hasta que recargues la página</p>
+          <p role="status" aria-label="Resultado de la importación">
+            {notice}
+          </p>
+          {importErrors.length > 0 && (
+            <div role="alert">
+              <h3>No se ha podido importar</h3>
+              <ul>
+                {importErrors.map((e, i) => (
+                  <li key={i}>
+                    {e.location}: {e.message}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <ul aria-label="Bancos disponibles" className="bank__list">
             {entries.map(({ key, bank, imported: isImported }) => (
               <li key={key}>
