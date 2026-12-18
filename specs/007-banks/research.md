@@ -17,7 +17,7 @@
 **Justificación** (principio VI y offline):
 
 - **Sin red ni rutas**: no hay `fetch`, ni 404, ni dependencia de `base: '/respardy/'`, ni de cómo GitHub Pages sirve `banks/` (que no está en `public/`: habría que moverlo o copiarlo, y el script de validación y el despliegue compartirían ruta).
-- **Offline garantizado**: viajan en el mismo JS que la aplicación; si la página carga, los bancos están. Con carga bajo demanda, un banco que no se hubiera pedido antes de cortar la conexión fallaría (la app no tiene service worker).
+- **Offline para los datos del banco**: viajan en el mismo JS que la aplicación; si la página carga, los bancos están. Con carga bajo demanda, un banco que no se hubiera pedido antes de cortar la conexión fallaría (la app no tiene service worker). **Limitación comprobada con un e2e**: los archivos de `public/media/` se piden al servidor al reproducir, así que sin acceso al sitio el audio/vídeo no cargado antes da «Error de carga» (005). Empaquetar los medios en el JS o añadir un service worker queda fuera de alcance (VI).
 - **Código mínimo**: sin estados de carga/error de red en la UI ni su batería de tests.
 - **Coste**: el JSON aumenta el bundle. Dos bancos pequeños son ~10–20 KiB (≈ 3–5 KiB comprimidos).
 - **Umbral de revisión**: si `banks/*.json` suman más de **250 KiB**, cambiar `eager: true` por la forma perezosa de la misma API (`import.meta.glob` sin `eager`, un chunk por banco) sin tocar nada más. El script de validación puede avisar al superarlo; se deja anotado, no implementado (YAGNI).

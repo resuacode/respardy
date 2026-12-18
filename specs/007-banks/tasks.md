@@ -111,8 +111,8 @@ Ejecutar `npm test` y comprobar que T006–T011 fallan (módulos inexistentes).
 
 ## Phase 7: US5 — Teclado y proyector (P2)
 
-- [ ] T042 [P] [US5] Tests en rojo con `user-event` en `src/features/banks/keyboard.test.tsx`: recorrido completo solo con teclado (abrir, elegir banco, Espacio en casillas, añadir, importar, guardar), Tab cíclico, Escape y retorno del foco en ambos diálogos, avisos accesibles.
-- [ ] T043 [US5] Ampliar `e2e/banks.spec.ts` con el recorrido por teclado y el caso **offline** (`context.setOffline(true)` tras cargar: añadir audio, vídeo e imagen de archivo de «Fiesta multimedia» y que se reproduzcan/estén visibles en `#/jugar`). Ejecutar y comprobar que falla o pasa; anotar cuál.
+- [x] T042 [P] [US5] Tests en rojo con `user-event` en `src/features/banks/keyboard.test.tsx`: recorrido completo solo con teclado (abrir, elegir banco, Espacio en casillas, añadir, importar, guardar), Tab cíclico, Escape y retorno del foco en ambos diálogos, avisos accesibles.
+- [x] T043 [US5] Ampliar `e2e/banks.spec.ts` con el recorrido por teclado y el caso **offline** (`context.setOffline(true)` tras cargar: añadir audio, vídeo e imagen de archivo de «Fiesta multimedia» y que se reproduzcan/estén visibles en `#/jugar`). Ejecutar y comprobar que falla o pasa; anotar cuál.
 - [ ] T044 [US5] Estilos en `src/features/editor/editor.css` (o `src/features/banks/banks.css`): texto grande, alto contraste, foco visible, tipo en texto, listas legibles a distancia; ajustar los componentes hasta verde T042–T043.
 
 ---

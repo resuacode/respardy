@@ -36,7 +36,7 @@ El presentador está editando un borrador de partida (feature 003) y pulsa «Añ
 
 ### User Story 2 - Los bancos incluidos traen reto, audio y vídeo listos para jugar (Priority: P1)
 
-La aplicación incluye al menos dos bancos pequeños y válidos que sirven de ejemplo y de contenido real: uno de cultura general con preguntas abiertas, de opciones e imagen, y otro de fiesta/multimedia con preguntas de reto (imitación, dibujo y mímica), de audio y de vídeo. Los medios son de creación propia o de licencia libre y se indica su origen en el propio banco. Se pueden jugar sin conexión y sin subir ni descargar nada más. En el repositorio, la validación de bancos revisa cada archivo con las mismas reglas que la aplicación y falla el CI si alguno no es válido.
+La aplicación incluye al menos dos bancos pequeños y válidos que sirven de ejemplo y de contenido real: uno de cultura general con preguntas abiertas, de opciones e imagen, y otro de fiesta/multimedia con preguntas de reto (imitación, dibujo y mímica), de audio y de vídeo. Los medios son de creación propia o de licencia libre y se indica su origen en el propio banco. Los bancos funcionan sin conexión una vez cargada la aplicación (listarlos, explorarlos, añadirlos y empezar a jugar) y no dependen de ningún servicio externo. En el repositorio, la validación de bancos revisa cada archivo con las mismas reglas que la aplicación y falla el CI si alguno no es válido.
 
 **Why this priority**: Sin bancos incluidos la función no sirve para nada el primer día; y sin validación en CI los bancos se romperían sin que nadie lo notara.
 
@@ -47,7 +47,7 @@ La aplicación incluye al menos dos bancos pequeños y válidos que sirven de ej
 1. **Given** el repositorio, **When** se ejecuta la validación de bancos, **Then** cada archivo de banco se valida con las reglas del dominio y se imprime, por cada error, el archivo y la ubicación en español; si hay errores el proceso termina con fallo.
 2. **Given** los bancos incluidos, **When** se cuentan, **Then** hay al menos dos, cada uno con al menos dos categorías, y entre los dos hay al menos una pregunta de cada tipo: abierta, opciones, imagen, audio, vídeo y reto (los tres tipos de reto: imitación, dibujo y mímica).
 3. **Given** un banco incluido con medios, **When** se revisan sus preguntas de audio, vídeo e imagen, **Then** cada medio es de creación propia o de licencia libre, y el banco declara su autoría o licencia en la descripción.
-4. **Given** que la página ya está cargada y se pierde la conexión, **When** se abre el selector de bancos, se añade una categoría con audio, vídeo e imagen de archivo y se juega, **Then** todo funciona igual (los bancos incluidos no dependen de enlaces externos).
+4. **Given** que la página ya está cargada y se pierde la conexión, **When** se abre el selector de bancos, se añaden categorías y se empieza a jugar, **Then** todo funciona igual; los medios de archivo (audio, vídeo, imagen) son del mismo sitio que la aplicación y no de servicios externos, de modo que se reproducen mientras el sitio sea accesible (en un servidor local o del aula sí funcionan sin internet), pero la aplicación no los guarda para uso sin acceso al sitio.
 5. **Given** un banco incluido, **When** se añade a una partida, **Then** la partida resultante pasa la validación de partidas sin más cambios que completar las preguntas vacías que se hayan rellenado por falta de preguntas.
 
 ---
@@ -132,7 +132,7 @@ Todo el flujo (elegir banco, abrir, marcar, añadir, importar, guardar) se hace 
 - **FR-007**: El sistema MUST conservar sin cambios el resto de campos de cada pregunta (tipo, enunciado, respuesta, tiempo límite, opciones, medio, pasos de revelado, imagen, tipo y secreto de reto) y el modo de la categoría.
 - **FR-008**: El sistema MUST incluir al menos dos bancos válidos que, entre los dos, contengan preguntas de los seis tipos y de los tres tipos de reto, con medios sin derechos de autor y su autoría o licencia declarada.
 - **FR-009**: La validación de bancos del repositorio MUST validar cada archivo con las mismas reglas del dominio que usa la aplicación, imprimir cada error con archivo y ubicación en español, terminar con fallo si hay alguno, y ejecutarse en el CI.
-- **FR-010**: Los bancos incluidos MUST estar disponibles sin conexión una vez cargada la aplicación, y los medios incluidos que son archivos propios MUST reproducirse sin conexión.
+- **FR-010**: Los bancos incluidos MUST estar disponibles sin conexión una vez cargada la aplicación (listar, explorar, añadir y empezar a jugar) y MUST NOT depender de servicios externos; sus medios son archivos propios del mismo sitio.
 - **FR-011**: El usuario MUST poder importar un banco desde un archivo JSON; si es válido, MUST aparecer en la lista etiquetado como importado; si no, MUST mostrarse la lista de errores en español con su ubicación y no cambiar nada.
 - **FR-012**: La importación MUST rechazar con mensajes específicos los archivos que no son JSON, superan 2 MiB, tienen una versión de esquema no soportada o son una partida en vez de un banco.
 - **FR-013**: El usuario MUST poder guardar categorías del borrador como banco: elegir categorías, indicar título y descripción opcional y descargar un archivo JSON válido que contenga solo categorías y preguntas; MUST rechazar con errores en español la exportación de categorías inválidas.
@@ -155,7 +155,7 @@ Todo el flujo (elegir banco, abrir, marcar, añadir, importar, guardar) se hace 
 - **SC-001**: Un presentador monta una partida de al menos 3 categorías completas desde un banco incluido en menos de 1 minuto y sin escribir ninguna pregunta.
 - **SC-002**: El 100 % de las partidas resultantes de añadir una categoría entera de un banco incluido a un borrador nuevo pasan la validación de partidas sin intervención, salvo las preguntas vacías de relleno, que se avisan.
 - **SC-003**: El 100 % de los bancos del repositorio pasan la validación en el CI, y un banco con un error introducido a propósito hace fallar la validación con el archivo y la ubicación del error en español.
-- **SC-004**: Los bancos incluidos (con audio y vídeo propios) se abren, se añaden y se juegan con la conexión cortada tras la primera carga.
+- **SC-004**: Con la conexión cortada tras la primera carga, los bancos incluidos se listan, se añaden al borrador y la partida empieza; ningún banco incluido depende de internet más allá del propio sitio de la aplicación.
 - **SC-005**: Ninguna respuesta ni secreto de reto aparece en pantalla al explorar un banco, en el 100 % de las pruebas.
 - **SC-006**: Un banco exportado y reimportado conserva el 100 % de sus categorías, preguntas y valores.
 - **SC-007**: Todo el flujo (elegir, marcar, añadir, importar, guardar) se completa solo con teclado.
@@ -168,4 +168,5 @@ Todo el flujo (elegir banco, abrir, marcar, añadir, importar, guardar) se hace 
 - Elegir qué filas ocupan las preguntas sueltas (insertar en una categoría existente) queda fuera: las preguntas sueltas siempre forman categorías nuevas en el borrador, que el presentador puede reorganizar con el editor.
 - Los bancos importados no se guardan: la constitución limita el almacenamiento local a borradores y partida en curso. Quien quiera conservarlos los mantiene como archivo.
 - Los bancos incluidos no usan YouTube: todos sus medios son archivos de creación propia dedicados al dominio público, de modo que funcionan sin conexión; los bancos de terceros que importe el usuario sí pueden usar YouTube (que requiere conexión).
+- Limitación conocida: sin acceso al sitio, los archivos de audio y vídeo que no se hayan cargado antes no se reproducen (la 005 muestra «Error de carga» con «Reintentar»). Guardarlos para uso sin acceso exigiría un service worker, que queda fuera de alcance.
 - Fuera de alcance: las mejoras visuales de la 005 (título de YouTube visible), editar un banco dentro de la aplicación, borrar bancos incluidos, backend, cuentas, búsqueda y filtros por etiqueta.

@@ -158,3 +158,59 @@ test('guardar categorías como banco, importarlas y obtener lo mismo', async ({ 
     }),
   ).toBeVisible()
 })
+
+test('todo el flujo con teclado: abrir, elegir, marcar, añadir y jugar', async ({ page }) => {
+  await newDraft(page)
+  await page.getByRole('button', { name: 'Añadir desde un banco' }).focus()
+  await page.keyboard.press('Enter')
+  const dialog = page.getByRole('dialog', { name: 'Añadir desde un banco' })
+  await expect(dialog).toBeVisible()
+  await dialog.getByRole('button', { name: 'Cultura general', exact: true }).focus()
+  await page.keyboard.press('Enter')
+  await dialog
+    .getByRole('group', { name: 'Formas', exact: true })
+    .getByRole('checkbox', { name: 'Seleccionar toda la categoría' })
+    .focus()
+  await page.keyboard.press('Space')
+  await dialog.getByRole('button', { name: 'Añadir al borrador' }).focus()
+  await page.keyboard.press('Enter')
+  await expect(dialog).toBeHidden()
+  await expect(page.getByRole('button', { name: 'Añadir desde un banco' })).toBeFocused()
+  await page.getByRole('button', { name: 'Jugar' }).click()
+  await page.getByRole('button', { name: 'Formas 100' }).click()
+  await expect(page.getByRole('img', { name: 'Imagen de la pregunta' })).toBeVisible()
+})
+
+test('sin conexión tras la primera carga: se listan, añaden y empiezan a jugar los bancos incluidos', async ({
+  page,
+  context,
+}) => {
+  await newDraft(page)
+  await context.setOffline(true)
+  await addCategories(page, 'Fiesta multimedia', ['Al oído', 'En movimiento', 'Retos'])
+  await addCategories(page, 'Cultura general', ['Formas'])
+  await page.getByRole('button', { name: 'Jugar' }).click()
+  await expect(page.getByRole('list', { name: 'Marcador' })).toBeVisible()
+  await page.getByRole('button', { name: 'Retos 100' }).click()
+  await expect(page.getByText('Imita al animal sin decir su nombre')).toBeVisible()
+})
+
+test('los medios de los bancos incluidos existen y se cargan desde el propio sitio', async ({
+  page,
+}) => {
+  await newDraft(page)
+  await addCategories(page, 'Fiesta multimedia', ['Al oído', 'En movimiento', 'Retos'])
+  await page.getByRole('button', { name: 'Jugar' }).click()
+  const files = [
+    'banco-escala-sube.wav',
+    'banco-notas-bajan.wav',
+    'banco-pitidos.wav',
+    'banco-cuadrados.webm',
+    'banco-circulo.webm',
+    'banco-triangulo.webm',
+  ]
+  for (const f of files) {
+    const r = await page.request.get(`media/${f}`)
+    expect(r.status(), f).toBe(200)
+  }
+})

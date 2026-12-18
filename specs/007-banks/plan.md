@@ -29,7 +29,7 @@ Decisiones en [research.md](./research.md); entidades en [data-model.md](./data-
 
 **Performance Goals**: abrir el selector y añadir una categoría de forma instantánea (< 100 ms); sin red.
 
-**Constraints**: dominio sin cambios; sin `localStorage` nuevo; sin red; respuestas y secretos ocultos al explorar; teclado y proyector.
+**Constraints**: dominio sin cambios; sin `localStorage` nuevo; sin servicios externos (los bancos funcionan sin conexión tras cargar; los archivos de medios dependen del acceso al propio sitio); respuestas y secretos ocultos al explorar; teclado y proyector.
 
 **Scale/Scope**: 2 bancos de unas 4–6 categorías; umbral de revisión del empaquetado: 250 KiB de JSON de bancos en total (ver R2).
 
