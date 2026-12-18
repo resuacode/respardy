@@ -104,7 +104,7 @@ test('importar un banco propio, usarlo y comprobar que no se guarda', async ({ p
   // el válido aparece como «Importado» y se usa como los incluidos
   await dialog.getByLabel('Archivo de banco').setInputFiles('e2e/fixtures/banco-propio.json')
   await expect(dialog.getByRole('status', { name: 'Resultado de la importación' })).toContainText(
-    'Banco «mi-banco-e2e» importado',
+    'Banco «Mi banco de pruebas» importado',
   )
   await expect(dialog.getByText('Importado', { exact: true })).toBeVisible()
   await dialog.getByRole('button', { name: 'Mi banco de pruebas' }).click()

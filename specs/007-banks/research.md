@@ -61,7 +61,7 @@ Por pregunta: tipo en texto («Abierta», «Opciones», «Audio», «Vídeo», �
 
 ## R8. Importación de un banco: errores
 
-`parseBank(text)` espeja `parseImport` (límite 2 MiB; JSON inválido; `validateBank`). Añade una detección previa: si el objeto tiene `teams` o `rows` y no `categories`… más precisamente, si tiene `rows` o `teams` (claves propias de una partida) se devuelve «Este archivo es una partida, no un banco. Impórtala con «Importar JSON» en la lista de partidas.» Los demás errores salen de `validateBank` tal cual (ya en español, con ubicación).
+`parseBank(text)` espeja `parseImport` (límite 2 MiB; JSON inválido; `validateBank`). Añade una detección previa: si el objeto tiene `rows` o `teams` (claves propias de una partida, que un banco no tiene) se devuelve «Este archivo es una partida, no un banco. Impórtala con «Importar JSON» en la lista de partidas.» Los demás errores salen de `validateBank` tal cual (ya en español, con ubicación).
 
 ## R9. Script de validación de CI
 

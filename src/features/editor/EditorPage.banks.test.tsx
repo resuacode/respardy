@@ -5,6 +5,9 @@ import { buildCategory, buildGame } from '../../domain/__fixtures__/builders'
 import { loadDrafts } from '../../store/draftPersistence'
 import { renderEditor, resetEditor, seed } from './testUtils'
 
+// Varias interacciones con user-event y bancos reales: el límite de 5 s es justo si la máquina va cargada
+vi.setConfig({ testTimeout: 20_000 })
+
 const placeholderGame = () =>
   buildGame({
     id: 'g1',

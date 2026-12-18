@@ -5,6 +5,9 @@ import { buildCategory, buildGame } from '../../domain/__fixtures__/builders'
 import { useBankStore } from './bankStore'
 import { BankPicker } from './BankPicker'
 
+// Varias interacciones con user-event y bancos reales: el límite de 5 s es justo si la máquina va cargada
+vi.setConfig({ testTimeout: 20_000 })
+
 const bankJson = (id = 'mio', title = 'Mi banco') =>
   JSON.stringify({
     schemaVersion: 1,
@@ -43,7 +46,7 @@ describe('BankPicker — importar', () => {
     const item = (await screen.findByRole('button', { name: 'Mi banco' })).closest('li')!
     expect(within(item).getByText('Importado')).toBeInTheDocument()
     expect(screen.getByRole('status', { name: 'Resultado de la importación' })).toHaveTextContent(
-      'Banco «mio» importado',
+      'Banco «Mi banco» importado',
     )
     await user.click(screen.getByRole('button', { name: 'Mi banco' }))
     await user.click(screen.getByRole('checkbox', { name: 'Seleccionar toda la categoría' }))

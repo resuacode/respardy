@@ -236,4 +236,4 @@ Todo el editor se puede usar con teclado y está pensado para leerse con comodid
 - El editor no sube archivos: los medios se referencian por URL, YouTube o ruta relativa a `public/media/`.
 - La partida de muestra es la del ejemplo de la 002; si se importa más de una vez, cada importación crea una copia.
 - Una aclaración de la constitución (principio VI) sobre qué se guarda en `localStorage` se propone en el plan como enmienda PATCH.
-- Fuera de alcance: bancos de preguntas (004), reproducción multimedia (005), dinámica de retos (006), subida de archivos, edición colaborativa y deshacer/rehacer dentro del editor.
+- Fuera de alcance: bancos de preguntas (007), reproducción multimedia (005), dinámica de retos (006), subida de archivos, edición colaborativa y deshacer/rehacer dentro del editor.

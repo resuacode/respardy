@@ -1,8 +1,11 @@
 import { screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { buildCategory, buildGame } from '../../domain/__fixtures__/builders'
 import { renderEditor, resetEditor, seed } from '../editor/testUtils'
+
+// Varias interacciones con user-event y bancos reales: el límite de 5 s es justo si la máquina va cargada
+vi.setConfig({ testTimeout: 20_000 })
 
 const seedGame = () =>
   seed(

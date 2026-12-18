@@ -9,11 +9,11 @@ beforeEach(() => useBankStore.setState({ imported: [], importErrors: [], notice:
 
 describe('useBankStore', () => {
   it('importa un banco válido y avisa', () => {
-    expect(useBankStore.getState().importText(bank('mio'))).toBe(true)
+    expect(useBankStore.getState().importText(bank('mio', 'Mi banco'))).toBe(true)
     const s = useBankStore.getState()
     expect(s.imported.map((b) => b.id)).toEqual(['mio'])
     expect(s.importErrors).toEqual([])
-    expect(s.notice).toBe('Banco «mio» importado')
+    expect(s.notice).toBe('Banco «Mi banco» importado')
   })
 
   it('el mismo id sustituye al importado anterior', () => {

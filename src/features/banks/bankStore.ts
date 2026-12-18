@@ -26,7 +26,7 @@ export const useBankStore = create<BankStore>((set, get) => ({
     set({
       imported: [...get().imported.filter((b) => b.id !== bank.id), bank],
       importErrors: [],
-      notice: `Banco «${bank.id}» importado`,
+      notice: `Banco «${bank.title}» importado`,
     })
     return true
   },

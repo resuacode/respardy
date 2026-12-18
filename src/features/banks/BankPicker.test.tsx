@@ -5,6 +5,9 @@ import { buildCategory, buildGame } from '../../domain/__fixtures__/builders'
 import { useBankStore } from './bankStore'
 import { BankPicker } from './BankPicker'
 
+// Varias interacciones con user-event y bancos reales: el límite de 5 s es justo si la máquina va cargada
+vi.setConfig({ testTimeout: 20_000 })
+
 const game = (rows = [100, 200, 300]) => buildGame({ rows, categories: [buildCategory('x', rows)] })
 
 beforeEach(() => useBankStore.setState({ imported: [], importErrors: [], notice: null }))

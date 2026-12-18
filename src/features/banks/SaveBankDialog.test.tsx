@@ -6,6 +6,9 @@ import { buildCategory, buildGame, buildQuestion } from '../../domain/__fixtures
 import * as exportImport from '../editor/exportImport'
 import { SaveBankDialog } from './SaveBankDialog'
 
+// Varias interacciones con user-event y bancos reales: el límite de 5 s es justo si la máquina va cargada
+vi.setConfig({ testTimeout: 20_000 })
+
 const game = () =>
   buildGame({
     rows: [100, 200],
