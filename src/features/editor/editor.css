@@ -245,3 +245,21 @@
   padding: 0.4rem 0.6rem;
   margin-top: 0.25rem;
 }
+.dialog {
+  color-scheme: light;
+}
+.dialog input[type='checkbox'] {
+  width: 1.5rem;
+  height: 1.5rem;
+  margin-right: 0.4rem;
+  vertical-align: middle;
+  accent-color: #0d47a1;
+}
+.bank__category li label {
+  font-weight: 400;
+}
+.bank__category li label,
+.bank__all {
+  display: block;
+  padding: 0.15rem 0;
+}
